@@ -28,7 +28,7 @@
   "source_bindings": {
     "systems_resonance": {
       "repository": "git@github.com:InvariantDynamics/systems-resonance.git",
-      "evidence_commit": "0000000000000000000000000000000000000000",
+      "evidence_commit": "cd8867fe8ceaf310240894c8d85ea2edff5e0a6b",
       "artifacts": [
         {
           "role": "g4_reference",
@@ -125,7 +125,7 @@
       "coverage": 0.8333333333333334,
       "claim_status": "candidate_reducibility",
       "validity_scope": "Exact frozen Pythia 410M G4 v0.3 roster and six-group primary evaluation for the layer-12 to layer-24 final-token four-metric query under the fully burdened recurring-60 FLOP profile. Five of six primary groups were within tolerance; one outlier is retained; replication and neighboring regions are unopened.",
-      "evidence_artifact": "InvariantDynamics/systems-resonance@0000000000000000000000000000000000000000:artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/reference.json#sha256=9a9e2a6de8159c9dab3eca11eea73f78a9f019f098e43169737b818a35ceeaf1"
+      "evidence_artifact": "InvariantDynamics/systems-resonance@cd8867fe8ceaf310240894c8d85ea2edff5e0a6b:artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/reference.json#sha256=9a9e2a6de8159c9dab3eca11eea73f78a9f019f098e43169737b818a35ceeaf1"
     },
     "evidence_stage_attestation": "E2_exact_roster_primary_candidate",
     "localization_status": "not_run",

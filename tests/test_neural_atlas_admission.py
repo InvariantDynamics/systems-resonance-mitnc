@@ -186,7 +186,7 @@ class NeuralAtlasAdmissionTests(unittest.TestCase):
         binding = self.protocol["source_bindings"]["systems_resonance"]
         self.assertEqual(
             binding["evidence_commit"],
-            "0000000000000000000000000000000000000000",
+            "cd8867fe8ceaf310240894c8d85ea2edff5e0a6b",
         )
         for artifact in binding["artifacts"]:
             self.assertEqual(

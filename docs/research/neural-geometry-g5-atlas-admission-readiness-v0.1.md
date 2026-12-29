@@ -50,7 +50,7 @@ coverage, nulls, negative neighbors, outliers, or operational findings.
 ## Immutable evidence bindings
 
 The protocol binds the merged Systems Resonance evidence commit
-`0000000000000000000000000000000000000000` and exact hashes for:
+`cd8867fe8ceaf310240894c8d85ea2edff5e0a6b` and exact hashes for:
 
 - the G4 reference record;
 - the consumed G4 v0.3 execution protocol;
