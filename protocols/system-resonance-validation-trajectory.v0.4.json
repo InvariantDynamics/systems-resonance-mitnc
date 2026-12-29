@@ -1,0 +1,822 @@
+{
+  "schema_version": "experiment-ladder.v0.1",
+  "ladder_id": "system-resonance-validation-trajectory.v0.4",
+  "contract_status": "validation_trajectory_contract",
+  "claim_classification": "research_governance_not_scientific_evidence",
+  "current_evidence_summary": "The v0.4 trajectory preserves the earlier instrument, synthetic calibration, mapping, null, negative, G3 compatibility, G3R producer-conformance, G4 cost-policy, runner-conformance, and model-byte-attestation results. G4 v0.3 then bound clean merged producer and consumer implementations, the exact eight-file Pythia 410M snapshot, the 34-group roster, both non-blendable resource profiles, and one explicit attempt. Its fail-closed preflight passed and the authorization was consumed before model load. The one-shot primary generated 15 training, 9 calibration, and 6 primary records while leaving all four replication groups unopened. The affine-ridge candidate passed narrowly: normalized macro error 0.49943623132091625 against the frozen 0.5 tolerance, exactly five of six groups within tolerance, one group RMSE 1.2889467644094368, and lower macro error than layer-12 persistence, training mean, target permutation, and the flat-feature ablation. Direct replay error was zero. The fully burdened recurring-60 FLOP profile passed with log shortcut gain 0.4226459680384159 and break-even 39.31863005459756 queries; the six-query upstream-byproduct profile remained unavailable. The complete result package and preflight, attempt, and independent-consumer receipts are retained as byte-identical small Git reference artifacts. This is E2 evidence for a candidate reducibility pocket under the exact model, roster, observer frame, shortcut family, and cold-start resource profile only. Replication remains unopened; no resonance episode, transfer, empirical scaling law, allometry, mechanism, or product claim has been established.",
+  "next_recommended_stage_id": "G5",
+  "finding_policy": {
+    "promotion_gates_control_claim_strength_only": true,
+    "preserve_confirmatory_partial_exploratory_null_and_negative_results": true,
+    "allow_exploratory_followups_after_gate_failure": true,
+    "require_failure_taxonomy": true,
+    "require_event_and_effect_reporting": true,
+    "forbid_retrospective_confirmatory_relabeling": true
+  },
+  "scaling_policy": {
+    "computational_scaling_status": "current_runner_only",
+    "physical_similarity_status": "not_tested",
+    "allometry_status": "not_tested",
+    "current_runner_work_model": "One exact Pythia 410M layer-12 to layer-24 affine-ridge trial passed a frozen 60-query deterministic FLOP profile; wall time, memory, I/O, energy, size scaling, transfer, and allometry remain separate and untested.",
+    "dimensionless_variables": {
+      "position": "legacy synthetic coordinate x_star = x / L; not assumed for neural systems",
+      "velocity": "legacy synthetic coordinate v_star = v / sqrt(a L); not assumed for neural systems",
+      "time": "ordered-axis coordinate normalized within each declared episode",
+      "sensor_clip": "legacy observer bound c_star = c / observation_scale; retained for historical comparability",
+      "viable_phase_space_area": "legacy bounded-state area divided by declared state-space scale; not yet generalized",
+      "shortcut_gain": "G_R = log(C_baseline / C_shortcut) in the declared cost unit",
+      "coverage": "fraction of declared query-region cases satisfying the shortcut tolerance",
+      "system_size": "S remains undeclared until a domain-specific size variable is preregistered"
+    },
+    "allometric_claim_requirements": [
+      "Declare domain-meaningful system size S and response Y before observing the scaling result.",
+      "Hold the observer frame, query semantics, tolerance policy, and cost accounting comparable across sizes.",
+      "Fit candidate laws on calibration sizes and predict untouched held-out sizes.",
+      "Compare power-law, constant, linear, curved, piecewise, and finite-size alternatives.",
+      "Report exponent uncertainty, instability, regime changes, and missing-at-size outcomes.",
+      "Require replication across at least two system families before a generalized allometric claim."
+    ]
+  },
+  "stage_order": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G3R",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+  ],
+  "stages": [
+    {
+      "stage_id": "G0",
+      "title": "Preserve the original instrument and falsification record",
+      "program_slice": "Historical v0.1 trajectory",
+      "order": 0,
+      "lifecycle_state": "completed",
+      "result_status": "mapping_complete",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "instrumentation",
+      "question": "Can the completed certificate, observer, safety, coverage, and measurement-semantics findings be retained without treating them as evidence of computational reducibility or System Resonance?",
+      "depends_on": [],
+      "artifact_refs": [
+        "protocols/system-resonance-validation-trajectory.v0.1.json",
+        "docs/research/validation-trajectory-v0.1.md",
+        "docs/research/double-integrator-measurement-semantics-v0.1.md"
+      ],
+      "validation_commands": [
+        "uv run --locked system-resonance-validate-ladder --ladder protocols/system-resonance-validation-trajectory.v0.1.json"
+      ],
+      "split_roles": [
+        "immutable historical protocols and results",
+        "new reducibility-first interpretation"
+      ],
+      "controls": [
+        {
+          "control_id": "no-retrospective-resonance-relabel",
+          "kind": "leakage",
+          "description": "Prevent old certificate or safety results from being relabeled as reducibility or resonance evidence."
+        }
+      ],
+      "falsifiers": [
+        "Any completed v0.1 result is deleted, rewritten, or promoted beyond its original evidence class.",
+        "The G6 measurement-semantics nullification is omitted from the retained record."
+      ],
+      "retained_findings": [
+        "R1.2 degradation and clipping gates remain failed first-run outcomes.",
+        "G6 remains a negative result that nullified the unique structural-observability safety attribution under corrected measurement semantics.",
+        "Component, safety-versus-coverage, null, and negative findings remain useful as instrument behavior."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "not_applicable",
+        "claim_disposition": "not_applicable",
+        "supported_claim": "",
+        "pass_conditions": [
+          "The v0.1 trajectory and referenced reports remain present and independently validatable."
+        ]
+      },
+      "claims_not_supported": [
+        "Any v0.1 synthetic system contained a demonstrated computational shortcut.",
+        "Any v0.1 certificate outcome established a resonance episode."
+      ],
+      "stop_or_revise": [
+        "Stop if preserving the history would require changing a preregistered protocol or first-run result."
+      ]
+    },
+    {
+      "stage_id": "G1",
+      "title": "Reducibility source binding and resonance-episode contract",
+      "program_slice": "Reducibility-first contract",
+      "order": 1,
+      "lifecycle_state": "completed",
+      "result_status": "instrument_validated",
+      "evidence_stage_ceiling": "E1",
+      "study_role": "instrumentation",
+      "question": "Can the harness make a positive, scoped, hash-bound upstream ReducibilityAtlasEntry a necessary prerequisite for evaluating a resonance episode?",
+      "depends_on": [
+        "G0"
+      ],
+      "artifact_refs": [
+        "protocols/reducibility-source-binding.v0.1.json",
+        "schemas/resonance-episode.v0.1.schema.json",
+        "src/system_resonance/reducibility.py",
+        "tests/test_reducibility_episode.py",
+        "docs/decisions/0002-reducibility-first-system-resonance-boundary.md"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_reducibility_episode -v",
+        "uv run --locked system-resonance-validate-reducibility --binding protocols/reducibility-source-binding.v0.1.json --source-repo-root ../structural-observability --atlas-entry tests/fixtures/reducibility-atlas-entry.valid.v0.1.json --episode tests/fixtures/resonance-episode.valid.v0.1.json"
+      ],
+      "split_roles": [
+        "upstream canonical reducibility semantics",
+        "local hash-bound compatibility adapter",
+        "synthetic contract fixtures"
+      ],
+      "controls": [
+        {
+          "control_id": "missing-or-negative-atlas-entry",
+          "kind": "negative",
+          "description": "Reject absent entries, non-positive shortcut gain, and any status other than candidate or supported reducibility."
+        },
+        {
+          "control_id": "generic-task-gain",
+          "kind": "ablation",
+          "description": "Replace computational reducibility gain with a generic performance metric and require episode construction to fail."
+        },
+        {
+          "control_id": "source-hash-drift",
+          "kind": "leakage",
+          "description": "Change the bound atlas record or source schema and require validation to fail."
+        }
+      ],
+      "falsifiers": [
+        "An episode can be constructed without a positive atlas entry.",
+        "Task gain can diverge from the bound shortcut gain.",
+        "An episode can claim a higher evidence stage than the reducibility result."
+      ],
+      "retained_findings": [
+        "Rejected records, candidate-only entries, certificate failures, and abstentions remain distinct outcomes.",
+        "The adapter validates contract integrity but creates no scientific reducibility evidence."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "The v0.1 adapter requires an exact positive upstream reducibility entry, binds task gain to shortcut gain, preserves eight certificate components, and limits the result to a bounded episode candidate.",
+        "pass_conditions": [
+          "Focused tests reject missing, negative, drifted, generic-gain, and evidence-overclaim records.",
+          "The source binding verifies the pinned sibling revision and file hashes."
+        ]
+      },
+      "claims_not_supported": [
+        "A real system contains a reducibility pocket.",
+        "The synthetic episode fixture is scientific evidence.",
+        "The upstream proposed reducibility contract is canonical."
+      ],
+      "stop_or_revise": [
+        "Revise before experiments if upstream schema drift cannot be detected or the episode can exist without reducibility."
+      ]
+    },
+    {
+      "stage_id": "G2",
+      "title": "Neural producer query and baseline contract",
+      "program_slice": "Existing-system producer integration",
+      "order": 2,
+      "lifecycle_state": "completed",
+      "result_status": "instrument_validated",
+      "evidence_stage_ceiling": "E1",
+      "study_role": "instrumentation",
+      "question": "Can one existing Neural Geometry or Neural Tomography output be expressed as a non-circular reducibility query with an honest baseline and cost model?",
+      "depends_on": [
+        "G1"
+      ],
+      "artifact_refs": [
+        "protocols/neural-geometry-pythia410m-producer-query.v0.1.json",
+        "schemas/neural-producer-query-contract.v0.1.schema.json",
+        "src/system_resonance/neural_producer.py",
+        "tests/test_neural_producer.py",
+        "docs/research/neural-geometry-producer-query-contract-v0.1.md"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_neural_producer -v",
+        "uv run --locked system-resonance-validate-neural-producer --contract protocols/neural-geometry-pythia410m-producer-query.v0.1.json --producer-repo-root ../neural-geometry --reducibility-repo-root ../structural-observability --lab-root $NG_LAB_ROOT"
+      ],
+      "split_roles": [
+        "query and cost-model calibration data",
+        "untouched shortcut evaluation data",
+        "out-of-scope systems reserved for transfer"
+      ],
+      "controls": [
+        {
+          "control_id": "direct-replay-baseline",
+          "kind": "baseline",
+          "description": "Use the declared direct computation or replay path as the comparison whose cost the shortcut must beat."
+        },
+        {
+          "control_id": "target-permutation",
+          "kind": "destructive",
+          "description": "Break query-target correspondence while preserving marginal structure."
+        },
+        {
+          "control_id": "label-and-future-leakage",
+          "kind": "leakage",
+          "description": "Exclude features unavailable to the declared observer at query time."
+        }
+      ],
+      "falsifiers": [
+        "The baseline cost cannot be measured in the same unit as shortcut cost.",
+        "The query depends on the resonance certificate or uses future information.",
+        "The producer cannot emit stable system, frame, query, region, and provenance identifiers."
+      ],
+      "retained_findings": [
+        "A non-admissible producer, an unmeasurable baseline, or a leaky query is an E1 design finding rather than a discarded run.",
+        "One coarse layer-12-to-layer-24 metric-vector query is frozen; alternatives require a new contract version.",
+        "The historical payload remains quarantined, is excluded from all prospective splits, and was checked only for file-path presence.",
+        "No-shortcut, control-equivalent, tolerance-limited, coverage-limited, and cost-limited findings will remain reportable even when the confirmatory gate fails."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "The G2 contract binds one existing quarantined Pythia 410M producer, freezes a non-circular layer-12-to-layer-24 coarse metric query, direct-replay baseline, cost policy, prospective splits, controls, and leakage firewall without authorizing shortcut search or scientific claims.",
+        "pass_conditions": [
+          "The contract and closed schema validate with stable system, frame, query, lineage, and source identifiers.",
+          "The pinned producer revision and file hashes, upstream reducibility schemas, and quarantined payload path presence verify without reading payload bytes.",
+          "One query, direct-replay baseline, FLOP cost unit, tolerance, horizon, prospective split policy, and deterministic controls are frozen before shortcut evaluation."
+        ]
+      },
+      "claims_not_supported": [
+        "The selected system contains a reducibility pocket.",
+        "The selected system or any of its layers is resonant."
+      ],
+      "stop_or_revise": [
+        "Change producer or query if the baseline is circular, unmeasurable, or dominated by data-access artifacts."
+      ]
+    },
+    {
+      "stage_id": "G3",
+      "title": "Retrospective adapter feasibility",
+      "program_slice": "Existing-output compatibility map",
+      "order": 3,
+      "lifecycle_state": "completed",
+      "result_status": "negative_result",
+      "evidence_stage_ceiling": "E1",
+      "study_role": "operationalization",
+      "question": "Do the quarantined historical artifacts contain the declared shapes, identifiers, and provenance needed to build a non-claim-bearing adapter and specify fresh prospective generation?",
+      "depends_on": [
+        "G2"
+      ],
+      "artifact_refs": [
+        "protocols/neural-geometry-pythia410m-retrospective-adapter.v0.1.json",
+        "schemas/neural-retrospective-adapter-protocol.v0.1.schema.json",
+        "src/system_resonance/neural_adapter.py",
+        "tests/test_neural_adapter.py",
+        "docs/research/neural-geometry-retrospective-adapter-feasibility-v0.1.md"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_neural_adapter -v",
+        "uv run --locked system-resonance-neural-adapter-feasibility --protocol protocols/neural-geometry-pythia410m-retrospective-adapter.v0.1.json --lab-root $NG_LAB_ROOT # expected completed gate failure: exit 2"
+      ],
+      "split_roles": [
+        "retrospective feasibility corpus",
+        "future prospective holdout"
+      ],
+      "controls": [
+        {
+          "control_id": "manifest-to-payload-shape-parity",
+          "kind": "positive",
+          "description": "Require the adapter's observed field names, tensor dimensions, group identifiers, and layer indices to agree with the pinned producer manifests."
+        },
+        {
+          "control_id": "forbidden-field-leakage-scan",
+          "kind": "leakage",
+          "description": "Fail if target-layer values, labels, logits, or future split statistics enter the declared layer-12 observer inputs."
+        }
+      ],
+      "falsifiers": [
+        "Required observer variables, target fields, group identifiers, dimensions, or provenance are missing.",
+        "The historical files cannot be mapped without guessing semantics or silently changing the frozen query.",
+        "A fair direct-replay and shortcut cost comparison cannot be instrumented for fresh prospective output."
+      ],
+      "retained_findings": [
+        "The payload preserves eighteen aligned prompt sets, 72 F32 layer-12/layer-24 final-token tensors of width 1024, 424 behavior identifiers, and the four frozen metric-family declarations.",
+        "Thirteen required compatibility checks failed, including group-to-row identity, replay inputs, explicit targets, prospective splits, provenance, leakage contracts, and FLOP accounting.",
+        "The adapter read 9200 SafeTensors header bytes but no activation tensor data, evaluated no metric or behavior values, rehashed no payload file, and trained or scored no shortcut.",
+        "Descriptive structure and missingness remain useful producer-repair findings even though the quarantined payload cannot support shortcut or scientific claims."
+      ],
+      "promotion_gate": {
+        "gate_class": "exploratory",
+        "status": "failed",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "A non-claim-bearing adapter maps the historical artifact shapes to the frozen frame and target contracts without training, tuning, or scientific gating.",
+          "The adapter emits an auditable compatibility map and a fresh prospective generation specification with explicit cost instrumentation."
+        ]
+      },
+      "claims_not_supported": [
+        "The historical payload has been used to discover, train, or evaluate a shortcut.",
+        "The whole producer system is reducible."
+      ],
+      "stop_or_revise": [
+        "Route the thirteen missing or ambiguous requirements to G3R; do not proceed directly to a shortcut trial."
+      ]
+    },
+    {
+      "stage_id": "G3R",
+      "title": "Prospective producer repair and dry run",
+      "program_slice": "Claim-safe producer conformance",
+      "order": 4,
+      "lifecycle_state": "completed",
+      "result_status": "instrument_validated",
+      "evidence_stage_ceiling": "E1",
+      "study_role": "instrumentation",
+      "question": "Can a fresh dry-run producer emit group-linked observer, target, replay, cost, split, and provenance records that make the frozen G2 comparison executable without exposing target fields to the shortcut?",
+      "depends_on": [
+        "G3"
+      ],
+      "artifact_refs": [
+        "protocols/neural-geometry-pythia410m-prospective-dry-run.v0.1.json",
+        "schemas/neural-prospective-dry-run-protocol.v0.1.schema.json",
+        "docs/research/neural-geometry-prospective-producer-dry-run-v0.1.md",
+        "src/system_resonance/neural_dry_run.py",
+        "artifacts/reference/neural-geometry-pythia410m-g3r-dry-run.v0.1.json"
+      ],
+      "validation_commands": [
+        "uv run ng-build-system-resonance-g3r-dry-run --repo-root . --consumer-repo-root ../systems-resonance --protocol ../systems-resonance/protocols/neural-geometry-pythia410m-prospective-dry-run.v0.1.json --output-dir /outside-git/pythia410m-g3r --hf-hub-cache /outside-git/huggingface/hub --device cpu # run from neural-geometry",
+        "uv run ng-validate-system-resonance-g3r-dry-run --repo-root . --consumer-repo-root ../systems-resonance --protocol ../systems-resonance/protocols/neural-geometry-pythia410m-prospective-dry-run.v0.1.json --package-dir /outside-git/pythia410m-g3r --verify-replay --hf-hub-cache /outside-git/huggingface/hub --device cpu --output /outside-git/pythia410m-g3r-producer-validation.json # run from neural-geometry",
+        "uv run --locked system-resonance-validate-neural-dry-run --protocol protocols/neural-geometry-pythia410m-prospective-dry-run.v0.1.json --package-dir /outside-git/pythia410m-g3r --producer-validation /outside-git/pythia410m-g3r-producer-validation.json --producer-repo-root ../neural-geometry"
+      ],
+      "split_roles": [
+        "schema and replay dry-run records only",
+        "future shortcut-training and calibration groups not yet generated",
+        "future primary-evaluation and replication groups untouched"
+      ],
+      "controls": [
+        {
+          "control_id": "group-record-conformance",
+          "kind": "positive",
+          "description": "Require stable group IDs and exact observer-to-target-to-replay linkage across the dry-run record families."
+        },
+        {
+          "control_id": "baseline-replay-fidelity",
+          "kind": "baseline",
+          "description": "Require full-sequence layer-12 replay through pinned blocks 13-24 to reproduce independently generated layer-24 targets within the frozen replay tolerance."
+        },
+        {
+          "control_id": "target-field-leakage",
+          "kind": "leakage",
+          "description": "Prove that target records, baseline-private replay state, evaluation statistics, and replication statistics cannot enter shortcut inputs."
+        }
+      ],
+      "falsifiers": [
+        "Any dry-run group lacks one-to-one observer, target, and baseline-private replay linkage.",
+        "Direct replay cannot reproduce the independently generated target within the frozen tolerance.",
+        "Component-level FLOP accounting or query-count amortization cannot be emitted for both comparison paths.",
+        "Target-layer or future-statistic fields can cross the observer-input boundary."
+      ],
+      "retained_findings": [
+        "Schema mismatches, replay errors, missing cost components, leakage paths, and provenance gaps remain reportable even if conformance fails.",
+        "The first implementation attempt exposed target-layer metadata in the observer record and was rejected before atomic publication; the boundary was repaired rather than the leakage check weakened.",
+        "The next implementation attempt exposed a persisted-versus-native tensor dtype mismatch during independent reload; replay storage was repaired and revalidated.",
+        "The final fresh package passed all fourteen required producer and independent-consumer checks; both groups had zero observed state and ordered-vector replay error under the frozen 1e-4 tolerance.",
+        "A successful dry run validates only the producer instrument and does not show that a shortcut exists."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "Under the frozen G3R protocol, a fresh two-group Neural Geometry producer package satisfied exact linkage, split exclusion, observer-target separation, independent direct replay, cost-ledger, provenance, telemetry, and package-integrity checks in both producer and Systems Resonance validators.",
+        "pass_conditions": [
+          "Fresh dry-run records pass closed schemas, stable linkage, pre-generation split assignment, and complete provenance checks.",
+          "Direct replay passes the frozen fidelity tolerance with observer and baseline-private access boundaries enforced.",
+          "One cost ledger reports executed baseline and frame-construction estimates while preserving zero-with-reason entries for shortcut components forbidden in G3R; G4 must freeze the selected shortcut formulas before comparison."
+        ]
+      },
+      "claims_not_supported": [
+        "The dry-run records contain or validate a computational shortcut.",
+        "Pythia 410M contains a reducibility pocket or resonance episode.",
+        "The producer or cost model scales to another model size."
+      ],
+      "stop_or_revise": [
+        "G3R authorizes G4 protocol planning only. Do not generate primary or replication records or train a shortcut until a separate G4 protocol freezes the shortcut family, formulas, controls, cost accounting, split policy, and stop conditions."
+      ]
+    },
+    {
+      "stage_id": "G4",
+      "title": "Prospective shortcut trial",
+      "program_slice": "First claim-bearing reducibility test",
+      "order": 5,
+      "lifecycle_state": "completed",
+      "result_status": "confirmatory_pass",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "computational_scaling",
+      "question": "Does the frozen shortcut beat the direct baseline within tolerance on untouched producer output, after all admissible costs are included?",
+      "depends_on": [
+        "G3R"
+      ],
+      "artifact_refs": [
+        "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json",
+        "schemas/neural-shortcut-trial-preregistration.v0.1.schema.json",
+        "src/system_resonance/neural_shortcut_trial.py",
+        "tests/test_neural_shortcut_trial.py",
+        "docs/research/neural-geometry-affine-ridge-shortcut-trial-preregistration-v0.1.md",
+        "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.2.json",
+        "schemas/neural-shortcut-trial-cost-profile.v0.2.schema.json",
+        "artifacts/reference/neural-geometry-pythia410m-g4-cost-planning.v0.1.json",
+        "src/system_resonance/neural_shortcut_cost_policy.py",
+        "tests/test_neural_shortcut_cost_policy.py",
+        "docs/research/neural-geometry-shortcut-cost-profile-correction-v0.2.md",
+        "protocols/neural-geometry-pythia410m-g4-runner-conformance.v0.1.json",
+        "schemas/neural-shortcut-runner-conformance.v0.1.schema.json",
+        "src/system_resonance/neural_shortcut_runner_conformance.py",
+        "tests/test_neural_shortcut_runner_conformance.py",
+        "docs/research/neural-geometry-g4-runner-conformance-v0.1.md",
+        "protocols/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json",
+        "schemas/neural-model-snapshot-attestation.v0.1.schema.json",
+        "artifacts/reference/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json",
+        "src/system_resonance/neural_model_snapshot_attestation.py",
+        "tests/test_neural_model_snapshot_attestation.py",
+        "docs/research/neural-geometry-model-snapshot-byte-attestation-v0.1.md",
+        "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.3.json",
+        "schemas/neural-shortcut-trial-execution.v0.3.schema.json",
+        "src/system_resonance/neural_g4_execution.py",
+        "tests/test_neural_g4_execution.py",
+        "docs/research/neural-geometry-g4-execution-binding-v0.3.md",
+        "docs/research/neural-geometry-g4-primary-result-v0.3.md",
+        "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/reference.json",
+        "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/package_manifest.json",
+        "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/receipts/execution-preflight.json",
+        "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/receipts/one-shot-attempt.json",
+        "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/receipts/consumer-validation.json",
+        "artifacts/reference/neural-geometry-pythia410m-model-snapshot-attestation-package.v0.1/package_manifest.json",
+        "artifacts/reference/neural-geometry-pythia410m-g4-runner-conformance-package.v0.1/package_manifest.json"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_neural_shortcut_trial -v",
+        "uv run --locked system-resonance-validate-neural-shortcut-trial --protocol protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json --producer-repo-root ../neural-geometry",
+        "uv run --locked python -m unittest tests.test_neural_shortcut_cost_policy -v",
+        "uv run --locked system-resonance-validate-neural-shortcut-cost-policy --protocol protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.2.json --producer-repo-root ../neural-geometry --g3r-cost-ledger $NG_LAB_ROOT/system-resonance/g3r/2026-08-01-pythia410m-g3r-v0.1-hardened/cost/cost_ledger.json",
+        "uv run --locked python -m unittest tests.test_neural_shortcut_runner_conformance -v",
+        "uv run --locked system-resonance-validate-neural-shortcut-runner-conformance --contract protocols/neural-geometry-pythia410m-g4-runner-conformance.v0.1.json --producer-repo-root ../neural-geometry --package-dir /outside-git/pythia410m-g4-runner-conformance-v0.1",
+        "uv run --locked pytest tests/test_system_resonance_g4_conformance.py -q # run from neural-geometry",
+        "uv run --locked python -m unittest tests.test_neural_model_snapshot_attestation -v",
+        "uv run --locked system-resonance-validate-neural-model-snapshot-attestation --contract protocols/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json --cache-root $NG_LAB_ROOT/cache/huggingface/hub --package-dir /outside-git/pythia410m-model-snapshot-attestation-v0.1",
+        "uv run --locked pytest tests/test_system_resonance_model_snapshot_attestation.py -q # run from neural-geometry",
+        "uv run --locked python -m unittest tests.test_neural_g4_execution -v",
+        "uv run --locked system-resonance-neural-g4-execution validate --protocol protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.3.json --package-dir artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package --git-reference --output /outside-git/pythia410m-g4-primary-v0.3-audit-validation.json",
+        "uv run --locked system-resonance-validate-neural-shortcut-runner-conformance --contract protocols/neural-geometry-pythia410m-g4-runner-conformance.v0.1.json --producer-repo-root ../neural-geometry --package-dir artifacts/reference/neural-geometry-pythia410m-g4-runner-conformance-package.v0.1 --git-reference",
+        "uv run --locked system-resonance-validate-neural-model-snapshot-attestation --contract protocols/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json --cache-root /path/to/huggingface/hub --package-dir artifacts/reference/neural-geometry-pythia410m-model-snapshot-attestation-package.v0.1 --git-reference"
+      ],
+      "split_roles": [
+        "15 shortcut-training groups generated once under v0.3 and retained",
+        "9 shortcut-calibration groups generated once under v0.3 and retained",
+        "6 primary-evaluation groups generated once under v0.3 and retained",
+        "4 replication groups remain hash-frozen, unopened, and unauthorized"
+      ],
+      "controls": [
+        {
+          "control_id": "direct-computation-baseline",
+          "kind": "baseline",
+          "description": "Execute the original computation with identical input-output requirements and cost unit."
+        },
+        {
+          "control_id": "capacity-matched-null-shortcut",
+          "kind": "negative",
+          "description": "Measure whether equivalent shortcut capacity without the proposed structure produces the same gain."
+        },
+        {
+          "control_id": "training-mean-and-layer12-persistence",
+          "kind": "baseline",
+          "description": "Separate useful prediction from a constant target and separate a learned affine map from unchanged metric persistence."
+        },
+        {
+          "control_id": "flat-feature-no-geometry",
+          "kind": "ablation",
+          "description": "Test geometry-specific attribution without suppressing a valid generic shortcut finding."
+        },
+        {
+          "control_id": "cost-accounting-sensitivity",
+          "kind": "sensitivity",
+          "description": "Vary admissible preprocessing, memory, indexing, and amortization assumptions without changing the primary test."
+        },
+        {
+          "control_id": "cold-start-versus-byproduct-resource-profile",
+          "kind": "sensitivity",
+          "description": "Report fully burdened and independently eligible marginal cost as a non-blendable vector so data reuse cannot hide construction burden."
+        },
+        {
+          "control_id": "model-snapshot-attestation",
+          "kind": "leakage",
+          "description": "Bind the complete resolved configuration, tokenizer, and weight file set to trusted content digests so both comparison paths cannot share an undetected locally altered model snapshot."
+        }
+      ],
+      "falsifiers": [
+        "Shortcut gain is non-positive after full cost accounting.",
+        "Error exceeds the frozen tolerance or coverage falls below the frozen floor.",
+        "The capacity-matched null shortcut is equivalent to the proposed shortcut.",
+        "The resolved model snapshot cannot be verified against a frozen byte-level digest manifest."
+      ],
+      "retained_findings": [
+        "No-shortcut, cost-limited, tolerance-limited, coverage-limited, and control-equivalent outcomes remain distinct.",
+        "Sensitivity findings may motivate a new protocol version but cannot alter the completed primary result.",
+        "The flat-feature ablation controls geometry-specific interpretation only; it cannot erase a valid generic shortcut or cost finding.",
+        "Layer-12 persistence equivalence blocks learned-affine-map attribution only; it can still identify a generic persistence shortcut when the primary reducibility gate otherwise passes.",
+        "The 34-group roster and its small heterogeneous held-out slices support exact-roster findings only, not p-values or population inference.",
+        "Fully burdened positive gain at six queries is structurally unreachable because the shortcut first incurs 24 direct target-generation calls; predictive-only, finite-break-even, and primary-horizon cost-limited findings remain reportable.",
+        "G4 v0.2 freezes fully burdened cost at 60 distinct queries and conditional byproduct cost at six; both profiles must be reported and neither can erase or scalar-blend the other.",
+        "The byproduct profile is unavailable unless every one of the 24 training and calibration records passes independent-objective, lineage, timing, completeness, and no-G4-regeneration checks before shortcut training.",
+        "The producer and independent consumer pass the 30-row synthetic affine-recovery path, retain a valid synthetic non-recovery result with continuous errors and controls, and reject rehashed numerical or cost-profile tampering; this resolves runner software conformance only.",
+        "The exact eight-file Pythia 410M snapshot passed official Hub verification and producer plus independent-consumer streaming SHA-256 over 1,824,952,788 bytes; this resolves byte identity and provenance only, not behavior or reducibility.",
+        "The v0.3 one-shot primary passed the predictive gate narrowly: macro error 0.49943623132091625, exactly five of six groups within the 0.5 tolerance, and one retained group RMSE of 1.2889467644094368.",
+        "The candidate beat layer-12 persistence, training mean, target permutation, and the flat-feature ablation; direct replay reproduced every ordered target vector with zero observed error.",
+        "The cold-start fully burdened recurring-60 profile passed with log shortcut gain 0.4226459680384159 and break-even 39.31863005459756 queries.",
+        "The six-query independent-upstream-byproduct profile remained unavailable because all 24 training and calibration targets were generated for G4.",
+        "All four replication groups remained unopened, v0.3 authorization is consumed, and the complete primary package plus independent receipts are retained byte-identically in Git.",
+        "The result is exact-roster E2 candidate reducibility only; the narrow margin, one outlier, and single model/frame/profile prevent transfer, stability, scaling, allometry, mechanism, or resonance interpretation."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "Under the exact frozen Pythia 410M model, 34-group roster, six-group primary split, layer-12 to layer-24 four-metric observer frame, affine-ridge shortcut family, and 60-query fully burdened FLOP profile, the one-shot internally controlled primary produced an E2 candidate pocket of computational reducibility.",
+        "pass_conditions": [
+          "The unchanged predictive shortcut, tolerance, coverage, training-mean, and target-permutation gates pass on the untouched six-group primary surface.",
+          "At least one explicitly named resource profile has strictly positive shortcut gain: fully burdened cold start at 60 distinct queries, or an independently eligible byproduct profile at six queries.",
+          "Both resource profiles, component costs, uncertainty, and break-even counts are reported without blending or suppressing a failed profile.",
+          "Primary cost accounting and controls were frozen before evaluation.",
+          "The exact runner implementation and independent consumer continue to pass the synthetic conformance contract from the clean commits bound for execution.",
+          "Clean merged producer and consumer commits and the reviewed complete model-snapshot attestation receipt are hash-bound in a new execution protocol before any G4 split opens.",
+          "The candidate outperforms the training-mean and capacity-matched target-permutation controls; persistence and flat-feature comparisons separately govern learned-map and geometry-specific attribution."
+        ]
+      },
+      "claims_not_supported": [
+        "The entire Pythia 410M model or any neighboring layer, token, checkpoint, task, prompt family, or observer frame is computationally reducible.",
+        "The candidate is stable, replicated, population-general, causal, mechanistic, or transferable.",
+        "A resonance episode exists or the eight-component certificate has been evaluated on this pocket.",
+        "The deterministic recurring-60 FLOP result establishes measured wall-time, memory, I/O, energy, financial, empirical scaling, or allometric behavior.",
+        "The unavailable six-query byproduct profile may be inferred, blended, or presented as positive.",
+        "Protocol v0.3 authorizes a retry or the opening of any replication group."
+      ],
+      "stop_or_revise": [
+        "Protocol v0.3 is consumed and must never be rerun, refit, threshold-adjusted, or used to open replication.",
+        "Preserve the exact primary package, continuous group errors, outlier, controls, cost profiles, and receipts without post-outcome suppression.",
+        "Require a new protocol, new one-shot run ID, clean merged source bindings, reviewed model attestation, and explicit authorization before any scientific reproduction or replication.",
+        "Do not change the affine family, penalty grid, normalization roles, tolerance, coverage rule, controls, or cost semantics after observing v0.3 when testing direct replication.",
+        "Keep the upstream-byproduct profile unavailable unless a future independently generated dataset satisfies its lineage gate before shortcut training.",
+        "Do not proceed to resonance-episode qualification until a positive pocket is localized and admitted through the upstream reducibility contract.",
+        "Treat scaling and allometry as not tested; the current_runner_only status records one cost work model, not a size law."
+      ]
+    },
+    {
+      "stage_id": "G5",
+      "title": "Reducibility pocket atlas admission",
+      "program_slice": "Bounded reducibility localization",
+      "order": 6,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "operationalization",
+      "question": "Can the positive shortcut be localized to a stable region, horizon, tolerance, and coverage scope and admitted upstream without overclaiming neighboring regions?",
+      "depends_on": [
+        "G4"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "region-localization calibration",
+        "held-out boundary challenge",
+        "upstream atlas admission record"
+      ],
+      "controls": [
+        {
+          "control_id": "neighboring-region-challenge",
+          "kind": "holdout",
+          "description": "Test adjacent layers, times, tokens, checkpoints, or graph regions without expanding the positive scope post hoc."
+        },
+        {
+          "control_id": "observer-frame-ablation",
+          "kind": "ablation",
+          "description": "Change or degrade the declared observer frame to test whether the pocket is observer-relative as specified."
+        }
+      ],
+      "falsifiers": [
+        "The pocket boundary cannot be specified without evaluation-set tuning.",
+        "The source atlas entry lacks stable identifiers, validity scope, evidence artifact, or positive gain.",
+        "Neighboring failures are hidden by broadening the reported region."
+      ],
+      "retained_findings": [
+        "Positive pockets, negative neighboring regions, boundary uncertainty, and observer dependence are all retained."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "A positive ReducibilityAtlasEntry is admitted under the upstream contract and a new source-binding version ties its evidence stage to auditable upstream provenance.",
+          "The region and its failed or uncertain boundaries are reported without scope expansion."
+        ]
+      },
+      "claims_not_supported": [
+        "The entire system is computationally reducible.",
+        "Failure outside the pocket proves global computational irreducibility."
+      ],
+      "stop_or_revise": [
+        "Do not proceed to episode qualification without a positive, hash-bound atlas entry."
+      ]
+    },
+    {
+      "stage_id": "G6",
+      "title": "Ordered resonance-episode qualification",
+      "program_slice": "Episode-level System Resonance test",
+      "order": 7,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "closed_loop_validation",
+      "question": "Across a declared ordered interval, does an admitted reducibility pocket also satisfy the complete resonance certificate without requiring persistent peak behavior?",
+      "depends_on": [
+        "G5"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "episode threshold calibration",
+        "untouched episode evaluation",
+        "pre-pocket and post-pocket comparison intervals"
+      ],
+      "controls": [
+        {
+          "control_id": "order-permuted-episode",
+          "kind": "destructive",
+          "description": "Destroy ordered continuity while preserving marginal episode observations."
+        },
+        {
+          "control_id": "certificate-component-ablation",
+          "kind": "ablation",
+          "description": "Expose which candidates a reduced certificate would admit and retain component-level effects."
+        },
+        {
+          "control_id": "matched-nonpocket-interval",
+          "kind": "negative",
+          "description": "Compare with a similar interval that lacks a positive atlas entry."
+        }
+      ],
+      "falsifiers": [
+        "The eight-component certificate does not distinguish the pocket interval from matched non-pocket intervals.",
+        "The episode disappears under untouched data or honest uncertainty intervals.",
+        "A claimed episode requires redefining the ordered axis or atlas scope after evaluation."
+      ],
+      "retained_findings": [
+        "Brief episodes, intermittent recurrence, certificate failures, abstentions, and reducibility-only intervals are all retained.",
+        "A system need not sustain an episode across its full lifetime to produce a valid bounded result."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "The bound atlas entry is supported reducibility and its source hash remains unchanged.",
+          "Every certificate component passes across the frozen ordered interval on untouched data.",
+          "Order-permuted and matched non-pocket controls do not reproduce the same episode result."
+        ]
+      },
+      "claims_not_supported": [
+        "The whole system is resonant.",
+        "Resonance is a stable attractor or persistent peak-performance state.",
+        "The episode generalizes to another query, observer, model, or system."
+      ],
+      "stop_or_revise": [
+        "Report reducibility-only, fail, or abstain if any complete-vector gate is unmet; do not tune thresholds on the episode."
+      ]
+    },
+    {
+      "stage_id": "G7",
+      "title": "Cross-system and cross-observer transfer",
+      "program_slice": "External relevance",
+      "order": 8,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E3",
+      "study_role": "system_family_transfer",
+      "question": "Does the same query family and episode contract produce calibrated outcomes across different models, graph topologies, datasets, and observer frames?",
+      "depends_on": [
+        "G6"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "source-system calibration",
+        "untouched within-family transfer",
+        "untouched cross-family transfer"
+      ],
+      "controls": [
+        {
+          "control_id": "domain-label-blind-evaluation",
+          "kind": "holdout",
+          "description": "Freeze transformations and thresholds before revealing transfer-system outcomes."
+        },
+        {
+          "control_id": "standard-predictability-baselines",
+          "kind": "baseline",
+          "description": "Compare reducibility and episode results with conventional compression, prediction, stability, and performance measures."
+        }
+      ],
+      "falsifiers": [
+        "Transfer requires system-specific redefinition of the query or cost unit.",
+        "Conventional baselines explain the same outcomes without the episode construct.",
+        "Coverage collapses or abstention dominates outside the source system."
+      ],
+      "retained_findings": [
+        "Transfer successes, failures, abstentions, domain shifts, and baseline equivalences are all retained by system and observer."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "At least one within-family and one cross-family untouched transfer are completed.",
+          "Comparable query, tolerance, cost, and observer semantics are preserved or deviations are explicitly modeled."
+        ]
+      },
+      "claims_not_supported": [
+        "A universal resonance metric exists.",
+        "The result is product-ready or domain-independent."
+      ],
+      "stop_or_revise": [
+        "Narrow the validity scope if transfer depends on per-system tuning or incomparable cost models."
+      ]
+    },
+    {
+      "stage_id": "G8",
+      "title": "Finite-size scaling and allometry test",
+      "program_slice": "Scale-law evaluation",
+      "order": 9,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E3",
+      "study_role": "allometry_test",
+      "question": "After cross-system validity exists, do reducibility-pocket or episode responses follow a predictive size law rather than a finite-size, dimensional, curved, or piecewise alternative?",
+      "depends_on": [
+        "G7"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "calibration sizes",
+        "interpolation holdouts",
+        "extrapolation holdouts",
+        "independent system-family replication"
+      ],
+      "controls": [
+        {
+          "control_id": "alternative-scaling-laws",
+          "kind": "baseline",
+          "description": "Compare power-law fit and prediction with constant, linear, logarithmic, curved, piecewise, and finite-size models."
+        },
+        {
+          "control_id": "size-label-permutation",
+          "kind": "destructive",
+          "description": "Destroy the system-size association while retaining the response distribution."
+        },
+        {
+          "control_id": "family-heldout-exponent",
+          "kind": "holdout",
+          "description": "Estimate without one system family and test prediction on that untouched family."
+        }
+      ],
+      "falsifiers": [
+        "The exponent is unstable across size ranges, observers, or families.",
+        "A non-power-law alternative predicts held-out sizes as well or better.",
+        "The response depends primarily on compute budget, sampling density, or query difficulty rather than system size."
+      ],
+      "retained_findings": [
+        "Rejected power laws, finite-size regimes, piecewise laws, null size effects, and family-specific exponents remain valuable scale findings."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "Size and response variables are preregistered and dimensionally coherent.",
+          "A power law predicts interpolation and extrapolation holdouts better than declared alternatives.",
+          "The exponent replicates within uncertainty across at least two system families."
+        ]
+      },
+      "claims_not_supported": [
+        "System Resonance scales allometrically.",
+        "One fitted log-log line establishes a universal scale law."
+      ],
+      "stop_or_revise": [
+        "Reject or narrow the allometric claim if predictive comparison or cross-family replication fails."
+      ]
+    }
+  ]
+}

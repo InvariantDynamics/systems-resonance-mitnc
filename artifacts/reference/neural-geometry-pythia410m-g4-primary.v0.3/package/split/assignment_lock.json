@@ -1,0 +1,531 @@
+{
+  "assignment_sha256": "c51a704d4938b93cb4a51b9c24ead37aab84dc4007f41ddfb4d9c47bc15062d7",
+  "assignments": [
+    {
+      "assignment_sha256": "c869515363501b1b0cf181eb94c17bbc16bf6214a2bdfb5093a77eea812b92ab",
+      "bucket": 27,
+      "group_id": "g4_prospective__chromatic_notes_shuffled_labels_v0",
+      "prompt_set_id": "chromatic_notes_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "30cd721c64ecab350ae63728a35ae2cbefc75003f49b6826beda8442adc32690",
+      "bucket": 80,
+      "group_id": "g4_prospective__chromatic_notes_symbolic_shuffled_labels_v0",
+      "prompt_set_id": "chromatic_notes_symbolic_shuffled_labels_v0",
+      "role": "primary_evaluation"
+    },
+    {
+      "assignment_sha256": "b470341afda194eee0609b20a9c149cbcc43b442551b293d2611072ebd5203cf",
+      "bucket": 15,
+      "group_id": "g4_prospective__chromatic_notes_symbolic_v0",
+      "prompt_set_id": "chromatic_notes_symbolic_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "589b56f76bb8725fc74827558d462b4a4faa4d566d8ac6e43342a35fe14b418d",
+      "bucket": 45,
+      "group_id": "g4_prospective__chromatic_notes_v0",
+      "prompt_set_id": "chromatic_notes_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "a2105e5d791c75f7261b32587ff07634ec431b2fab194c488096d954ddc36e1e",
+      "bucket": 14,
+      "group_id": "g4_prospective__clock_hours_shuffled_labels_v0",
+      "prompt_set_id": "clock_hours_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "c56bb0a2d07affa5c375039eb9f1fbac17ee8d8d190aadac6252fc6c3ed2917a",
+      "bucket": 66,
+      "group_id": "g4_prospective__clock_hours_v0",
+      "prompt_set_id": "clock_hours_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "96ec1cce73ad0c3d2433bfef203733c68ee4eb0a18ed9cd033d8fd4a2021d082",
+      "bucket": 66,
+      "group_id": "g4_prospective__compass_octants_fullword_shuffled_labels_v0",
+      "prompt_set_id": "compass_octants_fullword_shuffled_labels_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "542b40a0da8a5dc93dc76acb0ee1ac3e17aefeb169dbd78c2a99e408ee69da31",
+      "bucket": 41,
+      "group_id": "g4_prospective__compass_octants_fullword_v0",
+      "prompt_set_id": "compass_octants_fullword_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "95d740997204f33bed2426830b5682ca58d8b06559febd65ae6fb3bc24c6244e",
+      "bucket": 86,
+      "group_id": "g4_prospective__compass_octants_shuffled_labels_v0",
+      "prompt_set_id": "compass_octants_shuffled_labels_v0",
+      "role": "primary_evaluation"
+    },
+    {
+      "assignment_sha256": "bfbf61fcd777323c616c7045b329a372f65ae2c3a26c1c3646146e1e4ac47454",
+      "bucket": 72,
+      "group_id": "g4_prospective__compass_octants_v0",
+      "prompt_set_id": "compass_octants_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "2fbd50714fcd1bc1d7635e46556cfd1cc81b5a800877be93412ebd61e58b5c85",
+      "bucket": 9,
+      "group_id": "g4_prospective__diatonic_notes_shuffled_labels_v0",
+      "prompt_set_id": "diatonic_notes_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "93dc35a9d58ac9d31d876d558fc3ecab3bf3b4df3a1e58fe5001e1288ce655a9",
+      "bucket": 65,
+      "group_id": "g4_prospective__diatonic_notes_v0",
+      "prompt_set_id": "diatonic_notes_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "09e12d12b9bfa25c523719c04351ba0dfb1acbc08d6e9f583ad8d79ee4b712a7",
+      "bucket": 11,
+      "group_id": "g4_prospective__letters_multitemplate_shuffled_labels_v0",
+      "prompt_set_id": "letters_multitemplate_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "68eac393e285bd1aa5da5955e5658586fc9327d46484f402188dc2bb291d9c30",
+      "bucket": 96,
+      "group_id": "g4_prospective__letters_multitemplate_v0",
+      "prompt_set_id": "letters_multitemplate_v0",
+      "role": "replication"
+    },
+    {
+      "assignment_sha256": "1c1a0a3e09be1873f836ab6cfd7d929734123c5f0bb6ee732df2185cd726327e",
+      "bucket": 78,
+      "group_id": "g4_prospective__letters_shuffled_labels_v0",
+      "prompt_set_id": "letters_shuffled_labels_v0",
+      "role": "primary_evaluation"
+    },
+    {
+      "assignment_sha256": "05824524532c099a912dbc781e6ee127bf222c61552e216f7fa2c7b529411f76",
+      "bucket": 62,
+      "group_id": "g4_prospective__letters_v0",
+      "prompt_set_id": "letters_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "3877cfcac55d7b6f3ceebf3cddbe6a4ad35f591c4fa1e37bc5e1ef3a614506bb",
+      "bucket": 79,
+      "group_id": "g4_prospective__mod10_addition_shuffled_labels_v0",
+      "prompt_set_id": "mod10_addition_shuffled_labels_v0",
+      "role": "primary_evaluation"
+    },
+    {
+      "assignment_sha256": "bc8ecdf0a9c2650a648af888dbbb2a0f25753d11a066a26aed1688a224e01cf0",
+      "bucket": 76,
+      "group_id": "g4_prospective__mod10_addition_v0",
+      "prompt_set_id": "mod10_addition_v0",
+      "role": "primary_evaluation"
+    },
+    {
+      "assignment_sha256": "ddb416862a9e3b3f075429a16e5d62378e43b2427ed60cd57a095bb99d2f185b",
+      "bucket": 67,
+      "group_id": "g4_prospective__mod10_residues_shuffled_labels_v0",
+      "prompt_set_id": "mod10_residues_shuffled_labels_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "d393da9c8710ada3d2ced9dcaf4bbf363515ef45c2ba89eb20c3a42b9b5d1dae",
+      "bucket": 66,
+      "group_id": "g4_prospective__mod10_residues_v0",
+      "prompt_set_id": "mod10_residues_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "f10dd7d344d23503a8fb10fa43148bc12bf9617304899e52ebe5a8f93f736ea2",
+      "bucket": 14,
+      "group_id": "g4_prospective__months_identity_control_v0",
+      "prompt_set_id": "months_identity_control_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "1f7ccedce15d5c13e7e9a7ae7dfaf89825b86c366b64261a01d26f517442dbb6",
+      "bucket": 70,
+      "group_id": "g4_prospective__months_line_order_control_v0",
+      "prompt_set_id": "months_line_order_control_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "a2bb73d4f0e595863e1aae12f216716d8e2941b9fe2e267e44dba1fed3d112c7",
+      "bucket": 15,
+      "group_id": "g4_prospective__months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "de542b533985377052a8bbca9da6d6838a1f9f7c7bbb5631d4e8b85367d6fca8",
+      "bucket": 76,
+      "group_id": "g4_prospective__months_offset_addition_multitemplate_answered_v0",
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_v0",
+      "role": "primary_evaluation"
+    },
+    {
+      "assignment_sha256": "d7b078b8dada0c92f5302e7b5a8653470b4c55935d84428b322ec393f95a6de0",
+      "bucket": 28,
+      "group_id": "g4_prospective__months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "prompt_set_id": "months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "6e14c08d8c293c99559839a4324e966a37eca2e3655d3215538aafb8a8e01830",
+      "bucket": 8,
+      "group_id": "g4_prospective__months_offset_addition_multitemplate_choices_v0",
+      "prompt_set_id": "months_offset_addition_multitemplate_choices_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "6ee423cfe863dfbddc0b0a4984cf12a464b18a46d1a5d648e740a44a5e2faecd",
+      "bucket": 61,
+      "group_id": "g4_prospective__months_offset_addition_multitemplate_shuffled_labels_v0",
+      "prompt_set_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "role": "shortcut_calibration"
+    },
+    {
+      "assignment_sha256": "509f9d32e41b4f87b4efc2745098aa212ffdf67af599bf244f8f14d8f5c2375c",
+      "bucket": 96,
+      "group_id": "g4_prospective__months_offset_addition_multitemplate_v0",
+      "prompt_set_id": "months_offset_addition_multitemplate_v0",
+      "role": "replication"
+    },
+    {
+      "assignment_sha256": "3820242e26be490b977cadc62a85efe233ae4601f6f04e11850c1c5749540dda",
+      "bucket": 98,
+      "group_id": "g4_prospective__months_offset_addition_shuffled_labels_v0",
+      "prompt_set_id": "months_offset_addition_shuffled_labels_v0",
+      "role": "replication"
+    },
+    {
+      "assignment_sha256": "d75c1c3d6b72fcd2c014bd66006c59ebf8c357237d4d697ef04af54310c26cb5",
+      "bucket": 37,
+      "group_id": "g4_prospective__months_offset_addition_v0",
+      "prompt_set_id": "months_offset_addition_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "5638a6e155fb519de59f9977a7fcaed06e8265b54865ca4a476a8545b5983dee",
+      "bucket": 30,
+      "group_id": "g4_prospective__months_shuffled_labels_v0",
+      "prompt_set_id": "months_shuffled_labels_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "9a77e42396b1438b48e30d6cfb069dd1db33530afdf8fdc3e34b1063601ea07f",
+      "bucket": 19,
+      "group_id": "g4_prospective__months_v0",
+      "prompt_set_id": "months_v0",
+      "role": "shortcut_training"
+    },
+    {
+      "assignment_sha256": "56be0e15f4c0fa7efe4b87a764545228ad8693375e1ab2ff1f186c8447a1bf38",
+      "bucket": 96,
+      "group_id": "g4_prospective__weekdays_identity_control_v0",
+      "prompt_set_id": "weekdays_identity_control_v0",
+      "role": "replication"
+    },
+    {
+      "assignment_sha256": "a729f94d9ab3cf9875b177147b2fc8dbf0a26ac274846736bb573b354a22a295",
+      "bucket": 5,
+      "group_id": "g4_prospective__weekdays_line_order_control_v0",
+      "prompt_set_id": "weekdays_line_order_control_v0",
+      "role": "shortcut_training"
+    }
+  ],
+  "created_at": "2026-08-01T23:49:06.916152Z",
+  "locked_before_model_load": true,
+  "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+  "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3",
+  "protocol_sha256": "ab3e879af370a300294bd48ad71a69db3ff889935d272c0d0ac81c0fdf005b10",
+  "replication_authorized": false,
+  "replication_group_ids": [
+    "g4_prospective__letters_multitemplate_v0",
+    "g4_prospective__months_offset_addition_multitemplate_v0",
+    "g4_prospective__months_offset_addition_shuffled_labels_v0",
+    "g4_prospective__weekdays_identity_control_v0"
+  ],
+  "roster": [
+    {
+      "control_of": "chromatic_notes_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/chromatic_notes_shuffled_labels_v0.json",
+      "prompt_count": 36,
+      "prompt_set_id": "chromatic_notes_shuffled_labels_v0",
+      "sha256": "a2b65b0de20cfa89efdca60b884901f6db7fdde8f1011cc72fb9ec124900440b"
+    },
+    {
+      "control_of": "chromatic_notes_symbolic_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/chromatic_notes_symbolic_shuffled_labels_v0.json",
+      "prompt_count": 36,
+      "prompt_set_id": "chromatic_notes_symbolic_shuffled_labels_v0",
+      "sha256": "0e73989123f65ad36252fcfa2493724c18565f170a03ff5991433302102f327a"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/chromatic_notes_symbolic_v0.json",
+      "prompt_count": 36,
+      "prompt_set_id": "chromatic_notes_symbolic_v0",
+      "sha256": "c967ac1bfb6a587f41fa3252a3a6d4841dc6584a21e082f0f37a19a66bafc37f"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/chromatic_notes_v0.json",
+      "prompt_count": 36,
+      "prompt_set_id": "chromatic_notes_v0",
+      "sha256": "a03ccc288d73e2457e2d9db9fc973c57dc09f095868fc35e321483314cd57878"
+    },
+    {
+      "control_of": "clock_hours_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/clock_hours_shuffled_labels_v0.json",
+      "prompt_count": 36,
+      "prompt_set_id": "clock_hours_shuffled_labels_v0",
+      "sha256": "c36c230ff0d5e4519a1ead514d84722d99e5b20906149bf87eea5b59353e09e9"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/clock_hours_v0.json",
+      "prompt_count": 36,
+      "prompt_set_id": "clock_hours_v0",
+      "sha256": "5036c755996c03d1e872617d00bc51b2247ea0919cf08e849b26a9c77945b4f3"
+    },
+    {
+      "control_of": "compass_octants_fullword_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/compass_octants_fullword_shuffled_labels_v0.json",
+      "prompt_count": 24,
+      "prompt_set_id": "compass_octants_fullword_shuffled_labels_v0",
+      "sha256": "1f4515c01b88f184ea1bfafea26af749a1dc50bcf69ed6384589c9dfd2dde539"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/compass_octants_fullword_v0.json",
+      "prompt_count": 24,
+      "prompt_set_id": "compass_octants_fullword_v0",
+      "sha256": "8b8872b1683a29ec0aae1e32c6164c79f81117cb24be703b5cfe2408e8119418"
+    },
+    {
+      "control_of": "compass_octants_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/compass_octants_shuffled_labels_v0.json",
+      "prompt_count": 24,
+      "prompt_set_id": "compass_octants_shuffled_labels_v0",
+      "sha256": "d9cd005fbd180a9a4a070072af4f6c2c268db59b5054c1db60a8237d5e36ced5"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/compass_octants_v0.json",
+      "prompt_count": 24,
+      "prompt_set_id": "compass_octants_v0",
+      "sha256": "c148021ad25d799ef8b1b46cace8692e2b9b1143341db094ced927e8ce0ae9ad"
+    },
+    {
+      "control_of": "diatonic_notes_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/diatonic_notes_shuffled_labels_v0.json",
+      "prompt_count": 21,
+      "prompt_set_id": "diatonic_notes_shuffled_labels_v0",
+      "sha256": "967b531a3fb35b1409748fc3fd00fe30bba71c9c331f1702e33ae01424da62bd"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/diatonic_notes_v0.json",
+      "prompt_count": 21,
+      "prompt_set_id": "diatonic_notes_v0",
+      "sha256": "cf69190760ee052011ef585b1c46ae294e17cb514e6860c7ee9e50a098da566f"
+    },
+    {
+      "control_of": "letters_multitemplate_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/letters_multitemplate_shuffled_labels_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "letters_multitemplate_shuffled_labels_v0",
+      "sha256": "16566d1b551ed53ca9a764b5b2930b9e5f7d44ccbdb9e492d16495f847ed6954"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/letters_multitemplate_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "letters_multitemplate_v0",
+      "sha256": "271aa4badc8eb8b4503039bd82a027c8aefcbff60574067a8b834a9e76caefb7"
+    },
+    {
+      "control_of": "letters_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/letters_shuffled_labels_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "letters_shuffled_labels_v0",
+      "sha256": "7ad5d1f853a3c8b585f81ecfbceab214eef26b99f3f262d886f4664073524c73"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/letters_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "letters_v0",
+      "sha256": "f7b8a35482fd760e0d693a8127f203543ecd8c697f67e295228a8a1881fa9cc8"
+    },
+    {
+      "control_of": "mod10_addition_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/mod10_addition_shuffled_labels_v0.json",
+      "prompt_count": 10,
+      "prompt_set_id": "mod10_addition_shuffled_labels_v0",
+      "sha256": "f48addc731fda823961290e0f01ff24d0e413a46b17023f3642400afa2209e2c"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/mod10_addition_v0.json",
+      "prompt_count": 10,
+      "prompt_set_id": "mod10_addition_v0",
+      "sha256": "dc1ad014d1b2ac550b05a01444282eb047794c219d96d37e0e96daf464434667"
+    },
+    {
+      "control_of": "mod10_residues_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/mod10_residues_shuffled_labels_v0.json",
+      "prompt_count": 30,
+      "prompt_set_id": "mod10_residues_shuffled_labels_v0",
+      "sha256": "86546833e32f785afd54e3b289387feea25eaa9caab3cd1fcf375445d45f6fdf"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/mod10_residues_v0.json",
+      "prompt_count": 30,
+      "prompt_set_id": "mod10_residues_v0",
+      "sha256": "203628116b22e279fb9019798d3bfeb6aff45b8c11765687f9f59194f4c73c77"
+    },
+    {
+      "control_of": "months_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_identity_control_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "months_identity_control_v0",
+      "sha256": "11296adabcd62df5253eec235ced52cff31640ff04725e298df64e00b3699df6"
+    },
+    {
+      "control_of": "months_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_line_order_control_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "months_line_order_control_v0",
+      "sha256": "c1fcaedc961fe9a214b17cb0cb9c350460761dc68a564cec2ede9e8c1be51984"
+    },
+    {
+      "control_of": "months_offset_addition_multitemplate_answered_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_multitemplate_answered_shuffled_labels_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "sha256": "2fc59eed32310421d3141f53ff257549f79edd663a3fe1538e973ea8ec072db3"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_multitemplate_answered_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_v0",
+      "sha256": "122ba23ea62ab830951875b9aef7275ef9a7d29742a40cbc69cd44e90aa2ec71"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_multitemplate_choices_shuffled_labels_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "sha256": "62d7364cdfedefb0b167c18dc599eedf1775234fbf408dc9cec8bf45b56275b1"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_multitemplate_choices_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "months_offset_addition_multitemplate_choices_v0",
+      "sha256": "edee4d2b8c67167ea908c890f00d9ed180254ea3cf74eaf5130c48bab7053a27"
+    },
+    {
+      "control_of": "months_offset_addition_multitemplate_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_multitemplate_shuffled_labels_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "sha256": "435a62ec12ea7f45da535b60c244a573031e514eba22bff5f08db117e0526405"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_multitemplate_v0.json",
+      "prompt_count": 48,
+      "prompt_set_id": "months_offset_addition_multitemplate_v0",
+      "sha256": "86c464eb285a684f04a9f11192a58bc74c1c96d7af7114851a941b5d3bdb3742"
+    },
+    {
+      "control_of": "months_offset_addition_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_shuffled_labels_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "months_offset_addition_shuffled_labels_v0",
+      "sha256": "492e2d25eb28385e8f09aa92564ab3ec187912c6f20986c8af2cc95df7bab922"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/months_offset_addition_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "months_offset_addition_v0",
+      "sha256": "dd039760b49a341e3eaebf659b0abbc1f7ea8bac39fea88172e8efc588a26329"
+    },
+    {
+      "control_of": "months_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/months_shuffled_labels_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "months_shuffled_labels_v0",
+      "sha256": "bd076e75d70ab81d9410e51cefa3cb4ced1f182a88606b069b1ecd9ff9fbc841"
+    },
+    {
+      "control_of": null,
+      "evidence_class": "EXPLORATORY_FIXTURE",
+      "path": "protocols/prompt_sets/months_v0.json",
+      "prompt_count": 12,
+      "prompt_set_id": "months_v0",
+      "sha256": "fad68abe886f889062c4feb675b9ba98350b4cb46ced5ada05d7122c03f85a0a"
+    },
+    {
+      "control_of": "weekdays_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/weekdays_identity_control_v0.json",
+      "prompt_count": 7,
+      "prompt_set_id": "weekdays_identity_control_v0",
+      "sha256": "ccbbdfd6fa15d31eb25aa270101dc074cdb1d0315194e60908e298c8ea02b74d"
+    },
+    {
+      "control_of": "weekdays_v0",
+      "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+      "path": "protocols/prompt_sets/weekdays_line_order_control_v0.json",
+      "prompt_count": 7,
+      "prompt_set_id": "weekdays_line_order_control_v0",
+      "sha256": "a5d3a61e53d26bd42e06043670ff5251dbc2357d98f4ecab7e08485d8c1e2647"
+    }
+  ],
+  "roster_sha256": "24aa358a64c3ecc93b122f8fc835e49dd290ace5bde6931d3a8d831b1eff5c86",
+  "schema_version": "sno.system_resonance_g4_split_assignment_lock.v0.1"
+}

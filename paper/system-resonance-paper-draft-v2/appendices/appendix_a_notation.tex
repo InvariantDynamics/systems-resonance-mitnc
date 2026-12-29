@@ -1,0 +1,234 @@
+\section{Notation and Construct Glossary}
+\label{app:notation}
+
+\begin{singlespace}
+\small
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{0.18\textwidth}
+  >{\raggedright\arraybackslash}p{0.70\textwidth}}
+\caption{Primary notation.}\label{tab:notation}\\
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\(\mathcal{S}\) &
+System representation, including state space, admissible region, endogenous
+dynamics, intervention map, disturbance map, and action spaces.\\
+
+\(\X\) &
+Accessible state space. It may be continuous, discrete, graph-structured,
+hybrid, or relational. Smoothness is not presumed.\\
+
+\(\A(t)\) &
+Admissible or viable region under declared hard and probabilistic constraints
+at time \(t\).\\
+
+\(x(t)\), \(u(t)\), \(w(t)\) &
+System state, intervention or control input, and disturbance.\\
+
+\(\theta\) &
+Unknown or partially known structural or dynamical parameter.\\
+
+\(\Task\) &
+Task declaration: query or outcome map, utility, horizon, error profile, and
+material losses or exclusions.\\
+
+\(q_{\Task}\) &
+Declared query for which a reference computation and admissible shortcut are
+compared.\\
+
+\(\rho\) &
+Resource profile over compute, time, samples, intervention, human effort, and
+risk.\\
+
+\(\Pi_\rho\) &
+Policy class available under resource profile \(\rho\). Intrinsic friction is
+conditional on this class.\\
+
+\(f=(\pi_f,\mu_f,\gamma_f,\iota_f)\) &
+Observer frame: access projection, measurement model, granularity policy, and
+interpretive model class.\\
+
+\(y_f(t)\) &
+Observation under frame \(f\), including measurement error and history
+window.\\
+
+\(\vect{K}_{f,\Task,\rho}(x,t)\) &
+Observer-relative structural-pressure signature. Components require declared
+units, measurement models, uncertainty, and aggregation rules.\\
+
+\(\Phi_{f,\Task,\rho,\vect{\alpha}}\) &
+Task-specific scalarization of the pressure signature. It is not presumed to
+be a universal potential.\\
+
+\(\mathcal{J}_{f,\Task,\rho}[\gamma,u]\) &
+Scalarizable trajectory burden, including intervention, dissipation,
+constraint, coordination, stress, and terminal task loss.\\
+
+\(\vect{\mathcal{J}}_{f,\Task,\rho}[\gamma,u]\) &
+Non-additive burden vector used when components are noncommensurate or
+discrete.\\
+
+\(\preceq_{\mathrm{P}}\) &
+Pareto partial order: one burden vector is no worse in every component and
+strictly better in at least one.\\
+
+\(\preceq_{\mathrm{lex}(\sigma,\vect{\epsilon})}\) &
+Declared lexicographic burden order with priority permutation \(\sigma\) and
+indifference tolerances \(\vect{\epsilon}\).\\
+
+\(\Fric_{\mathrm{int}}\) &
+Conditional minimum burden over the declared policy class and resource
+profile; intrinsic friction.\\
+
+\(\mathfrak{P}_{\mathrm{int}}\) &
+Intrinsic Pareto frontier for vector-valued burden.\\
+
+\(\underline{\Fric}_{\mathrm{int}},
+\overline{\Fric}_{\mathrm{int}}\) &
+Estimator lower and upper bounds on intrinsic friction.\\
+
+\(\widehat{\Fric}_{\mathrm{int}}^{\mathrm{obs}}\) &
+Best-observed intrinsic-friction estimator. It is an upper bound on the
+conditional minimum under the declared feasible comparison set.\\
+
+\(\Fric_{\mathrm{ext}}\) &
+Observed burden above the conditional minimum; extrinsic friction.\\
+
+\(\Sigma_{\Fric_{\mathrm{ext}}}\) &
+Propagated uncertainty for estimated extrinsic friction; an interval or
+set-valued uncertainty object is preferred when covariance is not justified.\\
+
+\(\mathcal{T}_{\mathrm{toil}}\) &
+Recurring human effort classified as repetitive, automatable, tactical,
+non-enduring, and scaling with service growth.\\
+
+\(p_i^{\mathrm{toil}}\) &
+Relaxed, calibrated probability that work item \(i\) satisfies the toil
+classification under noisy production observation.\\
+
+\(\varepsilon_{\mathrm{num}}\) &
+Preregistered numerical guard used only to prevent division by zero; it is not
+a fitted performance parameter.\\
+
+\(\operatorname{EIG}(a)\) &
+Expected information gain from observation or intervention \(a\).\\
+
+\(\mathcal{A}_{\Task}\) &
+Log computational shortcut gain,
+\(\log(C_b/C_m)\), after frozen error, coverage, provenance, and cost
+eligibility gates pass.\\
+
+\(C_b, C_m\) &
+Fully declared reference and shortcut costs for \(q_{\Task}\), including the
+applicable construction, calibration, inference, maintenance, and amortization
+terms.\\
+
+\(\epsilon_m, c_m\) &
+Held-out shortcut error and coverage.\\
+
+\(\mathcal{D}\) &
+Dissipative loss over the evaluation horizon.\\
+
+\(\mathcal{E}_u\) &
+Corrective intervention or control burden.\\
+
+\(\vect{\mathcal{S}}\) &
+Componentwise stress, saturation, degradation, or human-burden profile.\\
+
+\(P_{\mathrm{return}}\) &
+Probability of returning to a candidate region after a declared disturbance
+within a declared horizon.\\
+
+\(\mathcal{C}_{\mathrm{recovery}}\) &
+Cost and time required to return after the declared disturbance; reported
+separately from return probability.\\
+
+\(\SO_{\mathrm{struct}}\) &
+Instrument-specific structural-observability profile or score for a declared
+target, frame, task, and resource profile.\\
+
+\(\mathcal{V}_{\partial\Omega}\) &
+Validation confidence in the estimated boundary of candidate region
+\(\Omega\).\\
+
+\(\mathcal{C}_R\) &
+Vector-valued resonance certificate.\\
+
+\(H(t)\) &
+Adaptive evaluation horizon bounded by task, calibration, regime-change, and
+observer-refresh horizons.\\
+
+\(\mathfrak{E}_{R}(t)\) &
+Set of candidate regions satisfying every vector certificate threshold before
+any policy-based scalar ranking.\\
+
+\(\Omega_R\) &
+Candidate region bound to a \texttt{supported\_reducibility} atlas entry whose
+certificate satisfies every predeclared threshold.\\
+
+\(\mathcal{N}\) &
+Bounded navigability: probability of reaching a target while remaining
+admissible under an available policy class, reported with burden and risk.\\
+
+\(\mathfrak{F}_f\) &
+Frame-conditioned atlas of friction regions, estimates, uncertainty, and
+validation.\\
+
+\(\mathfrak{A}\) &
+Atlas of observer frames, reducibility pockets, resonance certificates,
+boundaries, uncertainty, and evidence stages.\\
+\end{longtable}
+\end{singlespace}
+
+\subsection{Construct distinctions}
+
+\begin{description}[style=nextline]
+  \item[Structural observability.]
+  Bounded access to a declared structural target through an observer frame.
+  It is neither complete state reconstruction nor proof of mechanism.
+
+  \item[Task observability.]
+  Sufficient access to answer a declared query within an error and resource
+  profile, even when the full structure is not recovered.
+
+  \item[Local reducibility.]
+  Existence of a lower-cost surrogate or procedure for a declared trajectory
+  class with bounded held-out error.
+
+  \item[Navigability.]
+  Ability to select and execute admissible trajectories toward a target under
+  uncertainty, control, and resource limits.
+
+  \item[Intrinsic friction.]
+  The best achievable scalar burden, or the nondominated burden frontier,
+  under a declared frame, task, policy class, resource profile, and system
+  boundary.
+
+  \item[Extrinsic friction.]
+  Excess burden relative to that conditional best or frontier. Its estimation
+  is counterfactual and is incomplete without bounds or
+  \(\Sigma_{\Fric_{\mathrm{ext}}}\).
+
+  \item[Toil.]
+  A familiar SRE category representing a recurring human-labor projection of
+  extrinsic friction. It is narrower than extrinsic friction.
+
+  \item[Resonance.]
+  A bounded episode candidate inside a supported, observer-relative
+  computational-reducibility pocket, qualified by shortcut gain, dissipation,
+  intervention burden, component stress, return probability, recovery cost,
+  structural observability, and boundary confidence.
+
+  \item[Optimization.]
+  Selection under an objective. Optimization can help locate a resonant region
+  but does not certify it unless the full certificate is part of the objective
+  and constraints.
+\end{description}

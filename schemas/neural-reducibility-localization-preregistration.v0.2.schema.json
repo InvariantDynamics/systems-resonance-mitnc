@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://systems-resonance.local/schema/neural-reducibility-localization-preregistration.v0.2.json",
+  "title": "Neural reducibility fixed-map localization preregistration v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "research_question",
+    "prerequisite_bindings",
+    "frozen_shortcut",
+    "measurement_design",
+    "evaluation_policy",
+    "cost_policy",
+    "producer_capability_audit",
+    "finding_policy",
+    "authorization",
+    "promotion_gate",
+    "claims_not_supported",
+    "stop_condition"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "neural-reducibility-localization-preregistration.v0.2"
+    },
+    "protocol_id": {
+      "const": "pythia410m-g5-fixed-map-localization-preregistration.v0.2"
+    },
+    "contract_status": {
+      "const": "design_frozen_execution_blocked_pending_producer_and_authorization"
+    },
+    "evidence_stage": {
+      "const": "E1"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "research_question": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "prerequisite_bindings": {
+      "$ref": "#/$defs/prerequisiteBindings"
+    },
+    "frozen_shortcut": {
+      "$ref": "#/$defs/frozenShortcut"
+    },
+    "measurement_design": {
+      "$ref": "#/$defs/measurementDesign"
+    },
+    "evaluation_policy": {
+      "$ref": "#/$defs/evaluationPolicy"
+    },
+    "cost_policy": {
+      "$ref": "#/$defs/costPolicy"
+    },
+    "producer_capability_audit": {
+      "$ref": "#/$defs/producerAudit"
+    },
+    "finding_policy": {
+      "$ref": "#/$defs/findingPolicy"
+    },
+    "authorization": {
+      "$ref": "#/$defs/authorization"
+    },
+    "promotion_gate": {
+      "$ref": "#/$defs/promotionGate"
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "stop_condition": {
+      "$ref": "#/$defs/stopCondition"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "localBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "producerArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "g4_runner",
+            "generic_metric_source",
+            "prompt_loader"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "producerBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "source_revision",
+        "required_reference",
+        "artifacts"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/commit"
+        },
+        "required_reference": {
+          "const": "origin/main"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/producerArtifact"
+          }
+        }
+      }
+    },
+    "modelSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "revision",
+        "attestation_package_id",
+        "attestation_manifest_sha256",
+        "new_g5_runner_conformance_required"
+      ],
+      "properties": {
+        "model_id": {
+          "const": "EleutherAI/pythia-410m-deduped"
+        },
+        "revision": {
+          "$ref": "#/$defs/commit"
+        },
+        "attestation_package_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "attestation_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "new_g5_runner_conformance_required": {
+          "const": true
+        }
+      }
+    },
+    "prerequisiteBindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "g5_readiness",
+        "g4_primary_result",
+        "g4_assignment_lock",
+        "producer",
+        "model_snapshot"
+      ],
+      "properties": {
+        "g5_readiness": {
+          "$ref": "#/$defs/localBinding"
+        },
+        "g4_primary_result": {
+          "$ref": "#/$defs/localBinding"
+        },
+        "g4_assignment_lock": {
+          "$ref": "#/$defs/localBinding"
+        },
+        "producer": {
+          "$ref": "#/$defs/producerBinding"
+        },
+        "model_snapshot": {
+          "$ref": "#/$defs/modelSnapshot"
+        }
+      }
+    },
+    "candidateCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_layer_index",
+        "target_layer_index",
+        "source_token_position",
+        "target_token_position"
+      ],
+      "properties": {
+        "source_layer_index": {
+          "const": 12
+        },
+        "target_layer_index": {
+          "const": 24
+        },
+        "source_token_position": {
+          "const": "final_token"
+        },
+        "target_token_position": {
+          "const": "final_token"
+        }
+      }
+    },
+    "frozenShortcut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_trial_id",
+        "candidate_cell",
+        "metric_family_order",
+        "selected_penalty",
+        "coefficient_matrix_sha256",
+        "normalization_sha256",
+        "transfer_mode",
+        "refit_or_reselection_permitted",
+        "normalizer_refit_permitted",
+        "algorithm"
+      ],
+      "properties": {
+        "source_trial_id": {
+          "const": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3"
+        },
+        "candidate_cell": {
+          "$ref": "#/$defs/candidateCell"
+        },
+        "metric_family_order": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "projection_shadow"
+            },
+            {
+              "const": "structural_observability"
+            },
+            {
+              "const": "local_geometry_distortion"
+            },
+            {
+              "const": "observer_metric_error"
+            }
+          ],
+          "items": false
+        },
+        "selected_penalty": {
+          "const": 1.0
+        },
+        "coefficient_matrix_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "normalization_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "transfer_mode": {
+          "const": "frozen_g4_map_without_refit"
+        },
+        "refit_or_reselection_permitted": {
+          "const": false
+        },
+        "normalizer_refit_permitted": {
+          "const": false
+        },
+        "algorithm": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "neighborCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "axis_id",
+        "source_layer_index",
+        "target_layer_index",
+        "source_token_position",
+        "target_token_position",
+        "horizon"
+      ],
+      "properties": {
+        "cell_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "axis_id": {
+          "enum": [
+            "layer_position_fixed_gap_12",
+            "horizon_fixed_target_layer_24"
+          ]
+        },
+        "source_layer_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "target_layer_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "source_token_position": {
+          "const": "final_token"
+        },
+        "target_token_position": {
+          "const": "final_token"
+        },
+        "horizon": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "observerAblation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "axis_id",
+        "source_layer_index",
+        "target_layer_index",
+        "source_token_position",
+        "target_token_position",
+        "horizon",
+        "atlas_scope_expansion_eligible"
+      ],
+      "properties": {
+        "cell_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "axis_id": {
+          "const": "observer_frame_ablation"
+        },
+        "source_layer_index": {
+          "const": 12
+        },
+        "target_layer_index": {
+          "const": 24
+        },
+        "source_token_position": {
+          "const": "penultimate_token"
+        },
+        "target_token_position": {
+          "const": "final_token"
+        },
+        "horizon": {
+          "const": 12
+        },
+        "atlas_scope_expansion_eligible": {
+          "const": false
+        }
+      }
+    },
+    "candidateAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "source_layer_index",
+        "target_layer_index"
+      ],
+      "properties": {
+        "source": {
+          "const": "retained_g4_result_not_regenerated"
+        },
+        "source_layer_index": {
+          "const": 12
+        },
+        "target_layer_index": {
+          "const": 24
+        }
+      }
+    },
+    "roleCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shortcut_training",
+        "shortcut_calibration",
+        "primary_evaluation"
+      ],
+      "properties": {
+        "shortcut_training": {
+          "const": 15
+        },
+        "shortcut_calibration": {
+          "const": 9
+        },
+        "primary_evaluation": {
+          "const": 6
+        }
+      }
+    },
+    "promptRoster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "opened_group_count",
+        "inherited_role_counts",
+        "opened_assignments_sha256",
+        "sealed_replication_group_count",
+        "sealed_replication_assignments_sha256",
+        "replication_opened",
+        "claim_scope"
+      ],
+      "properties": {
+        "source": {
+          "const": "g4_v0.3_opened_groups_only_new_cell_observations"
+        },
+        "opened_group_count": {
+          "const": 30
+        },
+        "inherited_role_counts": {
+          "$ref": "#/$defs/roleCounts"
+        },
+        "opened_assignments_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sealed_replication_group_count": {
+          "const": 4
+        },
+        "sealed_replication_assignments_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "replication_opened": {
+          "const": false
+        },
+        "claim_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "promptStrata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_overlapping_tags",
+        "complete_unstratified_group_table_required",
+        "zero_count_strata_retained",
+        "stratum_gate_required"
+      ],
+      "properties": {
+        "required_overlapping_tags": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "complete_unstratified_group_table_required": {
+          "const": true
+        },
+        "zero_count_strata_retained": {
+          "const": true
+        },
+        "stratum_gate_required": {
+          "const": false
+        }
+      }
+    },
+    "measurementDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_anchor",
+        "final_token_neighbor_cells",
+        "observer_ablation_cell",
+        "measurement_cell_count",
+        "prompt_roster",
+        "prompt_strata",
+        "observation_count",
+        "raw_state_persistence",
+        "new_prompt_generalization_claim"
+      ],
+      "properties": {
+        "candidate_anchor": {
+          "$ref": "#/$defs/candidateAnchor"
+        },
+        "final_token_neighbor_cells": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/neighborCell"
+          }
+        },
+        "observer_ablation_cell": {
+          "$ref": "#/$defs/observerAblation"
+        },
+        "measurement_cell_count": {
+          "const": 9
+        },
+        "prompt_roster": {
+          "$ref": "#/$defs/promptRoster"
+        },
+        "prompt_strata": {
+          "$ref": "#/$defs/promptStrata"
+        },
+        "observation_count": {
+          "const": 270
+        },
+        "raw_state_persistence": {
+          "const": false
+        },
+        "new_prompt_generalization_claim": {
+          "const": false
+        }
+      }
+    },
+    "cellClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_fixed_map_neighbor",
+        "predictive_only_neighbor",
+        "partial_or_heterogeneous_neighbor",
+        "control_equivalent_neighbor",
+        "no_observed_fixed_map_neighbor",
+        "execution_invalid"
+      ],
+      "properties": {
+        "candidate_fixed_map_neighbor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "predictive_only_neighbor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "partial_or_heterogeneous_neighbor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "control_equivalent_neighbor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "no_observed_fixed_map_neighbor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "execution_invalid": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "multipleCellRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_cells_must_pass",
+        "each_cell_classified_independently",
+        "scope_expands_only_to_individually_passing_final_token_cells",
+        "observer_ablation_never_expands_atlas_scope",
+        "familywise_null_required"
+      ],
+      "properties": {
+        "all_cells_must_pass": {
+          "const": false
+        },
+        "each_cell_classified_independently": {
+          "const": true
+        },
+        "scope_expands_only_to_individually_passing_final_token_cells": {
+          "const": true
+        },
+        "observer_ablation_never_expands_atlas_scope": {
+          "const": true
+        },
+        "familywise_null_required": {
+          "const": false
+        }
+      }
+    },
+    "evaluationPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_bearing_role",
+        "claim_bearing_group_count_per_cell",
+        "normalized_error_metric",
+        "macro_error_tolerance",
+        "minimum_groups_within_tolerance",
+        "direct_replay_fidelity_tolerance",
+        "required_controls",
+        "cell_classification",
+        "multiple_cell_rule",
+        "sampling_inference"
+      ],
+      "properties": {
+        "claim_bearing_role": {
+          "const": "inherited_g4_primary_evaluation"
+        },
+        "claim_bearing_group_count_per_cell": {
+          "const": 6
+        },
+        "normalized_error_metric": {
+          "const": "g4_training_iqr_normalized_rmse.v0.1"
+        },
+        "macro_error_tolerance": {
+          "const": 0.5
+        },
+        "minimum_groups_within_tolerance": {
+          "const": 5
+        },
+        "direct_replay_fidelity_tolerance": {
+          "const": 0.0001
+        },
+        "required_controls": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "cell_classification": {
+          "$ref": "#/$defs/cellClassification"
+        },
+        "multiple_cell_rule": {
+          "$ref": "#/$defs/multipleCellRule"
+        },
+        "sampling_inference": {
+          "const": "none_exact_finite_roster_claim_only"
+        }
+      }
+    },
+    "costPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_unit",
+        "profile_id",
+        "query_count",
+        "cell_specific_replay_block_count_required",
+        "terminal_layer_norm_counted_only_for_target_24",
+        "shortcut_fixed_cost_includes_original_g4_training_and_selection",
+        "g5_localization_measurement_cost_reported_but_not_charged_to_recurring_shortcut",
+        "wall_time_memory_io_energy_financial_reported_separately",
+        "profile_blending_forbidden",
+        "interpretation"
+      ],
+      "properties": {
+        "primary_unit": {
+          "const": "flop_estimate"
+        },
+        "profile_id": {
+          "const": "cell_specific_fully_burdened_recurring_60"
+        },
+        "query_count": {
+          "const": 60
+        },
+        "cell_specific_replay_block_count_required": {
+          "const": true
+        },
+        "terminal_layer_norm_counted_only_for_target_24": {
+          "const": true
+        },
+        "shortcut_fixed_cost_includes_original_g4_training_and_selection": {
+          "const": true
+        },
+        "g5_localization_measurement_cost_reported_but_not_charged_to_recurring_shortcut": {
+          "const": true
+        },
+        "wall_time_memory_io_energy_financial_reported_separately": {
+          "const": true
+        },
+        "profile_blending_forbidden": {
+          "const": true
+        },
+        "interpretation": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_hidden_layers_available_in_forward_pass",
+        "frozen_prompt_loader_and_metric_vector",
+        "generic_layer_pair_record_generation",
+        "generic_direct_replay_with_terminal_norm_rule",
+        "penultimate_source_token_frame",
+        "cell_specific_cost_accounting",
+        "g5_atomic_package_and_independent_replay"
+      ],
+      "properties": {
+        "all_hidden_layers_available_in_forward_pass": {
+          "const": "present_not_persisted"
+        },
+        "frozen_prompt_loader_and_metric_vector": {
+          "const": "present"
+        },
+        "generic_layer_pair_record_generation": {
+          "const": "missing"
+        },
+        "generic_direct_replay_with_terminal_norm_rule": {
+          "const": "missing"
+        },
+        "penultimate_source_token_frame": {
+          "const": "missing"
+        },
+        "cell_specific_cost_accounting": {
+          "const": "missing"
+        },
+        "g5_atomic_package_and_independent_replay": {
+          "const": "missing"
+        }
+      }
+    },
+    "producerAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audited_revision",
+        "capabilities",
+        "execution_ready",
+        "producer_change_required",
+        "required_before_execution"
+      ],
+      "properties": {
+        "audited_revision": {
+          "$ref": "#/$defs/commit"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "execution_ready": {
+          "const": false
+        },
+        "producer_change_required": {
+          "const": true
+        },
+        "required_before_execution": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "findingPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact_g4_candidate_retained_regardless_of_g5_outcome",
+        "every_cell_and_group_result_retained",
+        "continuous_component_and_cost_results_retained",
+        "prompt_strata_and_unstratified_table_retained",
+        "partial_null_negative_and_control_equivalent_results_retained",
+        "single_passing_neighbor_may_remain_a_bounded_candidate",
+        "all_cells_need_not_pass_for_findings_to_be_reportable",
+        "neighbor_failure_not_global_irreducibility",
+        "observer_ablation_reported_without_atlas_scope_expansion",
+        "posthoc_refit_threshold_change_or_confirmatory_relabeling_forbidden"
+      ],
+      "properties": {
+        "exact_g4_candidate_retained_regardless_of_g5_outcome": {
+          "const": true
+        },
+        "every_cell_and_group_result_retained": {
+          "const": true
+        },
+        "continuous_component_and_cost_results_retained": {
+          "const": true
+        },
+        "prompt_strata_and_unstratified_table_retained": {
+          "const": true
+        },
+        "partial_null_negative_and_control_equivalent_results_retained": {
+          "const": true
+        },
+        "single_passing_neighbor_may_remain_a_bounded_candidate": {
+          "const": true
+        },
+        "all_cells_need_not_pass_for_findings_to_be_reportable": {
+          "const": true
+        },
+        "neighbor_failure_not_global_irreducibility": {
+          "const": true
+        },
+        "observer_ablation_reported_without_atlas_scope_expansion": {
+          "const": true
+        },
+        "posthoc_refit_threshold_change_or_confirmatory_relabeling_forbidden": {
+          "const": true
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_load_authorized",
+        "record_generation_authorized",
+        "shortcut_refit_authorized",
+        "localization_measurement_authorized",
+        "boundary_primary_authorized",
+        "replication_authorized",
+        "upstream_repository_mutation_authorized",
+        "atlas_admission_authorized",
+        "resonance_episode_evaluation_authorized",
+        "product_promotion_authorized"
+      ],
+      "properties": {
+        "model_load_authorized": {
+          "const": false
+        },
+        "record_generation_authorized": {
+          "const": false
+        },
+        "shortcut_refit_authorized": {
+          "const": false
+        },
+        "localization_measurement_authorized": {
+          "const": false
+        },
+        "boundary_primary_authorized": {
+          "const": false
+        },
+        "replication_authorized": {
+          "const": false
+        },
+        "upstream_repository_mutation_authorized": {
+          "const": false
+        },
+        "atlas_admission_authorized": {
+          "const": false
+        },
+        "resonance_episode_evaluation_authorized": {
+          "const": false
+        },
+        "product_promotion_authorized": {
+          "const": false
+        }
+      }
+    },
+    "promotionGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "g5_scientific_gate_status",
+        "claim_disposition",
+        "execution_ready",
+        "current_candidate_retained",
+        "replication_opened",
+        "producer_runner_and_conformance_required",
+        "new_source_bound_execution_protocol_required",
+        "explicit_one_shot_authorization_required"
+      ],
+      "properties": {
+        "g5_scientific_gate_status": {
+          "const": "not_run"
+        },
+        "claim_disposition": {
+          "const": "blocked"
+        },
+        "execution_ready": {
+          "const": false
+        },
+        "current_candidate_retained": {
+          "const": true
+        },
+        "replication_opened": {
+          "const": false
+        },
+        "producer_runner_and_conformance_required": {
+          "const": true
+        },
+        "new_source_bound_execution_protocol_required": {
+          "const": true
+        },
+        "explicit_one_shot_authorization_required": {
+          "const": true
+        }
+      }
+    },
+    "stopCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_slice_complete_when",
+        "next_authorized_action",
+        "new_execution_protocol_version_required",
+        "explicit_one_shot_authorization_required",
+        "replication_remains_unopened"
+      ],
+      "properties": {
+        "current_slice_complete_when": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "next_authorized_action": {
+          "const": "implement_and_review_a_g5_producer_runner_without_loading_the_model"
+        },
+        "new_execution_protocol_version_required": {
+          "const": true
+        },
+        "explicit_one_shot_authorization_required": {
+          "const": true
+        },
+        "replication_remains_unopened": {
+          "const": true
+        }
+      }
+    }
+  }
+}

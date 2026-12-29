@@ -1,0 +1,22 @@
+{
+  "completed_at": "2026-08-01T23:50:05.830648Z",
+  "phase_seconds": {
+    "direct_replay": 17.144690328961588,
+    "model_load": 2.8248130419960944,
+    "record_generation": 38.78638412599685,
+    "shortcut_and_primary_analysis": 0.026092249994690064
+  },
+  "raw_prompts_logits_or_hidden_states_persisted": false,
+  "resources": {
+    "device": "cpu",
+    "generated_group_count": 30,
+    "peak_rss": 2072412160,
+    "peak_rss_unit": "bytes",
+    "precision": "float32_model_native_execution",
+    "primary_group_count": 6,
+    "replication_group_count_opened": 0
+  },
+  "schema_version": "sno.system_resonance_g4_execution_telemetry.v0.1",
+  "started_at": "2026-08-01T23:49:06.916477Z",
+  "wall_time_memory_io_storage_combined_with_flops": false
+}

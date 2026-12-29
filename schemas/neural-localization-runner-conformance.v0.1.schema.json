@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invariantdynamics.dev/schemas/neural-localization-runner-conformance.v0.1.schema.json",
+  "title": "Neural localization runner conformance contract v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "claim_classification",
+    "design_binding",
+    "producer_source_binding",
+    "conformance_boundary",
+    "synthetic_fixture_contract",
+    "algorithm_contract",
+    "cost_contract",
+    "package_contract",
+    "gate_policy",
+    "execution_readiness",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "neural-localization-runner-conformance.v0.1"},
+    "contract_id": {"const": "pythia410m-g5-fixed-map-localization-runner-conformance.v0.1"},
+    "contract_status": {"const": "synthetic_runner_conformance_authorized"},
+    "evidence_stage": {"const": "E1"},
+    "evidence_stage_ceiling": {"const": "E1"},
+    "claim_classification": {"const": "source_bound_synthetic_software_conformance_only_not_localization_or_reducibility_evidence"},
+    "design_binding": {"$ref": "#/$defs/design_binding"},
+    "producer_source_binding": {"$ref": "#/$defs/producer_source_binding"},
+    "conformance_boundary": {"$ref": "#/$defs/conformance_boundary"},
+    "synthetic_fixture_contract": {"$ref": "#/$defs/synthetic_fixture_contract"},
+    "algorithm_contract": {"$ref": "#/$defs/algorithm_contract"},
+    "cost_contract": {"$ref": "#/$defs/cost_contract"},
+    "package_contract": {"$ref": "#/$defs/package_contract"},
+    "gate_policy": {"$ref": "#/$defs/gate_policy"},
+    "execution_readiness": {"$ref": "#/$defs/execution_readiness"},
+    "claims_not_supported": {"$ref": "#/$defs/nonempty_strings"},
+    "stop_conditions": {"$ref": "#/$defs/nonempty_strings"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "nonempty_strings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "design_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "protocol_id"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_id": {"const": "pythia410m-g5-fixed-map-localization-preregistration.v0.2"}
+      }
+    },
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "path", "sha256"],
+      "properties": {
+        "role": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "producer_source_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "source_revision", "required_reference", "source_files"],
+      "properties": {
+        "repository": {"const": "git@github.com:InvariantDynamics/neural-geometry.git"},
+        "source_revision": {"$ref": "#/$defs/commit"},
+        "required_reference": {"const": "origin/main"},
+        "source_files": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {"$ref": "#/$defs/source_file"}
+        }
+      }
+    },
+    "conformance_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "synthetic_fixture_execution_authorized",
+        "model_load_authorized",
+        "model_cache_or_weight_access_authorized",
+        "neural_geometry_lab_access_authorized",
+        "neural_record_generation_authorized",
+        "localization_measurement_authorized",
+        "shortcut_refit_or_reselection_authorized",
+        "primary_or_replication_access_authorized",
+        "atlas_admission_authorized",
+        "resonance_evaluation_authorized",
+        "product_promotion_authorized",
+        "outside_git_producer_output_required",
+        "independent_consumer_replay_required"
+      ],
+      "properties": {
+        "synthetic_fixture_execution_authorized": {"const": true},
+        "model_load_authorized": {"const": false},
+        "model_cache_or_weight_access_authorized": {"const": false},
+        "neural_geometry_lab_access_authorized": {"const": false},
+        "neural_record_generation_authorized": {"const": false},
+        "localization_measurement_authorized": {"const": false},
+        "shortcut_refit_or_reselection_authorized": {"const": false},
+        "primary_or_replication_access_authorized": {"const": false},
+        "atlas_admission_authorized": {"const": false},
+        "resonance_evaluation_authorized": {"const": false},
+        "product_promotion_authorized": {"const": false},
+        "outside_git_producer_output_required": {"const": true},
+        "independent_consumer_replay_required": {"const": true}
+      }
+    },
+    "synthetic_fixture_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_id", "seed", "cell_count", "opened_group_count",
+        "records_per_cell", "record_count", "sealed_replication_group_count",
+        "replication_group_count_opened", "synthetic_block_parameter_count",
+        "synthetic_final_norm_parameter_count", "synthetic_hidden_width",
+        "raw_neural_payload_present", "deterministic_records_required"
+      ],
+      "properties": {
+        "fixture_id": {"const": "g5-fixed-map-localization-synthetic-conformance-v0.1"},
+        "seed": {"const": 20260802},
+        "cell_count": {"const": 9},
+        "opened_group_count": {"const": 30},
+        "records_per_cell": {"const": 30},
+        "record_count": {"const": 270},
+        "sealed_replication_group_count": {"const": 4},
+        "replication_group_count_opened": {"const": 0},
+        "synthetic_block_parameter_count": {"const": 12500000},
+        "synthetic_final_norm_parameter_count": {"const": 2048},
+        "synthetic_hidden_width": {"const": 1024},
+        "raw_neural_payload_present": {"const": false},
+        "deterministic_records_required": {"const": true}
+      }
+    },
+    "algorithm_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transfer_mode", "input_dimension", "output_dimension",
+        "design_dimension_with_intercept", "frozen_candidate_map_required",
+        "frozen_normalizers_required", "evaluation_role",
+        "claim_bearing_groups_per_cell", "macro_error_tolerance",
+        "minimum_groups_within_tolerance", "direct_replay_fidelity_tolerance",
+        "required_controls", "generic_layer_interval_replay_required",
+        "terminal_layer_normalization_only_for_target_24",
+        "final_and_penultimate_observer_frames_required",
+        "each_cell_classified_independently", "all_cells_must_pass",
+        "scientific_gate_evaluated"
+      ],
+      "properties": {
+        "transfer_mode": {"const": "frozen_g4_map_without_refit"},
+        "input_dimension": {"const": 4},
+        "output_dimension": {"const": 4},
+        "design_dimension_with_intercept": {"const": 5},
+        "frozen_candidate_map_required": {"const": true},
+        "frozen_normalizers_required": {"const": true},
+        "evaluation_role": {"const": "primary_evaluation"},
+        "claim_bearing_groups_per_cell": {"const": 6},
+        "macro_error_tolerance": {"const": 0.5},
+        "minimum_groups_within_tolerance": {"const": 5},
+        "direct_replay_fidelity_tolerance": {"const": 0.0001},
+        "required_controls": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "string", "minLength": 1}},
+        "generic_layer_interval_replay_required": {"const": true},
+        "terminal_layer_normalization_only_for_target_24": {"const": true},
+        "final_and_penultimate_observer_frames_required": {"const": true},
+        "each_cell_classified_independently": {"const": true},
+        "all_cells_must_pass": {"const": false},
+        "scientific_gate_evaluated": {"const": false}
+      }
+    },
+    "cost_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_unit", "profile_id", "query_count",
+        "cell_specific_replay_cost_required", "g4_fixed_cost_reused_without_refit",
+        "g5_measurement_cost_charged_to_recurring_shortcut",
+        "profile_blending_forbidden",
+        "wall_time_memory_io_energy_financial_separate_from_flops",
+        "synthetic_costs_claim_bearing", "empirical_scaling_or_allometry_evaluated"
+      ],
+      "properties": {
+        "primary_unit": {"const": "flop_estimate"},
+        "profile_id": {"const": "cell_specific_fully_burdened_recurring_60"},
+        "query_count": {"const": 60},
+        "cell_specific_replay_cost_required": {"const": true},
+        "g4_fixed_cost_reused_without_refit": {"const": true},
+        "g5_measurement_cost_charged_to_recurring_shortcut": {"const": false},
+        "profile_blending_forbidden": {"const": true},
+        "wall_time_memory_io_energy_financial_separate_from_flops": {"const": true},
+        "synthetic_costs_claim_bearing": {"const": false},
+        "empirical_scaling_or_allometry_evaluated": {"const": false}
+      }
+    },
+    "package_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package_schema_version", "manifest_schema_version",
+        "required_artifact_paths", "exact_file_set_required", "symlinks_forbidden",
+        "atomic_publish_and_no_overwrite_required", "manifest_written_last",
+        "artifact_sha256_and_size_required", "producer_commit_in_provenance_required",
+        "attempt_and_failure_receipts_outside_package_required"
+      ],
+      "properties": {
+        "package_schema_version": {"const": "sno.system_resonance_g5_runner_conformance_package.v0.1"},
+        "manifest_schema_version": {"const": "sno.system_resonance_g5_runner_conformance_manifest.v0.1"},
+        "required_artifact_paths": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "string", "minLength": 1}},
+        "exact_file_set_required": {"const": true},
+        "symlinks_forbidden": {"const": true},
+        "atomic_publish_and_no_overwrite_required": {"const": true},
+        "manifest_written_last": {"const": true},
+        "artifact_sha256_and_size_required": {"const": true},
+        "producer_commit_in_provenance_required": {"const": true},
+        "attempt_and_failure_receipts_outside_package_required": {"const": true}
+      }
+    },
+    "gate_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer_required_checks", "independent_consumer_checks",
+        "pass_requires_every_producer_and_consumer_check", "pass_status",
+        "fail_status", "cli_exit_code_pass", "cli_exit_code_invalid_or_failed"
+      ],
+      "properties": {
+        "producer_required_checks": {"type": "array", "minItems": 13, "maxItems": 13, "items": {"type": "string", "minLength": 1}},
+        "independent_consumer_checks": {"type": "array", "minItems": 15, "maxItems": 15, "items": {"type": "string", "minLength": 1}},
+        "pass_requires_every_producer_and_consumer_check": {"const": true},
+        "pass_status": {"const": "producer_and_independent_consumer_synthetic_conformance_passed"},
+        "fail_status": {"const": "g5_runner_conformance_failed_closed"},
+        "cli_exit_code_pass": {"const": 0},
+        "cli_exit_code_invalid_or_failed": {"const": 1}
+      }
+    },
+    "execution_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "g5_scientific_execution_authorized",
+        "runner_blocker_resolved_only_after_source_bound_producer_and_independent_consumer_pass",
+        "new_source_bound_execution_protocol_required",
+        "explicit_one_shot_authorization_required", "replication_remains_unopened",
+        "remaining_blockers_after_conformance"
+      ],
+      "properties": {
+        "g5_scientific_execution_authorized": {"const": false},
+        "runner_blocker_resolved_only_after_source_bound_producer_and_independent_consumer_pass": {"const": true},
+        "new_source_bound_execution_protocol_required": {"const": true},
+        "explicit_one_shot_authorization_required": {"const": true},
+        "replication_remains_unopened": {"const": true},
+        "remaining_blockers_after_conformance": {"$ref": "#/$defs/nonempty_strings"}
+      }
+    }
+  }
+}

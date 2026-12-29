@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-shortcut-trial-execution.v0.3.schema.json",
+  "title": "NeuralShortcutTrialExecutionV03",
+  "description": "Closed one-shot execution binding for the frozen Pythia 410M G4 affine-ridge primary trial.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "claim_classification",
+    "predecessor_bindings",
+    "source_bindings",
+    "model_identity",
+    "model_snapshot_binding",
+    "runner_conformance_binding",
+    "frozen_design",
+    "resource_profile_binding",
+    "authorization",
+    "package_contract",
+    "finding_policy",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "neural-shortcut-trial-execution.v0.3"},
+    "protocol_id": {"const": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3"},
+    "contract_status": {"const": "one_shot_primary_execution_authorized"},
+    "evidence_stage": {"const": "E1"},
+    "evidence_stage_ceiling": {"const": "E2"},
+    "claim_classification": {"const": "merged_source_and_byte_attested_one_shot_primary_execution_binding_not_result"},
+    "predecessor_bindings": {"$ref": "#/$defs/predecessors"},
+    "source_bindings": {"$ref": "#/$defs/sources"},
+    "model_identity": {"$ref": "#/$defs/modelIdentity"},
+    "model_snapshot_binding": {"$ref": "#/$defs/packageBinding"},
+    "runner_conformance_binding": {"$ref": "#/$defs/packageBinding"},
+    "frozen_design": {"$ref": "#/$defs/frozenDesign"},
+    "resource_profile_binding": {"$ref": "#/$defs/resourceProfiles"},
+    "authorization": {"$ref": "#/$defs/authorization"},
+    "package_contract": {"$ref": "#/$defs/packageContract"},
+    "finding_policy": {"$ref": "#/$defs/findingPolicy"},
+    "claims_not_supported": {"$ref": "#/$defs/nonemptyStrings"},
+    "stop_conditions": {"$ref": "#/$defs/nonemptyStrings"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "nonemptyStrings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty"}
+    },
+    "repoBinding": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/nonempty"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "predecessors": {
+      "type": "object",
+      "required": ["base_trial", "cost_policy", "runner_conformance_contract", "model_attestation_contract", "model_attestation_reference"],
+      "properties": {
+        "base_trial": {"$ref": "#/$defs/repoBinding"},
+        "cost_policy": {"$ref": "#/$defs/repoBinding"},
+        "runner_conformance_contract": {"$ref": "#/$defs/repoBinding"},
+        "model_attestation_contract": {"$ref": "#/$defs/repoBinding"},
+        "model_attestation_reference": {"$ref": "#/$defs/repoBinding"}
+      },
+      "additionalProperties": false
+    },
+    "sourceBinding": {
+      "type": "object",
+      "required": ["repository", "merged_commit", "implementation_path", "implementation_sha256"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/nonempty"},
+        "merged_commit": {"$ref": "#/$defs/commit"},
+        "implementation_path": {"$ref": "#/$defs/nonempty"},
+        "implementation_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "required": ["producer", "consumer"],
+      "properties": {
+        "producer": {"$ref": "#/$defs/sourceBinding"},
+        "consumer": {"$ref": "#/$defs/sourceBinding"}
+      },
+      "additionalProperties": false
+    },
+    "modelIdentity": {
+      "type": "object",
+      "required": ["model_id", "revision", "source_layer_index", "target_layer_index", "device", "precision"],
+      "properties": {
+        "model_id": {"const": "EleutherAI/pythia-410m-deduped"},
+        "revision": {"const": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"},
+        "source_layer_index": {"const": 12},
+        "target_layer_index": {"const": 24},
+        "device": {"const": "cpu"},
+        "precision": {"const": "float32_model_native_execution"}
+      },
+      "additionalProperties": false
+    },
+    "packageBinding": {
+      "type": "object",
+      "required": ["package_id", "manifest_sha256"],
+      "properties": {
+        "package_id": {"$ref": "#/$defs/nonempty"},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "roleCounts": {
+      "type": "object",
+      "required": ["shortcut_training", "shortcut_calibration", "primary_evaluation", "replication"],
+      "properties": {
+        "shortcut_training": {"const": 15},
+        "shortcut_calibration": {"const": 9},
+        "primary_evaluation": {"const": 6},
+        "replication": {"const": 4}
+      },
+      "additionalProperties": false
+    },
+    "frozenDesign": {
+      "type": "object",
+      "required": [
+        "roster_group_count", "generated_group_count", "primary_group_count", "replication_group_count",
+        "replication_opened", "excluded_prompt_set_ids", "roster_sha256", "split_salt", "assignment_sha256",
+        "expected_role_counts", "metric_family_order", "penalty_grid", "primary_tolerance",
+        "minimum_primary_groups_within_tolerance", "target_permutation_seed"
+      ],
+      "properties": {
+        "roster_group_count": {"const": 34},
+        "generated_group_count": {"const": 30},
+        "primary_group_count": {"const": 6},
+        "replication_group_count": {"const": 4},
+        "replication_opened": {"const": false},
+        "excluded_prompt_set_ids": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"enum": ["weekdays_v0", "weekdays_shuffled_labels_v0"]}},
+        "roster_sha256": {"$ref": "#/$defs/sha256"},
+        "split_salt": {"const": "systems-resonance-pythia410m-g2-v0.1"},
+        "assignment_sha256": {"$ref": "#/$defs/sha256"},
+        "expected_role_counts": {"$ref": "#/$defs/roleCounts"},
+        "metric_family_order": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}},
+        "penalty_grid": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "primary_tolerance": {"const": 0.5},
+        "minimum_primary_groups_within_tolerance": {"const": 5},
+        "target_permutation_seed": {"const": 73021}
+      },
+      "additionalProperties": false
+    },
+    "resourceProfiles": {
+      "type": "object",
+      "required": ["cold_start_query_count", "byproduct_profile_status", "both_profiles_must_be_reported", "profile_blending_forbidden"],
+      "properties": {
+        "cold_start_query_count": {"const": 60},
+        "byproduct_profile_status": {"const": "unavailable_g4_requested_generation"},
+        "both_profiles_must_be_reported": {"const": true},
+        "profile_blending_forbidden": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "authorization": {
+      "type": "object",
+      "required": [
+        "authorized_by", "authorized_at", "authorization_source", "authorization_text_sha256", "one_shot_run_id",
+        "execution_authorized", "model_load_authorized", "data_generation_authorized", "shortcut_training_authorized",
+        "primary_evaluation_authorized", "replication_authorized", "explicit_one_shot_primary_authorization",
+        "authorization_consumed_on_model_load_attempt", "retry_under_same_protocol_authorized"
+      ],
+      "properties": {
+        "authorized_by": {"const": "Zac Nickens"},
+        "authorized_at": {"type": "string", "format": "date-time"},
+        "authorization_source": {"const": "direct_user_instruction_in_codex_task"},
+        "authorization_text_sha256": {"$ref": "#/$defs/sha256"},
+        "one_shot_run_id": {"type": "string", "pattern": "^pythia410m-g4-primary-"},
+        "execution_authorized": {"const": true},
+        "model_load_authorized": {"const": true},
+        "data_generation_authorized": {"const": true},
+        "shortcut_training_authorized": {"const": true},
+        "primary_evaluation_authorized": {"const": true},
+        "replication_authorized": {"const": false},
+        "explicit_one_shot_primary_authorization": {"const": true},
+        "authorization_consumed_on_model_load_attempt": {"const": true},
+        "retry_under_same_protocol_authorized": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "packageContract": {
+      "type": "object",
+      "required": ["required_artifact_paths", "outside_git_required", "exact_file_set_required", "symlinks_forbidden", "atomic_publish_required", "manifest_written_last", "failure_receipt_required"],
+      "properties": {
+        "required_artifact_paths": {"type": "array", "minItems": 7, "maxItems": 7, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}},
+        "outside_git_required": {"const": true},
+        "exact_file_set_required": {"const": true},
+        "symlinks_forbidden": {"const": true},
+        "atomic_publish_required": {"const": true},
+        "manifest_written_last": {"const": true},
+        "failure_receipt_required": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "findingPolicy": {
+      "type": "object",
+      "required": ["outcome_taxonomy", "preserve_null_negative_and_component_findings", "failed_affine_trial_not_global_irreducibility", "replication_requires_separate_authorization"],
+      "properties": {
+        "outcome_taxonomy": {"$ref": "#/$defs/nonemptyStrings"},
+        "preserve_null_negative_and_component_findings": {"const": true},
+        "failed_affine_trial_not_global_irreducibility": {"const": true},
+        "replication_requires_separate_authorization": {"const": true}
+      },
+      "additionalProperties": false
+    }
+  }
+}

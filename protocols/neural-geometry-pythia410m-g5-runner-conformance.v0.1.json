@@ -1,0 +1,199 @@
+{
+  "schema_version": "neural-localization-runner-conformance.v0.1",
+  "contract_id": "pythia410m-g5-fixed-map-localization-runner-conformance.v0.1",
+  "contract_status": "synthetic_runner_conformance_authorized",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E1",
+  "claim_classification": "source_bound_synthetic_software_conformance_only_not_localization_or_reducibility_evidence",
+  "design_binding": {
+    "path": "protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.2.json",
+    "sha256": "df3a1c32b6182c2e81b3a7f11603f2e274862f604397dff47a274259a1436551",
+    "protocol_id": "pythia410m-g5-fixed-map-localization-preregistration.v0.2"
+  },
+  "producer_source_binding": {
+    "repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+    "source_revision": "040047afc31911fddb907de8cc4bb1d3844b4e7b",
+    "required_reference": "origin/main",
+    "source_files": [
+      {
+        "role": "g5_localization_runner",
+        "path": "src/neural_geometry/system_resonance_g5_localization.py",
+        "sha256": "c9b08daafc57a6b77e2eb48a9366c164744ba944b959e51de7ac97847b470d00"
+      },
+      {
+        "role": "g4_affine_error_helper",
+        "path": "src/neural_geometry/system_resonance_g4_conformance.py",
+        "sha256": "bd55bf1dc47444c4d308f0f8c61969569e155eab0acfbfc64956c361e2d39f1b"
+      },
+      {
+        "role": "g3r_serialization_and_metric_helpers",
+        "path": "src/neural_geometry/system_resonance_g3r.py",
+        "sha256": "cba1e4f4f15fef512b110e509e0fb780cac050243580c95f743cd7ad1318e70e"
+      },
+      {
+        "role": "outside_git_path_guard",
+        "path": "src/neural_geometry/smoke_gpt2.py",
+        "sha256": "15e26211ddfc99902edfdf88a70fd44a65a0903c968f0ded417aaa739134f6e1"
+      },
+      {
+        "role": "producer_entrypoint_manifest",
+        "path": "pyproject.toml",
+        "sha256": "610c1eab8168faf5c29cff5761df76ecb3a1d9bed70c887598bbbdda2cd517d6"
+      },
+      {
+        "role": "producer_dependency_lock",
+        "path": "uv.lock",
+        "sha256": "9cb5373e8c0761e21afa8b5a1fbfe8e658dfc9ce856bbeea08b0d5b6b0c352fd"
+      }
+    ]
+  },
+  "conformance_boundary": {
+    "synthetic_fixture_execution_authorized": true,
+    "model_load_authorized": false,
+    "model_cache_or_weight_access_authorized": false,
+    "neural_geometry_lab_access_authorized": false,
+    "neural_record_generation_authorized": false,
+    "localization_measurement_authorized": false,
+    "shortcut_refit_or_reselection_authorized": false,
+    "primary_or_replication_access_authorized": false,
+    "atlas_admission_authorized": false,
+    "resonance_evaluation_authorized": false,
+    "product_promotion_authorized": false,
+    "outside_git_producer_output_required": true,
+    "independent_consumer_replay_required": true
+  },
+  "synthetic_fixture_contract": {
+    "fixture_id": "g5-fixed-map-localization-synthetic-conformance-v0.1",
+    "seed": 20260802,
+    "cell_count": 9,
+    "opened_group_count": 30,
+    "records_per_cell": 30,
+    "record_count": 270,
+    "sealed_replication_group_count": 4,
+    "replication_group_count_opened": 0,
+    "synthetic_block_parameter_count": 12500000,
+    "synthetic_final_norm_parameter_count": 2048,
+    "synthetic_hidden_width": 1024,
+    "raw_neural_payload_present": false,
+    "deterministic_records_required": true
+  },
+  "algorithm_contract": {
+    "transfer_mode": "frozen_g4_map_without_refit",
+    "input_dimension": 4,
+    "output_dimension": 4,
+    "design_dimension_with_intercept": 5,
+    "frozen_candidate_map_required": true,
+    "frozen_normalizers_required": true,
+    "evaluation_role": "primary_evaluation",
+    "claim_bearing_groups_per_cell": 6,
+    "macro_error_tolerance": 0.5,
+    "minimum_groups_within_tolerance": 5,
+    "direct_replay_fidelity_tolerance": 0.0001,
+    "required_controls": [
+      "frozen_g4_training_mean",
+      "same_cell_source_persistence",
+      "deterministic_target_permutation_seed_73021",
+      "frozen_g4_flat_feature_ablation"
+    ],
+    "generic_layer_interval_replay_required": true,
+    "terminal_layer_normalization_only_for_target_24": true,
+    "final_and_penultimate_observer_frames_required": true,
+    "each_cell_classified_independently": true,
+    "all_cells_must_pass": false,
+    "scientific_gate_evaluated": false
+  },
+  "cost_contract": {
+    "primary_unit": "flop_estimate",
+    "profile_id": "cell_specific_fully_burdened_recurring_60",
+    "query_count": 60,
+    "cell_specific_replay_cost_required": true,
+    "g4_fixed_cost_reused_without_refit": true,
+    "g5_measurement_cost_charged_to_recurring_shortcut": false,
+    "profile_blending_forbidden": true,
+    "wall_time_memory_io_energy_financial_separate_from_flops": true,
+    "synthetic_costs_claim_bearing": false,
+    "empirical_scaling_or_allometry_evaluated": false
+  },
+  "package_contract": {
+    "package_schema_version": "sno.system_resonance_g5_runner_conformance_package.v0.1",
+    "manifest_schema_version": "sno.system_resonance_g5_runner_conformance_manifest.v0.1",
+    "required_artifact_paths": [
+      "synthetic/fixture.json",
+      "results/cell_results.json",
+      "cost/cell_cost_ledger.json",
+      "conformance/checks.json",
+      "provenance/provenance.json",
+      "operations/telemetry.json"
+    ],
+    "exact_file_set_required": true,
+    "symlinks_forbidden": true,
+    "atomic_publish_and_no_overwrite_required": true,
+    "manifest_written_last": true,
+    "artifact_sha256_and_size_required": true,
+    "producer_commit_in_provenance_required": true,
+    "attempt_and_failure_receipts_outside_package_required": true
+  },
+  "gate_policy": {
+    "producer_required_checks": [
+      "g5-design-binding",
+      "frozen-map-and-normalizers",
+      "exact-nine-cell-roster",
+      "opened-thirty-group-roster",
+      "replication-remained-sealed",
+      "generic-layer-replay-kernel",
+      "final-and-penultimate-observer-kernel",
+      "cell-specific-cost-accounting",
+      "complete-270-record-fixture",
+      "all-controls-and-cell-results-reported",
+      "no-raw-neural-payload",
+      "exact-atomic-package",
+      "synthetic-only-claim-boundary"
+    ],
+    "independent_consumer_checks": [
+      "contract-and-design-binding",
+      "producer-source-binding",
+      "exact-package-integrity",
+      "deterministic-fixture-reconstruction",
+      "cell-and-group-roster-replay",
+      "replication-exclusion",
+      "generic-replay-self-test-adjudication",
+      "observer-self-test-adjudication",
+      "fixed-map-result-replay",
+      "control-family-replay",
+      "cell-classification-replay",
+      "cell-cost-replay",
+      "producer-check-replay",
+      "provenance-and-telemetry-redaction",
+      "synthetic-only-authorization-boundary"
+    ],
+    "pass_requires_every_producer_and_consumer_check": true,
+    "pass_status": "producer_and_independent_consumer_synthetic_conformance_passed",
+    "fail_status": "g5_runner_conformance_failed_closed",
+    "cli_exit_code_pass": 0,
+    "cli_exit_code_invalid_or_failed": 1
+  },
+  "execution_readiness": {
+    "g5_scientific_execution_authorized": false,
+    "runner_blocker_resolved_only_after_source_bound_producer_and_independent_consumer_pass": true,
+    "new_source_bound_execution_protocol_required": true,
+    "explicit_one_shot_authorization_required": true,
+    "replication_remains_unopened": true,
+    "remaining_blockers_after_conformance": [
+      "clean merged Systems Resonance independent-consumer commit not yet frozen",
+      "new G5 source-bound scientific execution protocol absent",
+      "explicit one-shot G5 localization authorization absent"
+    ]
+  },
+  "claims_not_supported": [
+    "Synthetic G5 runner conformance is not a neural localization measurement.",
+    "Conformance does not establish that the G4 map transfers to any neighboring layer or observer frame.",
+    "Conformance does not open, generate, infer, or authorize any of the four G4 replication groups.",
+    "Conformance does not establish resonance, atlas admission, scaling, allometry, mechanism, operational savings, or product readiness."
+  ],
+  "stop_conditions": [
+    "Stop before model load, cache access, neural record generation, localization evaluation, or replication access.",
+    "Reject any package that cannot be reconstructed independently from the exact frozen design and G4 reference artifacts.",
+    "Preserve the historical v0.2 capability audit; record the resolved producer capability only in this additive source-bound contract and its validation evidence.",
+    "Require a new protocol version and explicit one-shot authorization before any real G5 measurement."
+  ]
+}

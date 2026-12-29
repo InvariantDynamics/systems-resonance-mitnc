@@ -1,0 +1,75 @@
+{
+  "all_required_checks_passed": true,
+  "checks": [
+    {
+      "check_id": "execution-binding-preflight",
+      "status": "pass"
+    },
+    {
+      "check_id": "pre-model-load-split-lock",
+      "status": "pass"
+    },
+    {
+      "check_id": "frozen-roster-and-role-counts",
+      "status": "pass"
+    },
+    {
+      "check_id": "replication-remained-unopened",
+      "status": "pass"
+    },
+    {
+      "check_id": "finite-four-vector-records",
+      "status": "pass"
+    },
+    {
+      "check_id": "direct-replay-fidelity",
+      "status": "pass"
+    },
+    {
+      "check_id": "training-only-normalization",
+      "status": "pass"
+    },
+    {
+      "check_id": "calibration-only-selection-and-no-refit",
+      "status": "pass"
+    },
+    {
+      "check_id": "all-controls-reported",
+      "status": "pass"
+    },
+    {
+      "check_id": "dual-profile-cost-reporting",
+      "status": "pass"
+    },
+    {
+      "check_id": "continuous-complete-primary-reporting",
+      "status": "pass"
+    },
+    {
+      "check_id": "exact-complete-package",
+      "status": "pass"
+    },
+    {
+      "check_id": "telemetry-and-claim-boundary",
+      "status": "pass"
+    }
+  ],
+  "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+  "replication_opened": false,
+  "required_check_ids": [
+    "execution-binding-preflight",
+    "pre-model-load-split-lock",
+    "frozen-roster-and-role-counts",
+    "replication-remained-unopened",
+    "finite-four-vector-records",
+    "direct-replay-fidelity",
+    "training-only-normalization",
+    "calibration-only-selection-and-no-refit",
+    "all-controls-reported",
+    "dual-profile-cost-reporting",
+    "continuous-complete-primary-reporting",
+    "exact-complete-package",
+    "telemetry-and-claim-boundary"
+  ],
+  "schema_version": "sno.system_resonance_g4_execution_checks.v0.1"
+}

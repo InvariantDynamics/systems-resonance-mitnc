@@ -1,0 +1,56 @@
+{
+  "schema_version": "system-resonance-g4-cost-planning-reference.v0.1",
+  "reference_id": "neural-geometry-pythia410m-g4-cost-planning.v0.1",
+  "claim_classification": "e1_cost_policy_planning_only_not_shortcut_or_reducibility_evidence",
+  "source": {
+    "g3r_reference_receipt_path": "artifacts/reference/neural-geometry-pythia410m-g3r-dry-run.v0.1.json",
+    "g3r_reference_receipt_sha256": "3ba277e30819a869043a455fd20a026c66ba79066ad54ee178c091a28880080f",
+    "g3r_package_id": "g3r_dry_run_767e51780e4b405a85acc5e9c2140a80",
+    "g3r_cost_ledger_relative_path": "cost/cost_ledger.json",
+    "g3r_cost_ledger_sha256": "41f8dffa45f24bf9abe54ff778139a5833e9ebdaaba4baa26f4c467518f91c98",
+    "g3r_estimator_version": "g3r_transformer_component_flops.v0.1",
+    "g3r_values_claim_bearing": false
+  },
+  "observed_planning_values": {
+    "dry_run_group_count": 2,
+    "baseline_execution_flops_per_group": 19045748736,
+    "baseline_verification_flops_per_group": 258048,
+    "baseline_total_flops_per_group": 19046006784,
+    "shortcut_frame_construction_flops_per_group": 7168,
+    "values_equal_across_both_g3r_groups": true
+  },
+  "analytic_cost_boundary": {
+    "training_group_count": 15,
+    "calibration_group_count": 9,
+    "training_plus_calibration_target_count": 24,
+    "primary_group_count": 6,
+    "minimum_cold_start_target_generation_flops": 457104162816,
+    "six_query_baseline_flops": 114276040704,
+    "minimum_target_generation_to_six_query_baseline_ratio": 4.0,
+    "lower_bound_excludes_blocks_1_through_12_metric_extraction_ridge_fit_inference_and_io": true,
+    "six_query_fully_burdened_positive_gain_feasible": false
+  },
+  "pre_outcome_horizon_selection": {
+    "existing_g2_sensitivity_multipliers": [
+      1,
+      10,
+      100
+    ],
+    "candidate_query_counts": [
+      6,
+      60,
+      600
+    ],
+    "selected_recurring_query_count": 60,
+    "selection_rule": "Choose the smallest already-preregistered G2 sensitivity horizon strictly above the analytic lower-bound target count of 24.",
+    "selected_before_model_load_or_g4_data_generation": true,
+    "selection_uses_shortcut_outcomes": false,
+    "performance_generalization_to_60_queries_authorized": false
+  },
+  "claims_not_supported": [
+    "The G3R dry-run cost values establish shortcut gain.",
+    "A 60-query cost horizon establishes performance transfer, computational scaling, or a real operational workload.",
+    "The two G3R groups estimate the full 34-group cost distribution.",
+    "The byproduct profile is eligible without separate lineage and independence evidence."
+  ]
+}

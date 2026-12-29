@@ -1,0 +1,406 @@
+\section{A Task-Conditioned Resonance Certificate}
+\label{sec:resonance}
+
+The intuitive definition of resonance is constructive amplification through
+alignment. The scientific difficulty lies in deciding what is amplified, what
+is aligned, and what prevents destructive gain from receiving the same label.
+This section proposes a certificate rather than a universal scalar. The
+certificate is evaluated for a candidate region \(\Omega\subseteq\A\), an
+observer frame \(f\), a task \(\Task\), a resource profile \(\rho\), and a
+horizon \(H\).
+
+\subsection{Computational shortcut gain and task validity}
+
+Draft 1.5 allowed the first certificate component to be a generic ratio of
+useful response to supplied intervention. That form proved too permissive: a
+favorable outcome measure could be relabeled as gain even when no computational
+shortcut had been demonstrated. Draft 2.0 therefore makes reducibility prior to
+resonance.
+
+Let \(q_{\Task}\) be a declared query, \(b\) the reference procedure, and \(m\)
+an admissible shortcut. Let \(C_b\) and \(C_m\) be their fully declared costs
+under matched frame \(f\), resource profile \(\rho\), region \(\Omega\), and
+horizon \(H\). Let \(\epsilon_m\) and \(c_m\) denote held-out task error and
+coverage. When
+\(\epsilon_m\leq\epsilon_{\Task}\) and \(c_m\geq\tau_{\mathrm{cov}}\), define
+\begin{equation}
+\mathcal{A}_{\Task}
+\bigl(
+\Omega;f,q_{\Task},\rho,H
+\bigr)
+=
+\log
+\frac{C_b(q_{\Task};\Omega,f,\rho,H)}
+{C_m(q_{\Task};\Omega,f,\rho,H)}.
+\label{eq:task-gain}
+\end{equation}
+If error, coverage, provenance, or cost eligibility fails, the shortcut is not
+admissible and \(\mathcal{A}_{\Task}\) cannot be used in a claim-bearing
+certificate.
+
+Cost accounting must state whether it includes construction, calibration,
+inference, maintenance, and amortization. Different units---for example FLOPs,
+wall-clock time, memory, energy, money, and human effort---remain separate
+profiles unless a preregistered conversion rule is independently justified.
+A byproduct profile is eligible only when the claimed upstream computation was
+performed for an independent purpose; a cost incurred to create the shortcut's
+training target cannot be retroactively declared free.
+
+Useful work \(W_{\Task}\), material losses, and intervention input remain
+necessary outcome measures, but they no longer substitute for reducibility.
+For a physical oscillator, useful work might be displacement or power transfer
+inside stress limits. For a service graph it might be valid transactions or
+satisfied service objectives. For a neural system it might be bounded-error
+prediction of a declared representation query. These task measures establish
+validity and practical relevance; Equation~\eqref{eq:task-gain} supplies the
+certificate's computational gain.
+
+\subsection{Dissipation, intervention burden, and stress}
+
+Let
+\begin{equation}
+\mathcal{D}
+\bigl(
+\Omega;f,\Task,\rho,H
+\bigr)
+=
+\E\left[
+\int_0^H
+\ell_{\mathrm{diss}}(x,u,t)\,dt
+\right]
+\end{equation}
+measure dissipative loss, and let
+\begin{equation}
+\mathcal{E}_{u}
+\bigl(
+\Omega;f,\Task,\rho,H
+\bigr)
+=
+\E\left[
+\int_0^H
+u(t)^{\top}R(x,t)u(t)\,dt
+\right]
+\label{eq:control-effort}
+\end{equation}
+measure corrective intervention burden. These terms are separated because a
+system can require little explicit control while wasting substantial supplied
+work, or it can be thermodynamically efficient while demanding continuous
+human correction.
+
+Component stress is represented by a vector
+\begin{equation}
+\vect{\mathcal{S}}
+\bigl(
+\Omega;H
+\bigr)
+=
+\left[
+s_1,\ldots,s_p
+\right]^{\top},
+\end{equation}
+where each \(s_i\) measures cumulative load, saturation, error budget
+consumption, degradation, fatigue, or human burden relative to a declared safe
+limit. Aggregating stress into a mean is usually unsafe. One component can be
+destroyed while the average remains acceptable. The resonance certificate
+therefore requires componentwise or risk-weighted bounds
+\begin{equation}
+\Prob\left(
+s_i\leq \tau_{S_i}
+\;\text{for all }i
+\right)
+\geq
+1-\delta_S.
+\label{eq:stress-bound}
+\end{equation}
+
+\subsection{Return, persistence, and drift}
+
+Resonance is defined over a region because complex systems change. Let
+\(\mathcal{D}_{\Delta}\) be a declared disturbance family. For perturbation
+\(\Delta\sim\mathcal{D}_{\Delta}\), define the finite-horizon return
+probability
+\begin{equation}
+P_{\mathrm{return}}
+\bigl(
+\Omega,H_r
+\bigr)
+=
+\Prob\left(
+\exists\,t\leq H_r:
+X_t\in\Omega
+\;\middle|\;
+X_0=x+\Delta,\,
+x\in\Omega
+\right).
+\label{eq:return}
+\end{equation}
+The support, severity distribution, covariance or dependence structure, and
+sampling prevalence of \(\mathcal{D}_{\Delta}\) must be specified before
+return testing; otherwise the return probability can be improved by silently
+weakening the perturbations. Section~\ref{sec:research-program} incorporates
+this requirement into the validation protocol.
+Return alone is not enough; an intervention that resets the system through a
+high-cost rebuild can produce a nominal return while consuming unacceptable
+burden. Recovery cost and time are therefore reported with
+\(P_{\mathrm{return}}\).
+
+\begin{samepage}
+Let \(d_{\Omega}(x)\) be distance to the candidate region under a declared
+metric. Define the local drift estimate by
+\begin{equation}
+\mathcal{V}_{\mathrm{drift}}
+=
+\E\left[
+\frac{d}{dt}d_{\Omega}(X_t)
+\;\middle|\;
+X_t\in \mathcal{N}(\Omega)
+\right],
+\end{equation}
+\end{samepage}
+with regime-change tests used where smooth distance is inappropriate. A
+resonant region need not be static. It may be an orbit, a synchronized regime,
+a moving viable set, or a metastable operating band. What matters is that the
+system can remain within or recover to a region satisfying the certificate
+under the declared disturbances and control budget.
+
+The evaluation horizon must contract when the system changes faster than the
+observer can refresh and recalibrate. Let \(H_{\Task}\) be the maximum horizon
+required by the task. Define the calibration horizon
+\begin{equation}
+H_{\mathrm{cal}}(t)
+=
+\sup
+\left\{
+h\leq H_{\Task}
+:
+\Prob\!\left(
+\text{certificate calibration remains valid on }[t,t+h]
+\given
+Y_{f,[0,t]}
+\right)
+\geq
+1-\delta_H
+\right\},
+\label{eq:calibration-horizon}
+\end{equation}
+and let \(H_{\mathrm{regime}}(t)\) be the estimated time to a material regime
+change under the current change-point model. If
+\(H_{\mathrm{refresh}}(t)\) is the time until the observer can incorporate a
+new complete frame, the effective horizon is
+\begin{equation}
+H(t)
+=
+\min
+\left\{
+H_{\Task},
+H_{\mathrm{cal}}(t),
+H_{\mathrm{regime}}(t),
+H_{\mathrm{refresh}}(t)
+\right\}.
+\label{eq:adaptive-horizon}
+\end{equation}
+An increase in \(\lvert\mathcal{V}_{\mathrm{drift}}\rvert\), a loss of
+calibration, or a regime-change alarm therefore shortens \(H(t)\). A confirmed
+structural change invalidates the prior certificate beyond the change point;
+evaluation resumes only after the observer frame, baseline, and boundary
+estimate have been refreshed. An adaptive horizon does not permit an
+undesirable result to be hidden by retrospective window selection. Its update
+rule and alarm thresholds must be preregistered.
+
+\subsection{Observability and boundary confidence}
+
+An unobserved failure boundary can turn apparent resonance into a perceptual
+shadow. Let
+\(\SO_{\mathrm{struct}}(Z;f,\Task,\rho)\) measure access to the structural
+targets needed for the certificate. Let
+\(\mathcal{V}_{\partial\Omega}\in[0,1]\) represent validation confidence in the
+estimated region boundary. This quantity may combine held-out boundary probes,
+coverage of known failure modes, calibration error, and uncertainty under
+distribution shift.
+
+The two terms answer different questions. Structural observability asks
+whether the observer has access to the relevant topology, coupling, or latent
+structure. Boundary confidence asks how well the favorable region and its
+failure frontier have been tested. A model can see the right variables and
+still estimate the wrong boundary.
+
+\subsection{Certificate definition}
+
+A claim-bearing certificate is downstream of a hash-bound
+\term{Reducibility Atlas} entry whose status is
+\texttt{supported\_reducibility}. Instrument-calibration studies may compute
+the eight-component vector before such admission, but their outputs are
+certificate measurements rather than System Resonance evidence.
+
+\begin{definition}[Resonance certificate]
+For candidate region \(\Omega\), observer frame \(f\), task \(\Task\), resource
+profile \(\rho\), and effective horizon \(H(t)\), the resonance certificate is
+the profile
+\begin{equation}
+\mathcal{C}_{R}
+\bigl(
+\Omega;f,\Task,\rho,H(t)
+\bigr)
+=
+\left(
+\mathcal{A}_{\Task},
+\mathcal{D},
+\mathcal{E}_{u},
+\vect{\mathcal{S}},
+P_{\mathrm{return}},
+\mathcal{C}_{\mathrm{recovery}},
+\SO_{\mathrm{struct}},
+\mathcal{V}_{\partial\Omega}
+\right),
+\label{eq:certificate}
+\end{equation}
+reported with uncertainty, baselines, and evidence stage.
+\end{definition}
+
+\begin{definition}[Task-conditioned resonance-episode candidate]
+A candidate region \(\Omega_R\subseteq\A\) is eligible for the label
+\texttt{resonance\_episode\_candidate} for
+\((f,\Task,\rho,H)\) only when it is bound to a
+\texttt{supported\_reducibility} atlas entry and its certificate satisfies
+every predeclared threshold:
+\begin{align}
+\mathcal{A}_{\Task}
+&\geq \tau_A,
+&
+\mathcal{D}
+&\leq \tau_D,
+&
+\mathcal{E}_u
+&\leq \tau_E,
+\nonumber\\
+\vect{\mathcal{S}}
+&\preceq \vect{\tau}_S,
+&
+P_{\mathrm{return}}
+&\geq \tau_P,
+&
+\mathcal{C}_{\mathrm{recovery}}
+&\leq \tau_C,
+\nonumber\\
+\SO_{\mathrm{struct}}
+&\geq \tau_O,
+&
+\mathcal{V}_{\partial\Omega}
+&\geq \tau_V.
+\label{eq:resonant-region}
+\end{align}
+Thresholds, confidence levels, disturbance families, baselines, and material
+exclusions must be specified before evaluation.
+\end{definition}
+
+Thresholds are not free parameters to be tuned against the test result. Hard
+safety, policy, and viability limits supply non-negotiable bounds. Remaining
+thresholds are set from a separate calibration set, baseline operating
+quantiles, domain risk tolerance, and the minimum practically material task
+effect. The derivation, uncertainty, and decision owner for each threshold are
+preregistered. The full certificate vector is reported before any scalar
+ranking, together with sensitivity over a justified threshold range. Post hoc
+threshold adjustment requires a new evaluation; it cannot retroactively
+certify the same observations.
+
+Vector thresholding is logically prior to scalarization. Define the eligible
+set
+\begin{equation}
+\mathfrak{E}_{R}(t)
+=
+\left\{
+\Omega\subseteq\A
+:
+\mathcal{C}_R
+\bigl(
+\Omega;f,\Task,\rho,H(t)
+\bigr)
+\text{ satisfies every threshold in
+Equation~\eqref{eq:resonant-region}}
+\right\}.
+\label{eq:eligible-resonance-set}
+\end{equation}
+A scalar score may be constructed only to rank candidates inside
+\(\mathfrak{E}_{R}(t)\), for example
+\begin{equation}
+\widehat{\Res}
+=
+g\left(
+\mathcal{C}_R;\vect{\omega}
+\right),
+\end{equation}
+but \(g\) and \(\vect{\omega}\) encode policy. They determine how much stress
+can be exchanged for output, how much uncertainty can be tolerated, and whose
+burden counts. Those decisions should remain inspectable rather than disappear
+inside a proprietary ``health'' number. No value of
+\(g(\mathcal{C}_R;\vect{\omega})\) can compensate for failure of a hard
+certificate threshold. If candidate burdens remain noncommensurate, Pareto or
+declared lexicographic comparison is retained instead of \(g\).
+
+\subsection{Why high gain is insufficient}
+
+Under the certificate definition, no threshold on
+\(\mathcal{A}_{\Task}\) alone is sufficient to qualify a resonance episode.
+This is a definition-level consequence, not an independent theorem: the other
+seven components impose distinct constraints in
+Equation~\eqref{eq:resonant-region}. A trajectory can produce arbitrarily high
+short-horizon output while violating stress, dissipation, viability, or return
+requirements. The familiar physical case is destructive resonance. Software
+analogues include throughput achieved by exhausting queues or error budgets;
+organizational analogues include output achieved through unsustainable human
+load; neural analogues include task changes produced by activation
+perturbations that collapse other capabilities or behave unpredictably off the
+measured distribution.
+
+The point is not semantic caution. It changes the optimization target. If gain
+alone is rewarded, a controller can exploit unmeasured boundaries. If the
+certificate includes component stress, recovery, observer access, and boundary
+validation, the controller must produce useful response while preserving the
+system's capacity to continue.
+
+\subsection{Resonance is not optimization}
+
+Conventional optimization seeks a point or policy
+\begin{equation}
+(x^\star,\pi^\star)
+=
+\arg\min_{x,\pi}
+J(x,\pi).
+\end{equation}
+The optimum is only as complete as \(J\). It may be brittle, poorly observed,
+or expensive to maintain under disturbances. Resonance instead asks whether a
+region satisfies a multi-constraint certificate across a distribution of
+states and perturbations. An optimizer may be used to search for candidate
+regions, but optimality under one objective does not establish resonance.
+
+The distinction can be expressed through margin. Let
+\(m_j(x)=\tau_j-c_j(x)\) denote distance from a certificate boundary. Two
+configurations can have the same objective value while one possesses greater
+minimum margin,
+\begin{equation}
+m_{\min}(x)
+=
+\min_j m_j(x).
+\end{equation}
+The higher-margin configuration may support comparable useful work with
+greater tolerance to uncertainty and disturbance. Resonance is thus closer to
+a robust viable operating regime than to a sharp local optimum.
+
+\subsection{Alignment as an inferred relation}
+
+The word \term{alignment} in this theory names an inferred relation, not an
+unobserved essence. Evidence for alignment is present when a declared input or
+intervention couples reliably to a task-relevant mode; useful response rises
+relative to control burden; dissipation and stress remain bounded; the effect
+survives perturbation and held-out conditions; and plausible alternative
+explanations are weakened by controls. In a periodic physical system, phase
+and modal analysis may identify the relation directly. In a service graph,
+alignment may appear when deployment topology, scaling policy, dependency
+structure, and workload produce stable service with less corrective action. In
+a neural system, it may appear when a geometrically structured intervention
+outperforms norm-matched random and linear baselines without degrading
+untargeted behavior.
+
+These examples are hypotheses with different measurement models. The general
+certificate creates a common argumentative structure; only domain-specific
+evidence can establish that the structure corresponds to a real phenomenon.

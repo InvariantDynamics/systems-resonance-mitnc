@@ -1,0 +1,228 @@
+\section{Implemented Evidence and Theory Revision}
+\label{sec:evidence-update}
+
+Draft 1.5 was an E0 theoretical synthesis. The research harness built from that
+paper has since produced E1 executable contracts and bounded E2 internal
+results. This section incorporates those results without treating a successful
+run, a polished artifact, or a synthetic threshold pass as external validation.
+The evidence stages used here are: E0 for theory or hypothesis; E1 for an
+implemented instrument or executable contract; E2 for an internally controlled
+or synthetic result; E3 for externally relevant benchmark or domain
+validation; E4 for independent replication; and E5 for mechanistic or strongly
+causal support where the domain permits it.\endnote{The exact protocols,
+reports, retained packages, and claim rules summarized in this section are in
+Invariant Dynamics, \emph{Systems Resonance Research Harness}, commit
+\texttt{62bc121}, August 2, 2026,
+\url{https://github.com/InvariantDynamics/systems-resonance-mitnc/tree/62bc121853ad03bac3ce8f70c44595764d08a6fc}.
+The repository documents exact interpreter versions, commands, protocol
+hashes, package hashes, and first-run exit semantics.}
+
+\begin{singlespace}
+\small
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{0.16\textwidth}
+  >{\raggedright\arraybackslash}p{0.17\textwidth}
+  >{\raggedright\arraybackslash}p{0.41\textwidth}
+  >{\raggedright\arraybackslash}p{0.14\textwidth}}
+\caption{Evidence incorporated into Draft 2.0.}\label{tab:draft2-evidence}\\
+\toprule
+\textbf{Slice} & \textbf{Stage and disposition} &
+\textbf{Bounded finding} & \textbf{Resonance status}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Slice} & \textbf{Stage and disposition} &
+\textbf{Bounded finding} & \textbf{Resonance status}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Duffing R0 &
+E2 synthetic calibration; passed instrument gate &
+All eight certificate components executed over 21 cells; 7 gain-only false
+positives were rejected by the full vector. &
+Not evaluated; no prior reducibility entry.\\
+
+Duffing R1.1 &
+E2 within-system calibration; passed &
+The displacement-only frame matched all 18 held-out oracle decisions; the
+time-permuted control rejected every oracle-positive cell. &
+Not evaluated; no prior reducibility entry.\\
+
+Duffing R1.2 and clipping &
+E2 negative results; scientific gates failed &
+Neither degradation family generated an unsafe unprotected false positive, so
+the proposed safety mechanism was not exercised. &
+No positive claim.\\
+
+Double integrator R1.3--R1.4 &
+E2 analytic calibration; mixed safety--coverage finding &
+Point-valued clipping created false certificates; conservative guards reduced
+hazard while sacrificing viable-state coverage. &
+Instrument finding only.\\
+
+G6 measurement semantics &
+E2 confirmatory negative; unique claim nullified &
+Censored-interval semantics removed all held-out unsafe passes without unique
+help from the current structural-observability score and rejected 16 of 24
+viable states. &
+No positive claim.\\
+
+Neural G4 v0.3 &
+E2 exact-roster candidate; replication unopened &
+A frozen affine map predicted one Pythia 410M layer query narrowly better than
+frozen controls with positive recurring-60 FLOP gain. &
+Candidate reducibility only.\\
+
+Neural G5 &
+E1 design and conformance; execution blocked &
+The nine-cell fixed-map design and synthetic runner conform, but the merged
+producer lacks a scientific model-running entrypoint and authorization. &
+No localization or atlas admission.\\
+\end{longtable}
+\end{singlespace}
+
+\subsection{The certificate became executable}
+
+The first Duffing protocol implemented the exact eight-component vector over a
+21-cell forcing-amplitude and forcing-frequency sweep. Eleven cells passed all
+declared thresholds, ten failed at least one, and seven of the failures would
+have been admitted by a gain-only control. For example, the cell at forcing
+amplitude \(0.7\) and frequency \(1.2\) passed its gain threshold while failing
+dissipation, intervention burden, displacement stress, and velocity stress.
+The result supplies a constructive counterexample to gain-only classification,
+but only inside the frozen synthetic protocol. It does not promote the
+definition-level consequence in Section~\ref{sec:resonance} into a general
+theorem.
+
+The held-out Duffing observer calibration then evaluated 18 interleaved cells
+without changing the R0 thresholds. A noiseless displacement-only observer
+with fixed stride-4 sampling matched all ten oracle-positive and eight
+oracle-negative decisions. The access-matched time-permuted control rejected
+all ten positives. This established that the implemented decision pipeline did
+not require direct velocity access in that narrow setting; it did not show that
+partial observation is generally sufficient.
+
+The next two protocols are more important for scientific discipline than for a
+positive result. Across the frozen degradation surface and a separately
+versioned clipping fixture, disabling structural observability produced zero
+unsafe false positives. Both protocols therefore returned exit status 2 and
+failed their preregistered informativeness gates. The fixtures, thresholds, and
+outcomes remain preserved rather than being retuned after inspection. These
+studies showed that a fail-closed evaluator can be too conservative while
+still providing no evidence that the component under test caused the safe
+decision.
+
+\subsection{The safety interpretation failed under honest measurement semantics}
+
+An analytic double-integrator viability kernel supplied an independently
+defined safety boundary. In the first 31-state study, velocity clipping created
+six false certificates among ten unsafe states when the
+structural-observability component was disabled. The protected vector blocked
+all six but also rejected four of 21 viable states. A subsequent 560-state map
+over 42 clipping/threshold configurations exposed a non-scalar frontier:
+coverage-preserving settings admitted two unsafe cells, while the
+safety-maximizing point rejected 22 viable states. No single optimum was
+declared because the protocol supplied no exchange rate between unsafe
+admission and lost viable-state coverage.
+
+That apparent component-specific safety value did not survive G6. The frozen
+kill test treated a clipped velocity as a censored interval rather than an
+exact endpoint. On 48 held-out states, the legacy point interpretation admitted
+18 of 24 unsafe states. Boundary-confidence uncertainty and full interval
+propagation each removed all 18 without the structural-observability guard.
+Adding the oracle-scored guard removed no additional unsafe pass. Correct
+semantics were also severely conservative, rejecting 16 of 24 viable states.
+The narrow claim that the current structural-observability component uniquely
+prevented clipping-induced false certificates is therefore nullified. The
+remaining research question concerns calibrated selective prediction and
+coverage recovery under honest uncertainty, not defense of the prior
+mechanism.
+
+\subsection{Reducibility became a prerequisite}
+
+The initial physical studies calibrated the certificate but did not establish
+a computational shortcut. They therefore cannot be reclassified after the fact
+as System Resonance evidence. The accepted theory revision now orders the
+program around a source-owned Reducibility Atlas entry, as specified in
+Section~\ref{sec:reducibility}. Task gain in the certificate is the bound
+shortcut gain from that exact entry, not a favorable performance ratio selected
+inside the resonance evaluation.
+
+This correction motivated an existing-system neural program rather than
+another invented fixture. G2 froze a query, baseline, ordered metric target,
+cost model, and producer contract. G3 found that an existing Pythia payload was
+only partially compatible and could not support the frozen replay, leakage,
+split, provenance, and cost requirements. G3R repaired the prospective producer
+path and passed producer and independent-consumer conformance with zero
+observed replay error. Those were E1 instrument results. They authorized
+planning, not a shortcut claim.
+
+\subsection{A narrow neural reducibility candidate}
+
+G4 v0.3 asked whether one 4-to-4 affine-ridge map could predict the ordered
+layer-24 vector from the layer-12 vector on untouched
+\texttt{EleutherAI/pythia-410m-deduped} prompt groups. The protocol bound one
+model revision, the complete eight-file and 1,824,952,788-byte model snapshot,
+clean producer and consumer commits, a 34-group roster, training-only
+normalization, calibration-only penalty selection, five frozen controls, full
+target-generation costs, and one authorization consumed before model load.
+The run opened 15 training, 9 calibration, and 6 primary groups. All four
+replication groups remained sealed.
+
+The candidate normalized macro error was
+\(0.49943623132091625\) against the frozen \(0.5\) tolerance. Exactly five of
+six primary groups were within tolerance; the retained outlier had RMSE
+\(1.2889467644094368\). The candidate was better than layer-12 persistence
+\((0.5488824054621864)\), the training mean
+\((0.7967564131105913)\), the flat-feature ablation
+\((0.7959706559883136)\), and the target-permutation control
+\((0.8117945180916429)\). Direct replay error was zero.
+
+The fully burdened recurring-60 FLOP profile had log shortcut gain
+\(0.4226459680384159\), a baseline-to-shortcut ratio of
+\(1.5259939496908002\), and break-even at
+\(39.31863005459756\) queries. The implied fractional FLOP reduction under the
+same estimator was approximately \(34.47\) percent. This is not a wall-clock,
+energy, memory, financial, carbon, or measured operational-savings result. The
+separate six-query upstream-byproduct profile was unavailable because the
+training and calibration targets had been generated for G4 itself.
+
+The disposition is deliberately narrow: an E2 exact-roster candidate pocket of
+computational reducibility for one model, query, observer frame, affine family,
+prompt roster, and cost profile. It does not establish a stable region,
+transfer, mechanism, scaling, allometry, or resonance. The narrow pass margin,
+minimum five-of-six coverage, and retained outlier make the result worth
+challenging rather than broadening.
+
+\subsection{The next measurement remains blocked}
+
+G5 freezes a fixed-map localization question over eight neighboring
+final-token layer cells and one penultimate-token observer ablation, producing
+270 planned cell-by-group observations across the 30 already opened G4 groups.
+The G4 affine map, ridge penalty, and normalizers cannot be refit or reselected,
+and the four replication groups remain sealed. Each cell will be classified
+independently so that a negative neighbor does not erase the retained G4
+candidate.
+
+Synthetic runner conformance passed without model access, but the source-bound
+execution preflight found that the merged producer exposes only synthetic
+entrypoints. It cannot load the model, generate the neural records, or publish
+the scientific package. Explicit one-shot authorization is also absent.
+Accordingly, no G5 model load, localization measurement, replication read,
+atlas admission, resonance evaluation, or product promotion has occurred.
+
+\subsection{What the evidence changes}
+
+The implemented program changes the paper in four ways. First, the certificate
+is now an executable fail-closed contract with exactly eight components, not
+only a conceptual list. Second, computational reducibility is a prerequisite
+for a claim-bearing resonance evaluation; the historical synthetic studies are
+instrument evidence, not resonance evidence. Third, the program has already
+produced a material nullification: correct censored-measurement semantics
+removed the current structural-observability component's claimed unique safety
+value in the double-integrator family. Fourth, the only positive reducibility
+result is a narrow unreplicated candidate, and no resonance episode has yet
+been evaluated. The generalized theory therefore remains at E0 even though
+parts of its instrumentation and bounded predicates have reached E1 and E2.

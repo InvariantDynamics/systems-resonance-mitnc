@@ -1,0 +1,134 @@
+{
+  "schema_version": "neural-retrospective-adapter-protocol.v0.1",
+  "protocol_id": "pythia410m-g3-retrospective-adapter.v0.1",
+  "contract_status": "retrospective_structure_audit_not_preregistered_claim_test",
+  "evidence_stage": "E1",
+  "claim_classification": "compatibility_audit_only_not_reducibility_evidence",
+  "source_query_contract": {
+    "path": "protocols/neural-geometry-pythia410m-producer-query.v0.1.json",
+    "sha256": "18c7c89afeafb62e5ea14a755bdc9a7414748be03052de54cfecd0a2a2c33c32"
+  },
+  "payload_binding": {
+    "lab_root_relative_path": "runs/pythia410m-counterfactual-payload",
+    "expected_files": [
+      "activations/final_token_layers_12_24.safetensors",
+      "behavior/final_token_layers_12_24.jsonl",
+      "cyclic_benchmark_execution_plan.json",
+      "metrics/metric_bundle.json",
+      "payload_run_summary.json"
+    ],
+    "disposition_required": "quarantined_exploratory_only",
+    "manifest_id_collision_required": true
+  },
+  "read_policy": {
+    "allowed_inspections": [
+      {
+        "path": "activations/final_token_layers_12_24.safetensors",
+        "mode": "safetensors_header_only"
+      },
+      {
+        "path": "behavior/final_token_layers_12_24.jsonl",
+        "mode": "keys_types_counts_and_identifiers_only"
+      },
+      {
+        "path": "cyclic_benchmark_execution_plan.json",
+        "mode": "declared_metadata_and_structure_only"
+      },
+      {
+        "path": "metrics/metric_bundle.json",
+        "mode": "keys_types_shapes_and_identifiers_only"
+      },
+      {
+        "path": "payload_run_summary.json",
+        "mode": "declared_metadata_and_structure_only"
+      }
+    ],
+    "activation_tensor_data_read_forbidden": true,
+    "metric_or_behavior_value_analysis_forbidden": true,
+    "payload_file_rehash_forbidden": true,
+    "training_tuning_or_scientific_gating_forbidden": true,
+    "raw_values_in_report_forbidden": true,
+    "payload_mutation_forbidden": true
+  },
+  "compatibility_requirements": {
+    "producer_identity": [
+      "model_key",
+      "model_id",
+      "model_revision",
+      "run_id",
+      "run_manifest_id",
+      "layer_indices"
+    ],
+    "observer_inputs": [
+      "layer12_cluster_hidden_states",
+      "attention_mask",
+      "position_ids",
+      "group_id",
+      "group_to_tensor_row_mapping",
+      "fixed_model_config"
+    ],
+    "target_record": [
+      "group_id",
+      "layer24_ordered_four_metric_vector",
+      "metric_family_order",
+      "independent_target_generation_marker"
+    ],
+    "baseline_replay": [
+      "full_sequence_layer12_residual_state",
+      "attention_mask",
+      "position_ids",
+      "pinned_blocks_13_through_24",
+      "replay_fidelity_instrumentation"
+    ],
+    "cost_instrumentation": [
+      "flop_estimator_version",
+      "baseline_execution_flops",
+      "baseline_verification_flops",
+      "shortcut_frame_construction_flops",
+      "shortcut_training_flops",
+      "shortcut_inference_flops",
+      "shortcut_verification_flops",
+      "query_count_and_amortization_ledger"
+    ],
+    "prospective_provenance": [
+      "origin_commit",
+      "runtime_versions",
+      "lockfile_hash",
+      "hardware_identity",
+      "worktree_state",
+      "unique_run_manifest_id",
+      "pre_generation_split_assignment"
+    ]
+  },
+  "decision_policy": {
+    "compatible_status": "compatible_for_prospective_shortcut_protocol",
+    "partial_status": "partially_compatible_requires_producer_repair",
+    "incompatible_status": "incompatible_unmappable_payload",
+    "compatible_requires_every_required_check": true,
+    "partial_requires_identity_and_at_least_one_mappable_structure": true,
+    "incompatible_on_identity_mismatch_or_unparseable_structure": true,
+    "cli_exit_code_compatible": 0,
+    "cli_exit_code_partial_or_incompatible": 2,
+    "cli_exit_code_invalid_execution": 1
+  },
+  "finding_policy": {
+    "preserve_compatible_missing_ambiguous_and_blocking_fields": true,
+    "preserve_controls_and_prompt_set_inventory": true,
+    "emit_prospective_generation_requirements": true,
+    "forbid_shortcut_or_metric_performance_summary": true,
+    "forbid_retrospective_promotion": true,
+    "failed_compatibility_not_global_irreducibility": true
+  },
+  "claims_not_supported": [
+    "The historical payload contains a computational shortcut.",
+    "The historical payload is scientifically admissible.",
+    "Pythia 410M contains a reducibility pocket or resonance episode.",
+    "The declared query scales across model sizes or system families."
+  ],
+  "stop_conditions": [
+    "Stop before reading SafeTensors tensor data or evaluating numeric payload values.",
+    "Stop before shortcut training, tuning, scoring, target calibration, or scientific gating.",
+    "Route missing replay, target, lineage, split, or cost fields to a prospective producer-repair slice.",
+    "Do not advance directly to a shortcut trial when any required compatibility check fails."
+  ]
+}

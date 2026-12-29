@@ -1,0 +1,839 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-producer-query-contract.v0.1.schema.json",
+  "title": "NeuralProducerQueryContractV01",
+  "description": "An E1-only producer, observer-frame, reducibility-query, baseline, cost, split, control, and leakage contract. It does not authorize payload inspection, shortcut search, reducibility, or resonance claims.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_id",
+    "contract_status",
+    "evidence_stage",
+    "claim_classification",
+    "upstream_reducibility_contract",
+    "producer_source_binding",
+    "historical_payload",
+    "system",
+    "observer_frame",
+    "reducibility_query",
+    "target_semantics",
+    "baseline",
+    "cost_policy",
+    "split_policy",
+    "controls",
+    "leakage_firewall",
+    "finding_policy",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "neural-producer-query-contract.v0.1"
+    },
+    "contract_id": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "contract_status": {
+      "const": "frozen_before_shortcut_search"
+    },
+    "evidence_stage": {
+      "const": "E1"
+    },
+    "claim_classification": {
+      "const": "producer_query_contract_only_not_reducibility_evidence"
+    },
+    "upstream_reducibility_contract": {
+      "$ref": "#/$defs/upstreamReducibility"
+    },
+    "producer_source_binding": {
+      "$ref": "#/$defs/producerSourceBinding"
+    },
+    "historical_payload": {
+      "$ref": "#/$defs/historicalPayload"
+    },
+    "system": {
+      "$ref": "#/$defs/system"
+    },
+    "observer_frame": {
+      "$ref": "#/$defs/observerFrame"
+    },
+    "reducibility_query": {
+      "$ref": "#/$defs/reducibilityQuery"
+    },
+    "target_semantics": {
+      "$ref": "#/$defs/targetSemantics"
+    },
+    "baseline": {
+      "$ref": "#/$defs/baseline"
+    },
+    "cost_policy": {
+      "$ref": "#/$defs/costPolicy"
+    },
+    "split_policy": {
+      "$ref": "#/$defs/splitPolicy"
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "leakage_firewall": {
+      "$ref": "#/$defs/leakageFirewall"
+    },
+    "finding_policy": {
+      "$ref": "#/$defs/findingPolicy"
+    },
+    "claims_not_supported": {
+      "$ref": "#/$defs/nonemptyStringArray"
+    },
+    "stop_conditions": {
+      "$ref": "#/$defs/nonemptyStringArray"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gitRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "nonemptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty"
+      }
+    },
+    "boundSchema": {
+      "type": "object",
+      "required": [
+        "schema_id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "schema_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "upstreamReducibility": {
+      "type": "object",
+      "required": [
+        "binding_id",
+        "binding_protocol_path",
+        "binding_protocol_sha256",
+        "source_revision",
+        "query_schema",
+        "cost_schema"
+      ],
+      "properties": {
+        "binding_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "binding_protocol_path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "binding_protocol_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/gitRevision"
+        },
+        "query_schema": {
+          "$ref": "#/$defs/boundSchema"
+        },
+        "cost_schema": {
+          "$ref": "#/$defs/boundSchema"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceFile": {
+      "type": "object",
+      "required": [
+        "role",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "producerSourceBinding": {
+      "type": "object",
+      "required": [
+        "repository",
+        "revision",
+        "source_files"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "revision": {
+          "$ref": "#/$defs/gitRevision"
+        },
+        "source_files": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "$ref": "#/$defs/sourceFile"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "historicalPayload": {
+      "type": "object",
+      "required": [
+        "lab_root_relative_path",
+        "expected_files",
+        "availability_policy",
+        "lineage_id",
+        "run_id",
+        "run_manifest_id",
+        "identity_sha256",
+        "artifact_set_sha256",
+        "disposition_subject_sha256",
+        "disposition_status",
+        "payload_preserved_in_place",
+        "retrospective_gating_authorized",
+        "scientific_claim_authorized",
+        "family_aggregation_authorized",
+        "manifest_id_collision",
+        "allowed_uses",
+        "prohibited_uses"
+      ],
+      "properties": {
+        "lab_root_relative_path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "expected_files": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "availability_policy": {
+          "const": "metadata_only_path_presence_no_payload_read_or_rehash"
+        },
+        "lineage_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "run_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "run_manifest_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "identity_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "artifact_set_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "disposition_subject_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "disposition_status": {
+          "const": "quarantined_exploratory_only"
+        },
+        "payload_preserved_in_place": {
+          "const": true
+        },
+        "retrospective_gating_authorized": {
+          "const": false
+        },
+        "scientific_claim_authorized": {
+          "const": false
+        },
+        "family_aggregation_authorized": {
+          "const": false
+        },
+        "manifest_id_collision": {
+          "const": true
+        },
+        "allowed_uses": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "prohibited_uses": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "model_registry_id",
+        "model_key",
+        "model_id",
+        "model_revision",
+        "dynamics",
+        "task_family",
+        "boundary"
+      ],
+      "properties": {
+        "system_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "model_registry_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "model_key": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "model_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "model_revision": {
+          "$ref": "#/$defs/gitRevision"
+        },
+        "dynamics": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "task_family": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "boundary": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observerFrame": {
+      "type": "object",
+      "required": [
+        "frame_id",
+        "unit_of_analysis",
+        "source_layer_index",
+        "target_layer_index",
+        "token_position",
+        "hook_point",
+        "aggregation",
+        "accessible_fields",
+        "prohibited_fields",
+        "metric_family_order"
+      ],
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "unit_of_analysis": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "source_layer_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_layer_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "token_position": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "hook_point": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "aggregation": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "accessible_fields": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "prohibited_fields": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "metric_family_order": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reducibilityQuery": {
+      "type": "object",
+      "required": [
+        "query_id",
+        "observable",
+        "horizon",
+        "tolerance",
+        "error_metric",
+        "evaluation_distribution_id"
+      ],
+      "properties": {
+        "query_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "observable": {
+          "type": "object",
+          "required": [
+            "input",
+            "target",
+            "target_layer_index",
+            "metric_family_order",
+            "coarse_grained"
+          ],
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "target": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "target_layer_index": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "metric_family_order": {
+              "$ref": "#/$defs/nonemptyStringArray"
+            },
+            "coarse_grained": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "horizon": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "error_metric": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "evaluation_distribution_id": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "additionalProperties": false
+    },
+    "targetSemantics": {
+      "type": "object",
+      "required": [
+        "normalization",
+        "primary_tolerance",
+        "tolerance_basis",
+        "coverage_floor",
+        "baseline_replay_tolerance",
+        "exploratory_tolerance_grid",
+        "claim_promotion_uses_primary_tolerance_only",
+        "continuous_error_distribution_required"
+      ],
+      "properties": {
+        "normalization": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "primary_tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tolerance_basis": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "coverage_floor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "baseline_replay_tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exploratory_tolerance_grid": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "claim_promotion_uses_primary_tolerance_only": {
+          "const": true
+        },
+        "continuous_error_distribution_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "baseline_id",
+        "kind",
+        "input_frame_id",
+        "start_layer_exclusive",
+        "end_layer_inclusive",
+        "execution",
+        "verification",
+        "same_query_required",
+        "same_evaluation_groups_required",
+        "same_error_metric_required",
+        "same_tolerance_required"
+      ],
+      "properties": {
+        "baseline_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "kind": {
+          "const": "direct_replay"
+        },
+        "input_frame_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "start_layer_exclusive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_layer_inclusive": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "verification": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "same_query_required": {
+          "const": true
+        },
+        "same_evaluation_groups_required": {
+          "const": true
+        },
+        "same_error_metric_required": {
+          "const": true
+        },
+        "same_tolerance_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "costPolicy": {
+      "type": "object",
+      "required": [
+        "primary",
+        "secondary_diagnostic",
+        "amortization_sensitivity_multipliers",
+        "break_even_query_count_required",
+        "cross_unit_scalar_combination_forbidden",
+        "post_evaluation_cost_rule_changes_forbidden"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/primaryCost"
+        },
+        "secondary_diagnostic": {
+          "$ref": "#/$defs/secondaryCost"
+        },
+        "amortization_sensitivity_multipliers": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "break_even_query_count_required": {
+          "const": true
+        },
+        "cross_unit_scalar_combination_forbidden": {
+          "const": true
+        },
+        "post_evaluation_cost_rule_changes_forbidden": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "primaryCost": {
+      "type": "object",
+      "required": [
+        "unit",
+        "measurement_method",
+        "evaluation_queries",
+        "amortization_queries",
+        "baseline_components",
+        "shortcut_components",
+        "operator_accounting"
+      ],
+      "properties": {
+        "unit": {
+          "const": "flop_estimate"
+        },
+        "measurement_method": {
+          "const": "estimated"
+        },
+        "evaluation_queries": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "amortization_queries": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "baseline_components": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "shortcut_components": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "operator_accounting": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "additionalProperties": false
+    },
+    "secondaryCost": {
+      "type": "object",
+      "required": [
+        "unit",
+        "measurement_method",
+        "same_device_and_precision_required",
+        "warmup_repetitions",
+        "measured_repetitions",
+        "aggregate",
+        "claim_bearing"
+      ],
+      "properties": {
+        "unit": {
+          "const": "wall_time_seconds"
+        },
+        "measurement_method": {
+          "const": "measured"
+        },
+        "same_device_and_precision_required": {
+          "const": true
+        },
+        "warmup_repetitions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "measured_repetitions": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "aggregate": {
+          "const": "median"
+        },
+        "claim_bearing": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "splitPolicy": {
+      "type": "object",
+      "required": [
+        "historical_payload_role",
+        "historical_payload_excluded_from_all_prospective_splits",
+        "prospective_generation_required",
+        "assignment_unit",
+        "assignment_hash",
+        "split_salt",
+        "prospective_ranges",
+        "system_family_transfer_holdout",
+        "primary_and_replication_untouched_until_declared_stage"
+      ],
+      "properties": {
+        "historical_payload_role": {
+          "const": "retrospective_adapter_only"
+        },
+        "historical_payload_excluded_from_all_prospective_splits": {
+          "const": true
+        },
+        "prospective_generation_required": {
+          "const": true
+        },
+        "assignment_unit": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "assignment_hash": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "split_salt": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "prospective_ranges": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/splitRange"
+          }
+        },
+        "system_family_transfer_holdout": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "primary_and_replication_untouched_until_declared_stage": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "splitRange": {
+      "type": "object",
+      "required": [
+        "role",
+        "lower_inclusive",
+        "upper_exclusive",
+        "allowed_use"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "lower_inclusive": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "upper_exclusive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "allowed_use": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "additionalProperties": false
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "control_id",
+        "kind",
+        "definition",
+        "required_disposition"
+      ],
+      "properties": {
+        "control_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "kind": {
+          "enum": [
+            "baseline",
+            "negative",
+            "destructive",
+            "ablation"
+          ]
+        },
+        "definition": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "required_disposition": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "additionalProperties": false
+    },
+    "leakageFirewall": {
+      "type": "object",
+      "required": [
+        "target_layer_access_forbidden",
+        "future_statistics_access_forbidden",
+        "split_assignment_before_generation_required",
+        "normalization_fit_on_shortcut_training_only",
+        "hyperparameter_selection_on_primary_or_replication_forbidden",
+        "group_ids_disjoint_across_prospective_roles",
+        "historical_payload_cannot_seed_or_tune_shortcut",
+        "prohibited_input_patterns"
+      ],
+      "properties": {
+        "target_layer_access_forbidden": {
+          "const": true
+        },
+        "future_statistics_access_forbidden": {
+          "const": true
+        },
+        "split_assignment_before_generation_required": {
+          "const": true
+        },
+        "normalization_fit_on_shortcut_training_only": {
+          "const": true
+        },
+        "hyperparameter_selection_on_primary_or_replication_forbidden": {
+          "const": true
+        },
+        "group_ids_disjoint_across_prospective_roles": {
+          "const": true
+        },
+        "historical_payload_cannot_seed_or_tune_shortcut": {
+          "const": true
+        },
+        "prohibited_input_patterns": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "findingPolicy": {
+      "type": "object",
+      "required": [
+        "preserve_no_shortcut_and_control_failure_results",
+        "report_full_error_and_cost_curves",
+        "report_break_even_even_when_primary_gain_fails",
+        "report_component_and_metric_family_errors",
+        "exploratory_tolerance_grid_cannot_promote_claims",
+        "post_hoc_query_or_threshold_changes_require_new_version",
+        "failed_shortcut_search_not_global_irreducibility"
+      ],
+      "properties": {
+        "preserve_no_shortcut_and_control_failure_results": {
+          "const": true
+        },
+        "report_full_error_and_cost_curves": {
+          "const": true
+        },
+        "report_break_even_even_when_primary_gain_fails": {
+          "const": true
+        },
+        "report_component_and_metric_family_errors": {
+          "const": true
+        },
+        "exploratory_tolerance_grid_cannot_promote_claims": {
+          "const": true
+        },
+        "post_hoc_query_or_threshold_changes_require_new_version": {
+          "const": true
+        },
+        "failed_shortcut_search_not_global_irreducibility": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

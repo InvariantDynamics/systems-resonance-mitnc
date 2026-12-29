@@ -1,0 +1,322 @@
+{
+  "candidate": {
+    "calibration_macro_error": 0.4102296987535267,
+    "evaluation": {
+      "group_rmse": [
+        0.1828943154913449,
+        0.37306072545505176,
+        0.42582013046400147,
+        0.6396441393918688,
+        0.0912501086356231,
+        0.8022206511490724
+      ],
+      "macro_error": 0.41914834509782706,
+      "max_group_error": 0.8022206511490724
+    },
+    "selected_penalty": 1.0
+  },
+  "controls": {
+    "flat_feature_ablation": {
+      "calibration_macro_error": 0.497517687159368,
+      "evaluation": {
+        "group_rmse": [
+          0.7843299210155837,
+          1.1879610995148469,
+          0.8888694845902386,
+          1.5129643856020822,
+          0.6944250081337114,
+          2.605033457980133
+        ],
+        "macro_error": 1.278930559472766,
+        "max_group_error": 2.605033457980133
+      },
+      "selected_penalty": 100.0
+    },
+    "layer_persistence": {
+      "group_rmse": [
+        0.2704064674064737,
+        0.5908226946113277,
+        0.3730129999365607,
+        0.5953093770917209,
+        0.2623456938492278,
+        1.7673627888973893
+      ],
+      "macro_error": 0.6432100036321167,
+      "max_group_error": 1.7673627888973893
+    },
+    "target_permutation_null": {
+      "empirical_p_value": 0.000999000999000999,
+      "mean_macro_error": 1.0869139058594819,
+      "n_draws": 1000,
+      "p05_macro_error": 0.7549300994816943,
+      "p50_macro_error": 1.1105885631071235,
+      "seed": 73021,
+      "std_macro_error": 0.20145845688934655
+    },
+    "training_mean": {
+      "group_rmse": [
+        0.630170482870639,
+        1.3353090330840836,
+        0.6967510387152983,
+        1.7227576703486254,
+        0.7048750146442703,
+        1.3230716708240384
+      ],
+      "macro_error": 1.0688224850811592,
+      "max_group_error": 1.7227576703486254
+    }
+  },
+  "coupled_family_permutation_null": {
+    "calibration_family_block_count": 3,
+    "empirical_p_value": 0.000999000999000999,
+    "mean_macro_error": 1.0182288264129926,
+    "method": "coupled_family_block_permutation",
+    "n_draws": 1000,
+    "p05_macro_error": 0.6888041474798628,
+    "p50_macro_error": 1.03408793924423,
+    "seed": 73021,
+    "std_macro_error": 0.18485669389717257,
+    "train_family_block_count": 6
+  },
+  "evidence_stage": "E2",
+  "executed_at": "2026-12-24T15:36:07.143544Z",
+  "flat_feature_names": [
+    "mean_norm",
+    "std_norm",
+    "eff_rank",
+    "centroid_cos"
+  ],
+  "flop_accounting": {
+    "break_even_queries": 46.6536319561037,
+    "extrapolated_from_primary_subset": false,
+    "group_count": 26,
+    "mean_baseline_flops_per_query": 323203558084.9231,
+    "mean_per_query_flop_savings": 138074965826.46155,
+    "mean_shortcut_flops_per_query": 185128592258.46155,
+    "recurring_60_baseline_flops": 19392213485095.387,
+    "recurring_60_log_shortcut_gain": 0.09985104982350412,
+    "recurring_60_positive_gain": true,
+    "recurring_60_shortcut_flops": 17549414173527.027,
+    "training_overhead_flops": 6441698638019.333
+  },
+  "g5_ruling": "ELIGIBLE_FOR_SEPARATE_G5_REAUTHORIZATION",
+  "gates": {
+    "beats_flat_feature_ablation_control": {
+      "detail": "candidate=0.419148 vs flat_ablation=1.278931",
+      "passed": true
+    },
+    "beats_layer_persistence_control": {
+      "detail": "candidate=0.419148 vs layer12_persistence=0.643210",
+      "passed": true
+    },
+    "beats_training_mean_control": {
+      "detail": "candidate=0.419148 vs training_mean=1.068822",
+      "passed": true
+    },
+    "coupled_family_block_permutation_null_p_le_005": {
+      "detail": "B=1000 coupled_family_p=0.000999 <= 0.05",
+      "passed": true
+    },
+    "cross_split_prompt_text_firewall": {
+      "detail": "0 duplicate sequences, 0 cross-split shared texts, primary_structured_fraction=0.500",
+      "passed": true
+    },
+    "direct_replay_fidelity": {
+      "detail": "max_state_abs_err=0.000e+00, max_vec_abs_err=0.000e+00 <= 1e-4",
+      "passed": true
+    },
+    "full_rank_nondegenerate_matrices": {
+      "detail": "train_input rank=4/4 (cond=5.75), train_target rank=4/4 (cond=7.06), flat_train rank=4/4 (cond=10.93)",
+      "passed": true
+    },
+    "honest_amortized_flop_accounting": {
+      "detail": "break_even=46.65 queries, recurring_60_log_gain=0.099851",
+      "passed": true
+    },
+    "model_snapshot_byte_attestation": {
+      "detail": "8 files, 1824952788 bytes offline",
+      "passed": true
+    },
+    "primary_macro_rmse_within_tolerance": {
+      "detail": "candidate_macro_rmse=0.419148 vs tolerance=0.500000 (within=4/6)",
+      "passed": true
+    },
+    "replication_remained_unopened": {
+      "detail": "4 replication groups sealed (letters family), 0 opened",
+      "passed": true
+    },
+    "row_target_permutation_null_p_le_005": {
+      "detail": "B=1000 empirical_p=0.000999 <= 0.05",
+      "passed": true
+    },
+    "train_only_bounds_and_point_field_invariance": {
+      "detail": "single_vs_batched_max_abs_diff=0.000e+00",
+      "passed": true
+    }
+  },
+  "group_records_sha256": "63befd1b213bcdb0a3fd208692bdab62935bd32245c79a9bc9e748462877636a",
+  "groups_within_tolerance": 4,
+  "metric_names": [
+    "PSE_v1",
+    "Spearman_fidelity",
+    "LGD_v1",
+    "neighbor_edge_recall"
+  ],
+  "model": {
+    "device": "cpu",
+    "exact_file_count": 8,
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "offline_local_files_only": true,
+    "precision": "float32",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "total_size_bytes": 1824952788
+  },
+  "overall_g4_v04_passed": true,
+  "overall_g4_v04_verdict": "PASS",
+  "predictive_pass": true,
+  "primary_group_rmses": [
+    {
+      "family_component_id": "clock_hours_shuffled_labels_v0",
+      "group_id": "g4_v04__clock_hours_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_set_id": "clock_hours_shuffled_labels_v0",
+      "rmse": 0.1828943154913449,
+      "within_tolerance": true
+    },
+    {
+      "family_component_id": "clock_hours_shuffled_labels_v0",
+      "group_id": "g4_v04__clock_hours_v0",
+      "is_negative_control": false,
+      "prompt_set_id": "clock_hours_v0",
+      "rmse": 0.37306072545505176,
+      "within_tolerance": true
+    },
+    {
+      "family_component_id": "mod10_residues_shuffled_labels_v0",
+      "group_id": "g4_v04__mod10_residues_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_set_id": "mod10_residues_shuffled_labels_v0",
+      "rmse": 0.42582013046400147,
+      "within_tolerance": true
+    },
+    {
+      "family_component_id": "mod10_residues_shuffled_labels_v0",
+      "group_id": "g4_v04__mod10_residues_v0",
+      "is_negative_control": false,
+      "prompt_set_id": "mod10_residues_v0",
+      "rmse": 0.6396441393918688,
+      "within_tolerance": false
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "rmse": 0.0912501086356231,
+      "within_tolerance": true
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_answered_v0",
+      "is_negative_control": false,
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_v0",
+      "rmse": 0.8022206511490724,
+      "within_tolerance": false
+    }
+  ],
+  "prompt_text_persisted_in_receipt": false,
+  "rank_checks": {
+    "flat_train": {
+      "columns": 4,
+      "condition_number": 10.931778269849257,
+      "label": "flat_train",
+      "min_column_std": 0.05708741724886329,
+      "rank": 4,
+      "rows": 14
+    },
+    "train_input": {
+      "columns": 4,
+      "condition_number": 5.746399242965892,
+      "label": "train_input",
+      "min_column_std": 0.15707045012628895,
+      "rank": 4,
+      "rows": 14
+    },
+    "train_target": {
+      "columns": 4,
+      "condition_number": 7.064971795931543,
+      "label": "train_target",
+      "min_column_std": 0.1387055552745034,
+      "rank": 4,
+      "rows": 14
+    }
+  },
+  "raw_activations_persisted_in_receipt": false,
+  "raw_payload_location_outside_git": "$NG_LAB_ROOT/system-resonance/g4/2026-12-24-pythia410m-g4-primary-v0.4",
+  "receipt_sha256": "b0db4eaaaf03afa12a1f2a68994f80dc65d99e9fe57c5dbb7f34240c06e1f7a0",
+  "run_id": "pythia410m-g4-primary-20261224-v0.4",
+  "runtime": {
+    "analysis_seconds": 0.18822529108729213,
+    "direct_replay_seconds": 18.648924125591293,
+    "model_load_seconds": 2.4722147920401767,
+    "numpy": "2.4.5",
+    "os": "Darwin 25.5.0 arm64",
+    "peak_rss_bytes": 1915715584,
+    "python": "3.13.15",
+    "record_generation_seconds": 42.56605458131526,
+    "torch": "2.12.0",
+    "total_seconds": 64.82041829207446
+  },
+  "schema_version": "system-resonance-neural-g4-v04-confirmatory-receipt.v1",
+  "source_bindings": {
+    "neural_geometry_remediation_commit": "6d49956bbbe04a71906fd696516165ae185dc53e",
+    "systems_resonance_base_commit": "3f64dbe3425585523cc4c8d44c66e372c755eb7e"
+  },
+  "split_summary": {
+    "assignment_sha256": "671f13f51628bcd905cd36002885a84ec092767b40e7573c967e8b24ff074157",
+    "cross_split_shared_prompt_texts": 0,
+    "duplicate_prompt_sequences": 0,
+    "excluded_prompt_sets": {
+      "compass_octants_fullword_shuffled_labels_v0": "exact_prompt_sequence_duplicate_of_compass_octants_shuffled_labels_v0",
+      "compass_octants_fullword_v0": "exact_prompt_sequence_duplicate_of_compass_octants_v0",
+      "months_line_order_control_v0": "exact_prompt_sequence_duplicate_of_months_v0",
+      "weekdays_line_order_control_v0": "shares_7_of_7_prompt_texts_and_sequence_with_g3r_consumed_weekdays_v0",
+      "weekdays_shuffled_labels_v0": "permanently_consumed_in_g3r",
+      "weekdays_v0": "permanently_consumed_in_g3r"
+    },
+    "opened_groups": 26,
+    "primary_structured_fraction": 0.5,
+    "replication_opened": false,
+    "role_counts": {
+      "primary_evaluation": 6,
+      "replication": 4,
+      "shortcut_calibration": 6,
+      "shortcut_training": 14
+    },
+    "split_salt": "systems-resonance-pythia410m-g4-v0.4",
+    "total_roster_groups": 30
+  },
+  "train_only_point_field_bounds_check": {
+    "knn_k": 3,
+    "query_batch_invariant": true,
+    "single_vs_batched_max_abs_diff": 0.0,
+    "train_fitted_bounds": [
+      [
+        0.25238390266330996,
+        0.8646528929815572
+      ],
+      [
+        0.0,
+        0.7994084083492728
+      ],
+      [
+        0.35615301692385526,
+        2.3746262574734933
+      ],
+      [
+        0.0,
+        0.7142857142857143
+      ]
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "claim_classification": "operational_telemetry_not_scientific_evidence",
+  "completed_at": "2026-08-01T23:31:36.418570Z",
+  "g4_records_accessed_or_generated": false,
+  "model_cache_or_weights_accessed": false,
+  "model_loaded": false,
+  "neural_geometry_lab_accessed": false,
+  "phase_seconds": {
+    "algorithm_and_controls": 0.006011915997078177,
+    "fixture_generation": 0.009908082996844314
+  },
+  "raw_prompts_logits_hidden_states_or_model_outputs_present": false,
+  "resources": {
+    "device": "cpu",
+    "numpy": "2.4.5",
+    "peak_rss": 37535744,
+    "peak_rss_unit": "bytes",
+    "python": "3.12.13"
+  },
+  "schema_version": "sno.system_resonance_g4_runner_conformance_telemetry.v0.1",
+  "started_at": "2026-08-01T23:31:36.401353Z",
+  "wall_time_memory_io_storage_combined_with_flops": false
+}

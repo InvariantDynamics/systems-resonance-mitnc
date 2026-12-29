@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/resonance-certificate.v0.1.schema.json",
+  "title": "ResonanceCertificateV01",
+  "description": "The exact eight-component Equation 40 certificate with evidence and scope metadata.",
+  "type": "object",
+  "required": [
+    "task_gain",
+    "dissipation",
+    "intervention_burden",
+    "component_stress",
+    "return_probability",
+    "recovery_cost",
+    "structural_observability",
+    "boundary_confidence",
+    "evidence_stage",
+    "validity_scope",
+    "context"
+  ],
+  "properties": {
+    "task_gain": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "dissipation": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "intervention_burden": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "component_stress": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/metricEstimate"
+      }
+    },
+    "return_probability": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "recovery_cost": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "structural_observability": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "boundary_confidence": {
+      "$ref": "#/$defs/metricEstimate"
+    },
+    "evidence_stage": {
+      "type": "string",
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "validity_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "metricEstimate": {
+      "type": "object",
+      "required": [
+        "value",
+        "lower",
+        "upper",
+        "unit",
+        "method"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

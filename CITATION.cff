@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or research, please cite it as below."
+title: "Systems Resonance"
+type: software
+authors:
+  - family-names: "Nickens"
+    given-names: "Zachary C."
+    affiliation: "Invariant Dynamics Holdings LLC"
+version: "0.9.0"
+date-released: "2026-12-28"
+license: "LicenseRef-MITNC-1.1"
+keywords:
+  - "systems resonance"
+  - "computational reducibility"
+  - "observer frames"
+  - "structural observability"

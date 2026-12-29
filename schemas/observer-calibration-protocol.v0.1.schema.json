@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/observer-calibration-protocol.v0.1.schema.json",
+  "title": "SystemResonanceObserverCalibrationProtocolV01",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_status",
+    "evidence_stage_ceiling",
+    "hypothesis",
+    "threshold_source",
+    "system",
+    "task",
+    "observer_frame",
+    "resource_profile",
+    "disturbance_family",
+    "simulation",
+    "sweep",
+    "candidate_frames",
+    "gates",
+    "leakage_controls",
+    "claims_not_supported"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "observer-calibration-protocol.v0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_status": {
+      "const": "preregistered_heldout_evaluation"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "threshold_source": {
+      "type": "object",
+      "required": [
+        "protocol_id",
+        "path",
+        "sha256"
+      ]
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "family"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "description"
+      ]
+    },
+    "observer_frame": {
+      "type": "object",
+      "required": [
+        "frame_id",
+        "kind",
+        "role"
+      ]
+    },
+    "resource_profile": {
+      "type": "object",
+      "required": [
+        "resource_profile_id"
+      ]
+    },
+    "disturbance_family": {
+      "type": "object",
+      "required": [
+        "disturbance_family_id",
+        "state_perturbations"
+      ]
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "dt",
+        "convergence_refinement",
+        "total_cycles",
+        "measurement_cycles",
+        "recovery_cycles"
+      ]
+    },
+    "sweep": {
+      "type": "object",
+      "required": [
+        "forcing_amplitudes",
+        "forcing_frequencies",
+        "split_role"
+      ]
+    },
+    "candidate_frames": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "frame_id",
+          "role",
+          "kind",
+          "sample_stride",
+          "delay_samples",
+          "displacement_noise_std",
+          "time_permutation",
+          "seed"
+        ],
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "negative_control"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "full_state",
+              "displacement_only"
+            ]
+          },
+          "sample_stride": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "delay_samples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "delay_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "displacement_noise_std": {
+            "type": "number",
+            "minimum": 0
+          },
+          "velocity_noise_std": {
+            "type": "number",
+            "minimum": 0
+          },
+          "time_permutation": {
+            "type": "boolean"
+          },
+          "seed": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "negative_control"
+      ]
+    },
+    "leakage_controls": {
+      "type": "object",
+      "required": [
+        "thresholds_frozen_from_r0",
+        "heldout_frequencies",
+        "observer_receives_no_certificate_labels",
+        "frame_parameters_fixed_before_evaluation",
+        "result_driven_threshold_changes_prohibited"
+      ]
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

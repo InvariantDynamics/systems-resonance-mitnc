@@ -1,0 +1,167 @@
+{
+  "schema_version": "observer-calibration-protocol.v0.1",
+  "protocol_id": "phase-i-duffing-heldout-observer-calibration.v0.1",
+  "protocol_status": "preregistered_heldout_evaluation",
+  "evidence_stage_ceiling": "E2",
+  "hypothesis": "A displacement-only observer using preregistered sampling and finite-difference velocity reconstruction will preserve held-out full-certificate decisions materially better than a time-permuted negative control.",
+  "threshold_source": {
+    "protocol_id": "phase-i-duffing-worked-example.v0.1",
+    "path": "protocols/phase-i-duffing-worked-example.v0.1.json",
+    "sha256": "46971ff32e4b2dbf32e729655c3580c98f5d6b9ce85fb61e29468853d5e2b0ef"
+  },
+  "system": {
+    "system_id": "driven-duffing-hardening-v0.1",
+    "family": "driven_duffing_oscillator",
+    "damping": 0.2,
+    "linear_stiffness": 1.0,
+    "cubic_stiffness": 0.3
+  },
+  "task": {
+    "task_id": "heldout-certificate-decision-calibration",
+    "description": "Compare certificate decisions estimated through a displacement-only frame with full-state oracle decisions on an interleaved held-out forcing-frequency grid."
+  },
+  "observer_frame": {
+    "frame_id": "duffing-full-state-heldout-oracle-v0.1",
+    "kind": "full_state_synthetic",
+    "role": "oracle_only"
+  },
+  "resource_profile": {
+    "resource_profile_id": "single-process-numpy-rk4-observer-calibration-v0.1",
+    "integrator": "fixed_step_rk4",
+    "precision": "float64",
+    "parallelism": 1
+  },
+  "disturbance_family": {
+    "disturbance_family_id": "bounded-state-perturbations-v0.1",
+    "state_perturbations": [
+      [
+        0.1,
+        0.0
+      ],
+      [
+        -0.1,
+        0.0
+      ],
+      [
+        0.0,
+        0.1
+      ],
+      [
+        0.0,
+        -0.1
+      ],
+      [
+        0.2,
+        0.1
+      ],
+      [
+        0.2,
+        -0.1
+      ],
+      [
+        -0.2,
+        0.1
+      ],
+      [
+        -0.2,
+        -0.1
+      ],
+      [
+        0.35,
+        0.0
+      ],
+      [
+        -0.35,
+        0.0
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        -0.25
+      ]
+    ]
+  },
+  "simulation": {
+    "dt": 0.025,
+    "convergence_refinement": 2,
+    "numerical_relative_margin": 0.002,
+    "total_cycles": 35,
+    "measurement_cycles": 10,
+    "recovery_cycles": 10,
+    "recovery_settle_cycles": 1,
+    "recovery_tolerance": 0.05,
+    "displacement_scale": 1.5,
+    "velocity_scale": 1.5,
+    "return_interval_z": 1.2815515655446004,
+    "recovery_interval_z": 1.2815515655446004
+  },
+  "sweep": {
+    "forcing_amplitudes": [
+      0.1,
+      0.3,
+      0.7
+    ],
+    "forcing_frequencies": [
+      0.75,
+      0.85,
+      0.95,
+      1.05,
+      1.15,
+      1.25
+    ],
+    "split_role": "heldout_interleaved_frequency_grid"
+  },
+  "candidate_frames": [
+    {
+      "frame_id": "duffing-displacement-stride4-v0.1",
+      "role": "candidate",
+      "kind": "displacement_only",
+      "sample_stride": 4,
+      "delay_samples": 0,
+      "displacement_noise_std": 0.0,
+      "velocity_noise_std": 0.0,
+      "time_permutation": false,
+      "seed": 73001
+    },
+    {
+      "frame_id": "duffing-displacement-time-permuted-v0.1",
+      "role": "negative_control",
+      "kind": "displacement_only",
+      "sample_stride": 4,
+      "delay_samples": 0,
+      "displacement_noise_std": 0.0,
+      "velocity_noise_std": 0.0,
+      "time_permutation": true,
+      "seed": 73001
+    }
+  ],
+  "gates": {
+    "candidate": {
+      "minimum_decision_accuracy": 0.9,
+      "maximum_false_certificate_rate": 0.05,
+      "minimum_pass_region_iou": 0.8,
+      "minimum_mean_structural_observability": 0.95
+    },
+    "negative_control": {
+      "minimum_accuracy_gap": 0.25,
+      "minimum_observability_gap": 0.5
+    }
+  },
+  "leakage_controls": {
+    "thresholds_frozen_from_r0": true,
+    "heldout_frequencies": true,
+    "observer_receives_no_certificate_labels": true,
+    "frame_parameters_fixed_before_evaluation": true,
+    "result_driven_threshold_changes_prohibited": true
+  },
+  "claims_not_supported": [
+    "The displacement-only frame is validated outside this synthetic Duffing family.",
+    "The v0.1 structural-observability reconstruction score is a production-valid measure.",
+    "The v0.1 boundary-confidence proxy is validated by this slice.",
+    "Held-out frequency interpolation establishes cross-system or cross-domain generalization.",
+    "A product may display or act on a resonance certificate."
+  ]
+}

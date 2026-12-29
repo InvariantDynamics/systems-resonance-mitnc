@@ -1,0 +1,14 @@
+{
+  "cell_count": 9,
+  "completed_at": "2026-08-02T21:16:29.271170Z",
+  "device": "cpu_synthetic_only",
+  "model_loaded": false,
+  "peak_rss": 312541184,
+  "peak_rss_unit": "bytes",
+  "raw_neural_payload_persisted": false,
+  "record_count": 270,
+  "schema_version": "sno.system_resonance_g5_runner_telemetry.v0.1",
+  "started_at": "2026-08-02T21:16:29.224006Z",
+  "wall_time_memory_io_energy_financial_combined_with_flops": false,
+  "wall_time_seconds": 0.0471866249863524
+}

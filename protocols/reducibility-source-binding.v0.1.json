@@ -1,0 +1,49 @@
+{
+  "schema_version": "system-resonance.reducibility-source-binding.v0.1",
+  "binding_id": "structural-observability.reducibility-atlas.v0.1@6effd5b",
+  "binding_status": "compatibility_binding_not_canonicalization",
+  "claim_classification": "source_contract_binding_not_reducibility_evidence",
+  "source_repository": "https://github.com/InvariantDynamics/structural-observability.git",
+  "source_revision": "6effd5b0db07c547c5d5c161ad3b1f5d38333f70",
+  "source_files": [
+    {
+      "role": "canonical_atlas_entry_schema",
+      "path": "projects/structural-observability-theory/computational-reducibility/schemas/reducibility-atlas-entry.v0.1.schema.json",
+      "sha256": "e8ece02981f8e1925e0360f8e78452809a00ada663a70c9bb868a32fbd3bb278"
+    },
+    {
+      "role": "formal_reducibility_specification",
+      "path": "projects/structural-observability-theory/computational-reducibility/formal-spec.md",
+      "sha256": "51c7ddc3293f5666dff7cbb96a39cc7a8a56597783d1948a829536e4b81afb72"
+    },
+    {
+      "role": "typed_reducibility_implementation",
+      "path": "experiments/src/ps_suite/reducibility.py",
+      "sha256": "e9b9b4a9204971ae35663e518496e5c044aaaca11c0fe7f429705e2df47e6694"
+    }
+  ],
+  "accepted_atlas_schema": {
+    "schema_id": "https://structural-observability.local/schema/reducibility-atlas-entry.v0.1.json",
+    "path": "projects/structural-observability-theory/computational-reducibility/schemas/reducibility-atlas-entry.v0.1.schema.json",
+    "sha256": "e8ece02981f8e1925e0360f8e78452809a00ada663a70c9bb868a32fbd3bb278"
+  },
+  "accepted_claim_statuses": [
+    "candidate_reducibility",
+    "supported_reducibility"
+  ],
+  "maximum_source_evidence_stage": "E1",
+  "binding_policy": {
+    "upstream_contract_reference_only": true,
+    "upstream_schema_not_forked": true,
+    "positive_atlas_entry_required": true,
+    "task_gain_bound_to_shortcut_gain": true,
+    "missing_or_negative_entry_blocks_episode": true,
+    "failed_shortcut_search_not_global_irreducibility": true
+  },
+  "claims_not_supported": [
+    "The binding proves that any reducibility pocket exists.",
+    "The binding makes the upstream proposed contract canonical.",
+    "A failed shortcut search establishes global computational irreducibility.",
+    "A positive atlas entry by itself establishes a resonance episode."
+  ]
+}

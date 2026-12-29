@@ -1,0 +1,197 @@
+{
+  "schema_version": "neural-reducibility-localization-execution.v0.5",
+  "protocol_id": "pythia410m-g5-fixed-map-localization-execution.v0.5",
+  "contract_status": "consumer_bound_blocked_pending_owner_one_shot_authorization",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "claim_classification": "research_governance_not_scientific_evidence",
+  "authored_by": "systems-resonance independent consumer",
+  "authored_date": "2026-12-25",
+  "predecessor_bindings": {
+    "design_preregistration": {
+      "protocol_id": "pythia410m-g5-fixed-map-localization-preregistration.v0.5",
+      "path": "protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.5.json",
+      "file_sha256": "862e99252f201531756512d3c2775e9dbeb86cae6c7ee5d4fb3c3a648c016e9b",
+      "validation": "revalidated_in_memory_on_every_consumer_validation"
+    },
+    "permanently_retired_predecessors": [
+      {
+        "protocol_id": "pythia410m-g5-fixed-map-localization-preregistration.v0.2",
+        "status": "permanently_retired_bound_to_invalidated_g4_v0_3"
+      },
+      {
+        "protocol_id": "pythia410m-g5-fixed-map-localization-execution-preflight.v0.3",
+        "status": "permanently_retired_bound_to_invalidated_g4_v0_3"
+      }
+    ],
+    "consumed_predecessors": [
+      {
+        "protocol_id": "pythia410m-g5-fixed-map-localization-execution.v0.4",
+        "path": "protocols/neural-geometry-pythia410m-g5-fixed-map-localization-execution.v0.4.json",
+        "file_sha256": "f71846971613ee71383c6fa43fb6df01ed89c4f1d012d6f00e7214968958592f",
+        "status": "consumed_failed_no_retry",
+        "consumed_one_shot_run_id": "pythia410m-g5-localization-20261224-v0.4",
+        "armed_protocol_sha256": "abbcf78585ceed25e7cc8faf457e6b35d829c5c5ad5e5963f0b64026b0960ae5",
+        "preflight_receipt_sha256": "f269d21ff9cc2afa651f6f818467c1225acd93784954343dd6b0fd75d48fd8e2",
+        "attempt_receipt_sha256": "9d5a23e2cf7f323fbf7a7e26f9d5ee0e2947769a1f035c47a6fec66830570442",
+        "failure_receipt_sha256": "07a9ee6cb8365021a820f7b528e7acadec30ef486746b81eb11b962705548cd2",
+        "failure_error_type": "ValueError",
+        "failure_error_message": "G5 scientific prompt or pair counts drifted",
+        "retry_under_same_protocol_permitted": false
+      }
+    ]
+  },
+  "source_bindings": {
+    "producer": {
+      "repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+      "required_reference": "origin/main",
+      "bound_commit": "6b90a4eae59723471c50ecf10f79814f892f8e13",
+      "entrypoint": "ng-run-system-resonance-g5-localization",
+      "roles": {
+        "g5_scientific_execution_entrypoint": {
+          "path": "src/neural_geometry/system_resonance_g5_execution.py",
+          "file_sha256": "233ac2657f026e28d321fab9bbcba5a1fddf5a60f6e02be2d2421c68a10b1ac7"
+        },
+        "g5_entrypoint_tests": {
+          "path": "tests/test_system_resonance_g5_execution.py",
+          "file_sha256": "3fe085c07b43cf2b5caf4d204136f75325762c3f0c7971f74536dd3eb90f6e44"
+        }
+      },
+      "file_verification_required_before_execution": true,
+      "note": "v0.5 successor to the consumed v0.4 one-shot. The bound producer contains the v0.5 design/execution bindings and the distance-unit pair-count fix."
+    },
+    "consumer": {
+      "repository": "git@github.com:InvariantDynamics/systems-resonance.git",
+      "required_reference": "origin/main",
+      "commit_recording": "recorded_in_consumer_preflight_receipt_not_embedded",
+      "roles": {
+        "g5_execution_preflight_validator": {
+          "path": "src/system_resonance/neural_g5_v05_execution.py",
+          "sha256_recording": "recorded_in_consumer_preflight_receipt"
+        },
+        "g5_consumer_tests": {
+          "path": "tests/test_neural_g5_v05_execution.py",
+          "sha256_recording": "recorded_in_consumer_preflight_receipt"
+        }
+      }
+    }
+  },
+  "model_binding": {
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "attestation_package_id": "neural-geometry-pythia410m-model-snapshot-attestation-package.v0.1",
+    "attestation_manifest": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-model-snapshot-attestation-package.v0.1/package_manifest.json",
+      "file_sha256": "0a9e426dc3f9f927d6a69940936549b5b942d372566594c0712099bebe446b5f"
+    },
+    "exact_file_count": 8,
+    "total_size_bytes": 1824952788,
+    "fresh_cache_revalidation_required_before_model_load": true
+  },
+  "frozen_measurement": {
+    "transfer_mode": "frozen_g4_v04_map_without_refit",
+    "refit_or_reselection_permitted": false,
+    "normalizer_refit_permitted": false,
+    "design_authority": "predecessor_bindings.design_preregistration",
+    "measurement_cell_count": 9,
+    "opened_group_count": 26,
+    "observation_count": 234,
+    "sealed_replication_group_count": 4,
+    "replication_opened": false
+  },
+  "package_contract": {
+    "package_schema_version": "sno.system_resonance_g5_scientific_package.v0.1",
+    "manifest_schema_version": "sno.system_resonance_g5_scientific_manifest.v0.1",
+    "required_artifact_paths": [
+      "execution/measurement_lock.json",
+      "records/cell_group_records.jsonl",
+      "results/cell_results.json",
+      "cost/cell_cost_ledger.json",
+      "conformance/checks.json",
+      "provenance/provenance.json",
+      "operations/telemetry.json"
+    ],
+    "package_manifest_file": "package_manifest.json",
+    "package_manifest_schema_version": "sno.system_resonance_g5_scientific_manifest.v0.1",
+    "complete_file_count": 8,
+    "artifact_schema_versions": {
+      "execution/measurement_lock.json": "sno.system_resonance_g5_measurement_lock.v0.1",
+      "records/cell_group_records.jsonl": "sno.system_resonance_g5_cell_group_record.v0.1",
+      "results/cell_results.json": "sno.system_resonance_g5_cell_results.v0.1",
+      "cost/cell_cost_ledger.json": "sno.system_resonance_g5_cell_cost_ledger.v0.1",
+      "conformance/checks.json": "sno.system_resonance_g5_scientific_checks.v0.1",
+      "provenance/provenance.json": "sno.system_resonance_g5_provenance.v0.1",
+      "operations/telemetry.json": "sno.system_resonance_g5_scientific_telemetry.v0.1"
+    },
+    "retired_check_ids": [
+      "opened-thirty-group-roster",
+      "complete-270-record-table"
+    ],
+    "record_count_required": 234,
+    "exact_file_set_required": true,
+    "symlinks_forbidden": true,
+    "atomic_publish_required": true,
+    "manifest_written_last": true,
+    "artifact_hash_and_size_required": true,
+    "attempt_and_failure_receipts_outside_package_required": true,
+    "prompt_logits_and_raw_hidden_states_persisted": false,
+    "complete_cell_group_table_required": true,
+    "required_check_ids_v05": [
+      "authorized-source-bound-execution",
+      "fresh-model-snapshot-byte-revalidation",
+      "pre-model-load-measurement-lock",
+      "authorization-consumed-before-model-load",
+      "frozen-g4-map-and-normalizers",
+      "exact-nine-cell-roster",
+      "opened-twentysix-group-roster",
+      "replication-remained-sealed",
+      "generic-layer-replay",
+      "final-and-penultimate-observer-selection",
+      "complete-234-record-table",
+      "direct-replay-fidelity",
+      "all-controls-and-cell-results-retained",
+      "cell-specific-cost-accounting",
+      "no-raw-neural-payload-persisted",
+      "exact-atomic-package"
+    ]
+  },
+  "prospective_execution": {
+    "one_shot_run_id": "pythia410m-g5-localization-20261225-v0.5",
+    "run_id_state": "reserved_not_authorized",
+    "authorized_attempt_count": 0,
+    "maximum_future_attempt_count": 1,
+    "no_overwrite_required": true,
+    "retry_under_same_protocol_permitted": false,
+    "lab_relative_package_path": "system-resonance/g5/2026-12-25-pythia410m-g5-v0.5/package",
+    "outside_git_required": true
+  },
+  "authorization": {
+    "execution_authorized": false,
+    "model_cache_access_authorized": false,
+    "model_load_authorized": false,
+    "neural_lab_access_authorized": false,
+    "record_generation_authorized": false,
+    "localization_measurement_authorized": false,
+    "cost_profile_evaluation_authorized": false,
+    "shortcut_refit_authorized": false,
+    "boundary_primary_authorized": false,
+    "replication_authorized": false,
+    "upstream_repository_mutation_authorized": false,
+    "atlas_admission_authorized": false,
+    "resonance_episode_evaluation_authorized": false,
+    "product_promotion_authorized": false,
+    "retry_under_same_protocol_authorized": false,
+    "explicit_one_shot_authorization_present": false,
+    "authorization_consumed_on_first_model_load_attempt": false
+  },
+  "claims_not_supported": [
+    "No G5 v0.5 localization measurement has been executed; this consumer binding authorizes nothing.",
+    "The consumed G5 v0.4 one-shot failed and cannot be retried under v0.4.",
+    "This binding does not establish fresh evidence about generalization beyond the frozen G4 v0.4 roster.",
+    "The four sealed replication groups remain sealed; no replication claim is supported.",
+    "No scaling, allometry, or cross-model claim is supported.",
+    "No resonance episode has been evaluated or admitted.",
+    "No product promotion, atlas admission, or operational readiness is implied."
+  ],
+  "execution_authorized": false
+}

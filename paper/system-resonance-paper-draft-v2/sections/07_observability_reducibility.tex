@@ -1,0 +1,253 @@
+\section{Observability, Reducibility, and Navigability}
+\label{sec:reducibility}
+
+The resonance proposal depends on three neighboring properties that should not
+be used as synonyms. \term{Observability} concerns accessible inference.
+\term{Reducibility} concerns whether a bounded-cost representation or procedure
+can replace more exhaustive evolution for a declared task. \term{Navigability}
+concerns whether an observer-controller can select and execute viable
+trajectories under uncertainty and resource limits. Resonance concerns whether
+such trajectories occupy a region of constructive, sustainable alignment.
+
+\subsection{Local computational reducibility}
+
+Let \(R\subseteq\X\) be a region and let \(\Gamma_R\) be a task-relevant class
+of trajectories through \(R\). Let
+\(C_{\mathrm{full}}(\gamma;\rho)\) denote the cost of a reference procedure
+that evolves or evaluates the system at its native resolution, and let
+\(C_{m}(\gamma;\rho)\) denote the cost under surrogate \(m\). Let
+\(\epsilon_m(\gamma)\) be task error.
+
+\begin{definition}[Local task reducibility]
+Region \(R\) is locally reducible for
+\((f,\Task,\rho,\mathcal{M})\) if there exists a surrogate
+\(m\in\mathcal{M}\) and a nontrivial subset
+\(\Gamma_R'\subseteq\Gamma_R\) such that
+\begin{equation}
+C_m(\gamma;\rho)
+\leq
+\kappa\,C_{\mathrm{full}}(\gamma;\rho),
+\qquad
+\epsilon_m(\gamma)\leq\epsilon_{\Task},
+\quad
+\text{for all }\gamma\in\Gamma_R',
+\label{eq:local-reducibility}
+\end{equation}
+for predeclared \(\kappa<1\), with performance retained on held-out
+trajectories and compared against appropriate baselines.
+\end{definition}
+
+The definition prevents a shortcut from being declared after observing only
+the cases on which it happened to work. The surrogate class, cost accounting,
+error tolerance, and held-out regime must be stated. The phrase ``pocket of
+reducibility'' refers to a region and trajectory class satisfying these
+conditions, accompanied by an estimated validity boundary.
+
+The cave chamber illustrates Equation~\eqref{eq:local-reducibility}. A compact
+map and a direct crossing replace exhaustive coordinate visitation for the
+task of reaching an exit. The same representation may fail for a different
+task, such as measuring every mineral deposit. Reducibility attaches to the
+query and the observer, not to the chamber in isolation.
+
+\subsection{Reducibility-first admission and episode ordering}
+
+An empirical shortcut result is not yet a resonance result. The source research
+program owns a typed \term{Reducibility Atlas} entry that binds the system,
+observer frame, query, region, horizon, tolerance, error metric, cost unit,
+shortcut gain, coverage, validity scope, evidence stage, and auditable
+artifact. The resonance harness binds that entry by source revision, schema
+hash, and canonical record hash rather than copying or silently changing its
+semantics.
+
+The claim-bearing order is:
+
+\begin{enumerate}
+  \item declare the system, frame, query, region, horizon, tolerance, error
+  metric, baseline, and cost model;
+  \item evaluate a frozen shortcut against access-matched controls and an
+  untouched split;
+  \item admit only a positive, bounded result to the Reducibility Atlas;
+  \item bind the exact admitted entry to the resonance protocol;
+  \item evaluate all eight certificate components across a declared ordered
+  interval; and
+  \item label a result \texttt{resonance\_episode\_candidate} only when the
+  atlas status is \texttt{supported\_reducibility} and every certificate
+  threshold passes.
+\end{enumerate}
+
+A \texttt{candidate\_reducibility} entry remains reducibility-only. Shortcut
+non-discovery does not establish global irreducibility, and a supported
+shortcut does not establish resonance. This ordering prevents stable or
+high-performing behavior from entering the certificate as an unearned proxy
+for the construct's load-bearing computational claim.
+
+\subsection{Bounded navigability}
+
+Let \(\Pi_\rho\) be the policy class available under resource profile \(\rho\).
+For start distribution \(p_0\), target set \(B\), admissible set \(\A\), and
+deadline \(H\), define
+\begin{equation}
+\mathcal{N}
+\bigl(
+B;f,\Task,\rho,H
+\bigr)
+=
+\sup_{\pi\in\Pi_\rho}
+\Prob_{\pi}
+\left(
+X_H\in B,\;
+X_t\in\A(t)\;\forall t\leq H
+\given
+Y_f
+\right),
+\label{eq:navigability}
+\end{equation}
+reported with expected burden and uncertainty. High reachability obtained only
+through unacceptable intervention or stress does not constitute useful
+navigability. A fuller profile therefore includes
+\[
+\left(
+\mathcal{N},
+\E[\mathcal{J}],
+\operatorname{CVaR}_{\alpha}[\mathcal{J}],
+\mathcal{V}_{\partial\A}
+\right).
+\]
+
+Navigability can increase when an observer identifies a reducible region,
+because a compressed model allows more trajectories to be evaluated inside the
+decision budget. But the properties can separate. A region may be reducible
+yet unreachable under available control. A controller may navigate safely by
+reactive feedback without possessing a compressive global model. The
+relationship must be tested.
+
+\subsection{No automatic implication among the constructs}
+
+The theory makes the following non-implication claims:
+
+\begin{align}
+\SO_{\mathrm{struct}}\text{ high}
+&\not\Rightarrow
+\mathcal{N}\text{ high},
+\\
+\text{local reducibility}
+&\not\Rightarrow
+\text{resonance},
+\\
+\text{resonance}
+&\not\Rightarrow
+\text{global reducibility},
+\\
+\text{stability}
+&\not\Rightarrow
+\text{useful amplification},
+\\
+\text{high task gain}
+&\not\Rightarrow
+\text{resonance}.
+\end{align}
+
+The first relation fails when the observer understands a system that it cannot
+control. The second fails when a compressed representation identifies an
+efficient path through a region whose dynamics remain dissipative or
+stressful. The third fails when a narrow resonant mode exists inside a system
+whose remaining behavior requires full evolution. The fourth fails for a
+stable but unproductive equilibrium. The fifth fails under destructive gain.
+
+Positive relationships are hypotheses rather than definitions. Structural
+observability may improve resonance estimation because hidden boundaries and
+couplings become visible. Reducibility may lower the computation required to
+navigate a resonant basin. Resonance may stabilize certain observables and
+thereby make reduction easier. Each direction requires separate evidence.
+
+\subsection{Observer-frame transitions}
+
+Suppose two observer frames \(f_i\) and \(f_j\) view the same system. A
+frame-transition map
+\begin{equation}
+\Psi_{i\rightarrow j}:
+\mathcal{Y}_{f_i}
+\rightarrow
+\mathcal{Y}_{f_j}
+\end{equation}
+may preserve some relations and distort others. A resonance claim that appears
+only in one frame can have at least three explanations:
+
+\begin{enumerate}
+  \item the frame uniquely exposes a real task-relevant mode;
+  \item the frame creates a measurement artifact or perceptual shadow; or
+  \item the task itself is defined in terms visible only to that frame.
+\end{enumerate}
+
+Cross-frame agreement is therefore valuable but not mandatory. The correct
+test is whether the frame-specific claim predicts held-out behavior and
+intervention outcomes. Mutual-observability analysis can identify where frames
+share enough structure to support comparison, while explicit frame
+disagreement becomes an experimental target rather than noise to be averaged
+away.
+
+\subsection{Neural geometry as a specialized test case}
+
+Recent work reports that neural network representations may exhibit structured
+geometries related to behavior and that nonlinear, manifold-aware
+interventions can sometimes outperform simple linear steering
+constructions.\endnote{Atticus Geiger et al., ``The World Inside Neural
+Networks,'' Goodfire Research, May 7, 2026; Daniel Wurgaft et al.,
+``Manifold Steering Reveals the Shared Geometry of Neural Network
+Representation and Behavior,'' arXiv:2605.05115, May 2026.} These reports make neural systems a
+useful domain for testing the distinctions above. They do not establish that
+all task-relevant representation is manifold-like, that a recovered geometry
+is causal, or that an effective intervention is safe.
+
+Structural Neural Observability asks what aspects of latent organization are
+preserved by a given observer. Neural Tomology asks whether the target
+structure is identifiable from the available projections before Neural
+Tomography attempts reconstruction. Structural Spectrography asks how the
+recovered structure changes over time. System resonance adds a further test:
+does intervention aligned to the estimated structure produce greater
+task-relevant response per unit burden while keeping representation distortion,
+untargeted capability loss, saturation, and off-distribution risk within
+predeclared limits?
+
+The strongest experiment is comparative. A proposed geometry-aware
+intervention should be evaluated against norm-matched random directions,
+linear probes, principal-component baselines, off-manifold controls, shuffled
+labels, and access-matched observers. It should be tested across layers,
+prompts, seeds, models, and held-out task families. If its advantage disappears
+under these controls, the resonance interpretation is weakened even if the
+intervention remains practically useful.
+
+\subsection{The reducibility atlas}
+
+An operational system rarely admits one global classification. A useful
+artifact is therefore an atlas
+\begin{equation}
+\mathfrak{A}
+=
+\left\{
+\left(
+R_i,\,
+f_i,\,
+\Task_i,\,
+\rho_i,\,
+\widehat{\SO}_i,\,
+\widehat{\mathcal{C}}_{m,i},\,
+\widehat{\mathcal{C}}_{R,i},\,
+\partial R_i,\,
+\Sigma_i,\,
+\mathcal{V}_i
+\right)
+\right\}_{i=1}^{N},
+\label{eq:atlas}
+\end{equation}
+where \(\widehat{\mathcal{C}}_{m,i}\) records compression or surrogate
+performance, \(\widehat{\mathcal{C}}_{R,i}\) records the resonance certificate,
+\(\partial R_i\) records the estimated validity boundary, \(\Sigma_i\) records
+uncertainty, and \(\mathcal{V}_i\) records evidence stage.
+
+The atlas does not claim that the system has been solved. It records where
+specific observers and models have earned predictive or navigational trust,
+where that trust fails, and how the boundary changes after deployment,
+intervention, or drift. In the language of the opening analogy, it distinguishes
+known tunnels, mapped chambers, untested openings, and routes whose apparent
+shortness has not survived a changed terrain.

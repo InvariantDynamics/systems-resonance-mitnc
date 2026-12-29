@@ -1,0 +1,15 @@
+Systems Resonance
+Copyright (c) 2026 Invariant Dynamics Holdings LLC
+
+This repository is licensed under the MIT + No Capture License (MITNC-1.1)
+(SPDX-License-Identifier: LicenseRef-MITNC-1.1). See LICENSE for the full text.
+
+Source-Available Notice:
+MITNC-1.1 is a source-available license, not an OSI-approved Open Source license.
+All text and data mining rights are expressly reserved under EU Directive 2019/790
+Art. 4(3) and equivalent laws worldwide against Excluded Parties as defined in
+Section 2 of LICENSE.
+
+Third-Party Dependencies:
+Third-party packages listed in pyproject.toml and uv.lock retain their own
+upstream licenses.

@@ -1,0 +1,199 @@
+{
+  "schema_version": "neural-shortcut-runner-conformance.v0.1",
+  "contract_id": "pythia410m-g4-affine-ridge-runner-conformance.v0.1",
+  "contract_status": "synthetic_runner_conformance_authorized",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E1",
+  "claim_classification": "synthetic_software_conformance_only_not_shortcut_or_reducibility_evidence",
+  "protocol_bindings": {
+    "base_trial": {
+      "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json",
+      "sha256": "2837030ea13db855a9e855334738ca5e26b64f68f96a05a246cc0b4d103d8990",
+      "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1"
+    },
+    "cost_policy": {
+      "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.2.json",
+      "sha256": "6ce7b7560065b71aaf1e59c7b9f947eb633ba1ec51a9a2c0f7978f687348aa45",
+      "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.2"
+    }
+  },
+  "conformance_boundary": {
+    "synthetic_fixture_execution_authorized": true,
+    "model_load_authorized": false,
+    "model_cache_or_weight_access_authorized": false,
+    "neural_geometry_lab_access_authorized": false,
+    "g4_record_generation_authorized": false,
+    "g4_shortcut_training_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "outside_git_output_required": true,
+    "synthetic_namespace_required": true
+  },
+  "algorithm_contract": {
+    "family_id": "multi-output-affine-ridge-4x4.v0.1",
+    "solver": "numpy.linalg.solve",
+    "input_dimension": 4,
+    "design_dimension_with_intercept": 5,
+    "output_dimension": 4,
+    "penalty_grid": [
+      1e-06,
+      0.0001,
+      0.01,
+      1.0,
+      100.0
+    ],
+    "intercept_penalized": false,
+    "normalization": {
+      "fit_role": "synthetic_conformance_training",
+      "location": "componentwise_median",
+      "scale": "max_componentwise_iqr_1e-6",
+      "quartile_method": "numpy.quantile_method_linear",
+      "scale_floor": 1e-06
+    },
+    "selection": {
+      "role": "synthetic_conformance_calibration",
+      "metric": "macro_training_iqr_normalized_rmse",
+      "rule": "lowest_calibration_macro_error_exact_ties_smallest_penalty",
+      "evaluation_selection_forbidden": true,
+      "post_evaluation_refit_forbidden": true
+    },
+    "evaluation": {
+      "role": "synthetic_conformance_evaluation_not_g4_primary",
+      "group_count": 6,
+      "group_error": "rmse_across_four_training_normalized_target_components",
+      "tolerance": 0.5,
+      "minimum_groups_within_tolerance": 5,
+      "continuous_group_and_component_errors_required": true,
+      "population_inference_authorized": false
+    },
+    "controls": {
+      "training_mean_required": true,
+      "layer12_persistence_required": true,
+      "target_permutation_seed": 73021,
+      "target_permutation_training_and_calibration_separate": true,
+      "flat_feature_ablation_required": true,
+      "all_control_errors_reported": true
+    },
+    "direct_replay_max_absolute_error_tolerance": 0.0001,
+    "finite_values_required": true
+  },
+  "synthetic_fixture_contract": {
+    "fixture_id": "affine-recovery-and-failure-controls.v0.1",
+    "seed": 20260801,
+    "namespace_prefix": "g4_runner_conformance_synthetic__",
+    "training_group_count": 15,
+    "calibration_group_count": 9,
+    "evaluation_group_count": 6,
+    "input_generator": "numpy_random_default_rng_standard_normal_4d",
+    "target_generator": "fixed_full_rank_affine_4_to_4_without_noise",
+    "replay_perturbation": "deterministic_componentwise_absolute_error_at_most_1e-6",
+    "flat_feature_generator": "independent_seeded_standard_normal_4d",
+    "fixture_rows_persisted_in_conformance_package": true,
+    "raw_neural_prompts_logits_hidden_states_or_model_outputs_present": false,
+    "expected_affine_recovery_gate": "pass",
+    "required_adversarial_self_tests": [
+      "non_finite_input_rejected",
+      "wrong_input_dimension_rejected",
+      "wrong_role_count_rejected",
+      "post_selection_evaluation_refit_rejected_by_absence"
+    ]
+  },
+  "cost_emission_contract": {
+    "schema_version": "sno.system_resonance_g4_runner_cost_conformance.v0.1",
+    "estimator_version": "g4_affine_ridge_and_g3r_transformer_components.v0.1",
+    "primary_unit": "flop_estimate",
+    "dimensions": {
+      "training_groups": 15,
+      "calibration_groups": 9,
+      "evaluation_groups": 6,
+      "design_dimension": 5,
+      "output_dimension": 4,
+      "penalty_count": 5
+    },
+    "ridge_fit_formula_per_penalty": "2*N_train*D*D + (2/3)*D^3 + 2*N_train*D*O + 2*D*D*O",
+    "calibration_inference_formula": "2*K*N_calibration*D*O",
+    "evaluation_inference_formula": "2*N_evaluation*D*O",
+    "resource_profile_templates": [
+      {
+        "profile_id": "cold_start_fully_burdened_recurring_60",
+        "query_count": 60,
+        "source_acquisition_allocation_fraction": 1.0
+      },
+      {
+        "profile_id": "independent_upstream_byproduct_incremental_6",
+        "query_count": 6,
+        "source_acquisition_allocation_fraction": 0.0
+      }
+    ],
+    "both_profiles_required": true,
+    "profile_blending_forbidden": true,
+    "component_rows_required": true,
+    "synthetic_costs_claim_bearing": false,
+    "source_acquisition_cost_must_remain_unresolved_in_conformance": true,
+    "wall_time_memory_io_and_storage_separate_from_flops": true
+  },
+  "package_contract": {
+    "package_schema_version": "sno.system_resonance_g4_runner_conformance_package.v0.1",
+    "manifest_schema_version": "sno.system_resonance_g4_runner_conformance_manifest.v0.1",
+    "required_artifact_paths": [
+      "synthetic/fixture.json",
+      "results/runner_result.json",
+      "cost/cost_ledger.json",
+      "conformance/checks.json",
+      "operations/telemetry.json"
+    ],
+    "exact_file_set_required": true,
+    "symlinks_forbidden": true,
+    "atomic_publish_and_no_overwrite_required": true,
+    "manifest_written_last": true,
+    "artifact_sha256_and_size_required": true,
+    "failure_receipt_required": true
+  },
+  "gate_policy": {
+    "required_checks": [
+      "protocol-bindings",
+      "synthetic-only-boundary",
+      "exact-complete-package",
+      "deterministic-fixture",
+      "split-counts-and-namespaces",
+      "finite-and-dimensional-inputs",
+      "ridge-selection-and-no-refit",
+      "direct-replay-fidelity",
+      "all-controls-reported",
+      "affine-recovery-expectation",
+      "dual-profile-cost-emission",
+      "adversarial-self-tests",
+      "telemetry-redaction"
+    ],
+    "pass_requires_every_required_check": true,
+    "pass_status": "synthetic_runner_conformance_passed",
+    "fail_status": "synthetic_runner_conformance_failed",
+    "cli_exit_code_pass": 0,
+    "cli_exit_code_gate_failure": 2,
+    "cli_exit_code_invalid_execution": 1
+  },
+  "execution_readiness": {
+    "g4_execution_authorized": false,
+    "runner_implementation_blocker_resolved_only_after_producer_and_independent_consumer_pass": true,
+    "remaining_blockers_after_conformance": [
+      "clean merged Neural Geometry producer commit not frozen",
+      "clean merged Systems Resonance consumer commit not frozen",
+      "complete resolved model configuration, tokenizer, and weight byte-manifest attestation missing",
+      "byproduct profile lineage package not available or eligibility-adjudicated",
+      "new execution-binding protocol version absent",
+      "explicit one-shot primary authorization absent"
+    ]
+  },
+  "claims_not_supported": [
+    "A synthetic affine-recovery pass establishes a shortcut in Pythia 410M or any neural model.",
+    "Runner conformance authorizes model loading, G4 record generation, shortcut training on G4 records, primary evaluation, or replication.",
+    "Cost-template conformance establishes positive shortcut gain under either resource profile.",
+    "A six-row synthetic evaluation establishes statistical generality, scaling, transfer, or allometry."
+  ],
+  "stop_conditions": [
+    "Reject any package that contains non-synthetic group namespaces or references a model cache, lab path, prompt, logit, hidden state, or model output.",
+    "Do not replace missing source-acquisition costs with zero in the cold-start profile or mark the byproduct profile eligible.",
+    "Do not use the synthetic recovery result as a G4 finding or alter the frozen v0.1 predictive and v0.2 resource-profile gates.",
+    "Require a new execution-binding protocol after clean commits, complete model byte attestation, byproduct adjudication if applicable, runner conformance, and explicit authorization."
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-prospective-dry-run-protocol.v0.1.schema.json",
+  "title": "NeuralProspectiveDryRunProtocolV01",
+  "description": "A closed E1 producer-conformance protocol. It does not authorize shortcut training, reducibility, resonance, transfer, scaling, or allometric claims.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "claim_classification",
+    "source_query_contract",
+    "producer_binding",
+    "dry_run_boundary",
+    "split_assignment_contract",
+    "observer_record_contract",
+    "target_record_contract",
+    "baseline_replay_contract",
+    "cost_contract",
+    "provenance_contract",
+    "operations_contract",
+    "gate_policy",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "neural-prospective-dry-run-protocol.v0.1"
+    },
+    "protocol_id": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "contract_status": {
+      "const": "frozen_before_dry_run_generation"
+    },
+    "evidence_stage": {
+      "const": "E1"
+    },
+    "claim_classification": {
+      "const": "producer_conformance_only_not_reducibility_evidence"
+    },
+    "source_query_contract": {
+      "$ref": "#/$defs/sourceQueryContract"
+    },
+    "producer_binding": {
+      "$ref": "#/$defs/producerBinding"
+    },
+    "dry_run_boundary": {
+      "$ref": "#/$defs/dryRunBoundary"
+    },
+    "split_assignment_contract": {
+      "$ref": "#/$defs/splitAssignmentContract"
+    },
+    "observer_record_contract": {
+      "$ref": "#/$defs/observerRecordContract"
+    },
+    "target_record_contract": {
+      "$ref": "#/$defs/targetRecordContract"
+    },
+    "baseline_replay_contract": {
+      "$ref": "#/$defs/baselineReplayContract"
+    },
+    "cost_contract": {
+      "$ref": "#/$defs/costContract"
+    },
+    "provenance_contract": {
+      "$ref": "#/$defs/provenanceContract"
+    },
+    "operations_contract": {
+      "$ref": "#/$defs/operationsContract"
+    },
+    "gate_policy": {
+      "$ref": "#/$defs/gatePolicy"
+    },
+    "claims_not_supported": {
+      "$ref": "#/$defs/nonemptyStringArray"
+    },
+    "stop_conditions": {
+      "$ref": "#/$defs/nonemptyStringArray"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonemptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty"
+      }
+    },
+    "sourceQueryContract": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "contract_id"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "contract_id": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "additionalProperties": false
+    },
+    "producerBinding": {
+      "type": "object",
+      "required": [
+        "repository",
+        "model_key",
+        "model_id",
+        "model_revision",
+        "source_layer_index",
+        "target_layer_index",
+        "replay_start_layer_exclusive",
+        "replay_end_layer_inclusive",
+        "token_position",
+        "hook_point",
+        "aggregation"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "model_key": {
+          "const": "pythia410m"
+        },
+        "model_id": {
+          "const": "EleutherAI/pythia-410m-deduped"
+        },
+        "model_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_layer_index": {
+          "const": 12
+        },
+        "target_layer_index": {
+          "const": 24
+        },
+        "replay_start_layer_exclusive": {
+          "const": 12
+        },
+        "replay_end_layer_inclusive": {
+          "const": 24
+        },
+        "token_position": {
+          "const": "final_token"
+        },
+        "hook_point": {
+          "const": "residual_stream"
+        },
+        "aggregation": {
+          "const": "mean_final_token_state"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dryRunGroup": {
+      "type": "object",
+      "required": [
+        "group_id",
+        "prompt_set_id",
+        "control_role"
+      ],
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "pattern": "^g3r_schema_dry_run__"
+        },
+        "prompt_set_id": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "control_role": {
+          "enum": [
+            "positive_schema_probe",
+            "shuffled_label_schema_probe"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "dryRunBoundary": {
+      "type": "object",
+      "required": [
+        "role",
+        "group_id_namespace",
+        "groups",
+        "permanently_excluded_from_shortcut_training",
+        "permanently_excluded_from_shortcut_calibration",
+        "permanently_excluded_from_primary_evaluation",
+        "permanently_excluded_from_replication",
+        "primary_or_replication_generation_authorized",
+        "shortcut_training_authorized",
+        "scientific_gating_authorized"
+      ],
+      "properties": {
+        "role": {
+          "const": "schema_and_replay_dry_run_only"
+        },
+        "group_id_namespace": {
+          "const": "g3r_schema_dry_run"
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/dryRunGroup"
+          }
+        },
+        "permanently_excluded_from_shortcut_training": {
+          "const": true
+        },
+        "permanently_excluded_from_shortcut_calibration": {
+          "const": true
+        },
+        "permanently_excluded_from_primary_evaluation": {
+          "const": true
+        },
+        "permanently_excluded_from_replication": {
+          "const": true
+        },
+        "primary_or_replication_generation_authorized": {
+          "const": false
+        },
+        "shortcut_training_authorized": {
+          "const": false
+        },
+        "scientific_gating_authorized": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "splitRange": {
+      "type": "object",
+      "required": [
+        "role",
+        "lower_inclusive",
+        "upper_exclusive"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "shortcut_training",
+            "shortcut_calibration",
+            "primary_evaluation",
+            "replication"
+          ]
+        },
+        "lower_inclusive": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "upper_exclusive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "splitAssignmentContract": {
+      "type": "object",
+      "required": [
+        "assignment_unit",
+        "algorithm",
+        "split_salt",
+        "assignment_locked_before_model_load",
+        "prospective_ranges",
+        "dry_run_assignment_disposition"
+      ],
+      "properties": {
+        "assignment_unit": {
+          "const": "concept_exemplar_template_seed_cluster"
+        },
+        "algorithm": {
+          "const": "sha256(split_salt + ':' + group_id) modulo 100"
+        },
+        "split_salt": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "assignment_locked_before_model_load": {
+          "const": true
+        },
+        "prospective_ranges": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/splitRange"
+          }
+        },
+        "dry_run_assignment_disposition": {
+          "const": "record_computed_role_then_permanently_exclude_group"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observerRecordContract": {
+      "type": "object",
+      "required": [
+        "record_schema_version",
+        "required_fields",
+        "prohibited_field_patterns",
+        "prompt_text_persisted"
+      ],
+      "properties": {
+        "record_schema_version": {
+          "const": "sno.system_resonance_observer_record.v0.1"
+        },
+        "required_fields": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "prohibited_field_patterns": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "prompt_text_persisted": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentMapping": {
+      "type": "object",
+      "required": [
+        "metric_family",
+        "canonical_metric_id"
+      ],
+      "properties": {
+        "metric_family": {
+          "enum": [
+            "projection_shadow",
+            "structural_observability",
+            "local_geometry_distortion",
+            "observer_metric_error"
+          ]
+        },
+        "canonical_metric_id": {
+          "enum": [
+            "PS",
+            "SO",
+            "LGD",
+            "PSE"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "targetRecordContract": {
+      "type": "object",
+      "required": [
+        "record_schema_version",
+        "metric_adapter_schema_version",
+        "metric_namespace",
+        "metric_family_order",
+        "component_mapping",
+        "independent_generation_marker",
+        "metric_semantics_disposition",
+        "formal_v1_or_domain_validity_claim_authorized"
+      ],
+      "properties": {
+        "record_schema_version": {
+          "const": "sno.system_resonance_target_record.v0.1"
+        },
+        "metric_adapter_schema_version": {
+          "const": "sno.metric_adapter_contract.v0"
+        },
+        "metric_namespace": {
+          "const": "canonical_sno_metrics_v0"
+        },
+        "metric_family_order": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "projection_shadow"
+            },
+            {
+              "const": "structural_observability"
+            },
+            {
+              "const": "local_geometry_distortion"
+            },
+            {
+              "const": "observer_metric_error"
+            }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "component_mapping": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/componentMapping"
+          }
+        },
+        "independent_generation_marker": {
+          "const": "full_model_forward_target_generated_before_direct_replay"
+        },
+        "metric_semantics_disposition": {
+          "const": "implemented_v0_adapter_semantics_for_instrument_conformance_only"
+        },
+        "formal_v1_or_domain_validity_claim_authorized": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "baselineReplayContract": {
+      "type": "object",
+      "required": [
+        "record_schema_version",
+        "baseline_id",
+        "private_fields",
+        "state_max_absolute_error_tolerance",
+        "ordered_metric_vector_max_absolute_error_tolerance",
+        "target_fields_available_to_shortcut",
+        "baseline_private_fields_available_to_shortcut"
+      ],
+      "properties": {
+        "record_schema_version": {
+          "const": "sno.system_resonance_baseline_replay_record.v0.1"
+        },
+        "baseline_id": {
+          "const": "direct-layer12-to24-transformer-replay.v0.1"
+        },
+        "private_fields": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "state_max_absolute_error_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.0001
+        },
+        "ordered_metric_vector_max_absolute_error_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.0001
+        },
+        "target_fields_available_to_shortcut": {
+          "const": false
+        },
+        "baseline_private_fields_available_to_shortcut": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "costContract": {
+      "type": "object",
+      "required": [
+        "ledger_schema_version",
+        "estimator_version",
+        "primary_unit",
+        "required_components",
+        "query_count_and_amortization_required",
+        "unexecuted_shortcut_components_must_be_zero_with_reason",
+        "dry_run_cost_values_claim_bearing",
+        "g4_must_freeze_selected_shortcut_cost_formula"
+      ],
+      "properties": {
+        "ledger_schema_version": {
+          "const": "sno.system_resonance_cost_ledger.v0.1"
+        },
+        "estimator_version": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "primary_unit": {
+          "const": "flop_estimate"
+        },
+        "required_components": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "query_count_and_amortization_required": {
+          "const": true
+        },
+        "unexecuted_shortcut_components_must_be_zero_with_reason": {
+          "const": true
+        },
+        "dry_run_cost_values_claim_bearing": {
+          "const": false
+        },
+        "g4_must_freeze_selected_shortcut_cost_formula": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenanceContract": {
+      "type": "object",
+      "required": [
+        "required_fields",
+        "clean_worktree_required",
+        "dirty_worktree_requires_hashed_source_files_and_status_digest",
+        "unique_manifest_id_required",
+        "package_manifest_written_last",
+        "atomic_publish_required"
+      ],
+      "properties": {
+        "required_fields": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "clean_worktree_required": {
+          "const": false
+        },
+        "dirty_worktree_requires_hashed_source_files_and_status_digest": {
+          "const": true
+        },
+        "unique_manifest_id_required": {
+          "const": true
+        },
+        "package_manifest_written_last": {
+          "const": true
+        },
+        "atomic_publish_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "operationsContract": {
+      "type": "object",
+      "required": [
+        "telemetry_schema_version",
+        "required_phase_timings",
+        "resource_fields",
+        "raw_prompts_or_model_outputs_in_telemetry_forbidden"
+      ],
+      "properties": {
+        "telemetry_schema_version": {
+          "const": "sno.system_resonance_operation_telemetry.v0.1"
+        },
+        "required_phase_timings": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "resource_fields": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "raw_prompts_or_model_outputs_in_telemetry_forbidden": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "gatePolicy": {
+      "type": "object",
+      "required": [
+        "required_checks",
+        "warning_conditions",
+        "pass_status",
+        "fail_status",
+        "pass_requires_every_required_check",
+        "warnings_do_not_suppress_retained_findings",
+        "cli_exit_code_pass",
+        "cli_exit_code_gate_failure",
+        "cli_exit_code_invalid_execution"
+      ],
+      "properties": {
+        "required_checks": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "warning_conditions": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "pass_status": {
+          "const": "producer_conformance_dry_run_passed"
+        },
+        "fail_status": {
+          "const": "producer_conformance_dry_run_failed"
+        },
+        "pass_requires_every_required_check": {
+          "const": true
+        },
+        "warnings_do_not_suppress_retained_findings": {
+          "const": true
+        },
+        "cli_exit_code_pass": {
+          "const": 0
+        },
+        "cli_exit_code_gate_failure": {
+          "const": 2
+        },
+        "cli_exit_code_invalid_execution": {
+          "const": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

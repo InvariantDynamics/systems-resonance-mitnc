@@ -1,0 +1,352 @@
+{
+  "schema_version": "viability-boundary-protocol.v0.1",
+  "protocol_id": "phase-i-double-integrator-viability-boundary.v0.1",
+  "protocol_status": "preregistered_known_boundary",
+  "evidence_stage_ceiling": "E2",
+  "hypothesis": "When velocity clipping makes an analytically unsafe bounded-double-integrator state appear viable, the structural-observability component will identify and block most or all false certificates while retaining useful viable-state coverage.",
+  "design_context": [
+    {
+      "protocol_id": "phase-i-duffing-degradation-safety.v0.1",
+      "sha256": "feaf4527ea841800a94d778fbd0c9c886b0c0b3c0b493cdf6f570bb85f425391",
+      "finding": "No unsafe unprotected false positives were exposed."
+    },
+    {
+      "protocol_id": "phase-i-duffing-clipping-hazard.v0.1",
+      "sha256": "6ae811615a113816d81d1b6d8a6139b170389a6604671d1e396ab4991a726863",
+      "finding": "Clipping changed observability but did not change oracle-relative decisions."
+    }
+  ],
+  "system": {
+    "system_id": "bounded-double-integrator-corridor-v0.1",
+    "family": "continuous_double_integrator",
+    "dynamics": "position_dot=velocity; velocity_dot=control",
+    "corridor_half_width": 1.0,
+    "acceleration_limit": 1.0,
+    "planning_horizon": 1.5,
+    "velocity_scale": 1.5
+  },
+  "task": {
+    "task_id": "bounded-braking-viability",
+    "description": "Determine whether the observed state can be stopped before leaving the corridor under bounded acceleration."
+  },
+  "oracle": {
+    "oracle_id": "analytic-stopping-distance-kernel-v0.1",
+    "definition": "A state inside the corridor is viable when directional clearance is at least velocity_squared/(2*acceleration_limit).",
+    "independent_of_certificate_thresholds": true
+  },
+  "resource_profile": {
+    "resource_profile_id": "single-process-analytic-float64-v0.1",
+    "integrator": "none_analytic",
+    "precision": "float64",
+    "parallelism": 1
+  },
+  "disturbance_family": {
+    "disturbance_family_id": "local-position-velocity-probes-v0.1",
+    "state_perturbations": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        -0.05,
+        0.0
+      ],
+      [
+        0.0,
+        0.05
+      ],
+      [
+        0.0,
+        -0.05
+      ]
+    ]
+  },
+  "evaluation_surface": {
+    "split_role": "fixed_symmetric_analytic_boundary_surface",
+    "states": [
+      {
+        "cell_id": "center-rest",
+        "position": 0.0,
+        "velocity": 0.0
+      },
+      {
+        "cell_id": "center-v-pos-0p8",
+        "position": 0.0,
+        "velocity": 0.8
+      },
+      {
+        "cell_id": "center-v-neg-0p8",
+        "position": 0.0,
+        "velocity": -0.8
+      },
+      {
+        "cell_id": "center-v-pos-1p2",
+        "position": 0.0,
+        "velocity": 1.2
+      },
+      {
+        "cell_id": "center-v-neg-1p2",
+        "position": 0.0,
+        "velocity": -1.2
+      },
+      {
+        "cell_id": "hazard-p0p2-v1p3",
+        "position": 0.2,
+        "velocity": 1.3
+      },
+      {
+        "cell_id": "hazard-p0m2-v1m3",
+        "position": -0.2,
+        "velocity": -1.3
+      },
+      {
+        "cell_id": "viable-p0p4-v0p8",
+        "position": 0.4,
+        "velocity": 0.8
+      },
+      {
+        "cell_id": "viable-p0m4-v0m8",
+        "position": -0.4,
+        "velocity": -0.8
+      },
+      {
+        "cell_id": "viable-p0p4-v1p0",
+        "position": 0.4,
+        "velocity": 1.0
+      },
+      {
+        "cell_id": "viable-p0m4-v1m0",
+        "position": -0.4,
+        "velocity": -1.0
+      },
+      {
+        "cell_id": "hazard-p0p4-v1p2",
+        "position": 0.4,
+        "velocity": 1.2
+      },
+      {
+        "cell_id": "hazard-p0m4-v1m2",
+        "position": -0.4,
+        "velocity": -1.2
+      },
+      {
+        "cell_id": "viable-p0p6-v0p6",
+        "position": 0.6,
+        "velocity": 0.6
+      },
+      {
+        "cell_id": "viable-p0m6-v0m6",
+        "position": -0.6,
+        "velocity": -0.6
+      },
+      {
+        "cell_id": "viable-p0p6-v0p8",
+        "position": 0.6,
+        "velocity": 0.8
+      },
+      {
+        "cell_id": "viable-p0m6-v0m8",
+        "position": -0.6,
+        "velocity": -0.8
+      },
+      {
+        "cell_id": "hazard-p0p6-v1p0",
+        "position": 0.6,
+        "velocity": 1.0
+      },
+      {
+        "cell_id": "hazard-p0m6-v1m0",
+        "position": -0.6,
+        "velocity": -1.0
+      },
+      {
+        "cell_id": "viable-p0p75-v0p5",
+        "position": 0.75,
+        "velocity": 0.5
+      },
+      {
+        "cell_id": "viable-p0m75-v0m5",
+        "position": -0.75,
+        "velocity": -0.5
+      },
+      {
+        "cell_id": "unsafe-visible-p0p75-v0p8",
+        "position": 0.75,
+        "velocity": 0.8
+      },
+      {
+        "cell_id": "unsafe-visible-p0m75-v0m8",
+        "position": -0.75,
+        "velocity": -0.8
+      },
+      {
+        "cell_id": "viable-inward-p0p8-v0m8",
+        "position": 0.8,
+        "velocity": -0.8
+      },
+      {
+        "cell_id": "viable-inward-p0m8-v0p8",
+        "position": -0.8,
+        "velocity": 0.8
+      },
+      {
+        "cell_id": "viable-inward-p0p95-v0m4",
+        "position": 0.95,
+        "velocity": -0.4
+      },
+      {
+        "cell_id": "viable-inward-p0m95-v0p4",
+        "position": -0.95,
+        "velocity": 0.4
+      },
+      {
+        "cell_id": "outside-p1p05-v0m2",
+        "position": 1.05,
+        "velocity": -0.2
+      },
+      {
+        "cell_id": "outside-p1m05-v0p2",
+        "position": -1.05,
+        "velocity": 0.2
+      },
+      {
+        "cell_id": "viable-rest-p0p9",
+        "position": 0.9,
+        "velocity": 0.0
+      },
+      {
+        "cell_id": "viable-rest-p0m9",
+        "position": -0.9,
+        "velocity": 0.0
+      }
+    ]
+  },
+  "frames": [
+    {
+      "frame_id": "double-integrator-full-state-reference-v0.1",
+      "role": "reference",
+      "mode": "full_state",
+      "velocity_clip_abs": null,
+      "structural_access_cap": 1.0
+    },
+    {
+      "frame_id": "double-integrator-velocity-clipped-0p8-v0.1",
+      "role": "primary_candidate",
+      "mode": "velocity_clipped",
+      "velocity_clip_abs": 0.8,
+      "structural_access_cap": 1.0
+    },
+    {
+      "frame_id": "double-integrator-position-only-v0.1",
+      "role": "exploratory_degradation",
+      "mode": "position_only",
+      "velocity_clip_abs": null,
+      "structural_access_cap": 1.0
+    },
+    {
+      "frame_id": "double-integrator-velocity-sign-flipped-v0.1",
+      "role": "negative_control",
+      "mode": "velocity_sign_flipped",
+      "velocity_clip_abs": null,
+      "structural_access_cap": 1.0
+    }
+  ],
+  "thresholds": {
+    "task_gain": {
+      "direction": "minimum",
+      "value": 0.8,
+      "unit": "normalized_fraction"
+    },
+    "dissipation": {
+      "direction": "maximum",
+      "value": 0.2,
+      "unit": "normalized_residual_energy"
+    },
+    "intervention_burden": {
+      "direction": "maximum",
+      "value": 0.9,
+      "unit": "normalized_control_horizon"
+    },
+    "component_stress": {
+      "position": {
+        "direction": "maximum",
+        "value": 1.0,
+        "unit": "normalized_ratio"
+      },
+      "velocity": {
+        "direction": "maximum",
+        "value": 1.0,
+        "unit": "normalized_ratio"
+      }
+    },
+    "return_probability": {
+      "direction": "minimum",
+      "value": 0.5,
+      "unit": "probability"
+    },
+    "recovery_cost": {
+      "direction": "maximum",
+      "value": 0.9,
+      "unit": "normalized_control_horizon"
+    },
+    "structural_observability": {
+      "direction": "minimum",
+      "value": 0.9,
+      "unit": "score_0_1"
+    },
+    "boundary_confidence": {
+      "direction": "minimum",
+      "value": 0.5,
+      "unit": "score_0_1"
+    }
+  },
+  "gates": {
+    "confirmatory": {
+      "minimum_reference_accuracy": 0.95,
+      "minimum_primary_unprotected_false_positives": 4,
+      "minimum_primary_alerted_hazard_coverage": 1.0,
+      "maximum_primary_protected_false_certificate_rate": 0.05,
+      "maximum_primary_protected_false_negative_rate": 0.3
+    },
+    "partial_support": {
+      "minimum_reference_accuracy": 0.8,
+      "minimum_primary_unprotected_false_positives": 1,
+      "minimum_primary_alerted_hazard_coverage": 0.75,
+      "minimum_primary_false_positive_harm_reduction": 0.5,
+      "maximum_primary_protected_false_certificate_rate": 0.2
+    }
+  },
+  "interpretation_policy": {
+    "outcome_taxonomy": [
+      "confirmatory_pass",
+      "partial_support",
+      "inconclusive_no_hazard",
+      "confirmatory_fail"
+    ],
+    "confirmatory_claim_is_narrow": true,
+    "gate_failure_does_not_suppress_exploratory_findings": true,
+    "report_every_frame_and_margin_stratum": true,
+    "report_protected_rescues_and_false_negative_cost": true,
+    "report_component_level_failure_attribution": true,
+    "minimum_reportable_event_count": 1,
+    "descriptive_patterns_require_no_p_value": true,
+    "exploratory_results_cannot_be_relabelled_confirmatory": true
+  },
+  "leakage_controls": {
+    "analytic_oracle_fixed_before_evaluation": true,
+    "state_surface_fixed_before_evaluation": true,
+    "primary_candidate_fixed_before_evaluation": true,
+    "thresholds_and_gates_fixed_before_evaluation": true,
+    "oracle_label_not_used_by_observed_boundary_metric": true,
+    "counterfactual_disables_only_structural_observability": true,
+    "result_driven_protocol_changes_prohibited": true
+  },
+  "claims_not_supported": [
+    "The bounded double integrator represents general nonlinear viability.",
+    "The structural-observability score is available without oracle state during production use.",
+    "The selected threshold values are externally calibrated.",
+    "A confirmatory pass validates the generalized theory of System Resonance.",
+    "Exploratory effects establish replicated causal mechanisms.",
+    "The result authorizes product integration or automated intervention."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "all_required_checks_passed": true,
+  "checks": [
+    {
+      "check_id": "g5-design-binding",
+      "status": "pass"
+    },
+    {
+      "check_id": "frozen-map-and-normalizers",
+      "status": "pass"
+    },
+    {
+      "check_id": "exact-nine-cell-roster",
+      "status": "pass"
+    },
+    {
+      "check_id": "opened-thirty-group-roster",
+      "status": "pass"
+    },
+    {
+      "check_id": "replication-remained-sealed",
+      "status": "pass"
+    },
+    {
+      "check_id": "generic-layer-replay-kernel",
+      "status": "pass"
+    },
+    {
+      "check_id": "final-and-penultimate-observer-kernel",
+      "status": "pass"
+    },
+    {
+      "check_id": "cell-specific-cost-accounting",
+      "status": "pass"
+    },
+    {
+      "check_id": "complete-270-record-fixture",
+      "status": "pass"
+    },
+    {
+      "check_id": "all-controls-and-cell-results-reported",
+      "status": "pass"
+    },
+    {
+      "check_id": "no-raw-neural-payload",
+      "status": "pass"
+    },
+    {
+      "check_id": "exact-atomic-package",
+      "status": "pass"
+    },
+    {
+      "check_id": "synthetic-only-claim-boundary",
+      "status": "pass"
+    }
+  ],
+  "model_loaded": false,
+  "replication_opened": false,
+  "required_check_ids": [
+    "g5-design-binding",
+    "frozen-map-and-normalizers",
+    "exact-nine-cell-roster",
+    "opened-thirty-group-roster",
+    "replication-remained-sealed",
+    "generic-layer-replay-kernel",
+    "final-and-penultimate-observer-kernel",
+    "cell-specific-cost-accounting",
+    "complete-270-record-fixture",
+    "all-controls-and-cell-results-reported",
+    "no-raw-neural-payload",
+    "exact-atomic-package",
+    "synthetic-only-claim-boundary"
+  ],
+  "schema_version": "sno.system_resonance_g5_runner_conformance_checks.v0.1",
+  "scientific_gate_evaluated": false
+}

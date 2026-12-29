@@ -1,0 +1,169 @@
+{
+  "schema_version": "neural-shortcut-trial-execution.v0.3",
+  "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3",
+  "contract_status": "one_shot_primary_execution_authorized",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "claim_classification": "merged_source_and_byte_attested_one_shot_primary_execution_binding_not_result",
+  "predecessor_bindings": {
+    "base_trial": {
+      "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json",
+      "sha256": "2837030ea13db855a9e855334738ca5e26b64f68f96a05a246cc0b4d103d8990"
+    },
+    "cost_policy": {
+      "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.2.json",
+      "sha256": "6ce7b7560065b71aaf1e59c7b9f947eb633ba1ec51a9a2c0f7978f687348aa45"
+    },
+    "runner_conformance_contract": {
+      "path": "protocols/neural-geometry-pythia410m-g4-runner-conformance.v0.1.json",
+      "sha256": "8677041f52095cbe40d58be09da822168d43f6fbd9f0f89c663ba9ce7b49fd41"
+    },
+    "model_attestation_contract": {
+      "path": "protocols/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json",
+      "sha256": "c06c931e9deb8c8a9e7f69c4ee41a5e381c02f7d4974275b2f63f88b8de065d3"
+    },
+    "model_attestation_reference": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json",
+      "sha256": "01412a42acf48c3d578f68a10aa12a96b0130eefdb2699d6d2b59cc81a4c05aa"
+    }
+  },
+  "source_bindings": {
+    "producer": {
+      "repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+      "merged_commit": "9339a31c012e8f34692290c00570efdaf54591c5",
+      "implementation_path": "src/neural_geometry/system_resonance_g4_execution.py",
+      "implementation_sha256": "3d5e69269cab16de407e86da8ca1c94a7d8c1eb14d01620d78c00909f4e9d54f"
+    },
+    "consumer": {
+      "repository": "git@github.com:InvariantDynamics/systems-resonance.git",
+      "merged_commit": "f423a90fc45bfdac283ed91c1fd947bc885e900e",
+      "implementation_path": "src/system_resonance/neural_g4_execution.py",
+      "implementation_sha256": "b994807eb7b967a39f88651c54eff768c8098d22f8e58694510da3d997153c81"
+    }
+  },
+  "model_identity": {
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "source_layer_index": 12,
+    "target_layer_index": 24,
+    "device": "cpu",
+    "precision": "float32_model_native_execution"
+  },
+  "model_snapshot_binding": {
+    "package_id": "model-snapshot-attestation-fb5f29c5-04de-412a-a12a-87b37c02e6fb",
+    "manifest_sha256": "050468e3d0b578546ab4b6d76ea4592a6b99391f8e57c3f1e643386d50ff8fcc"
+  },
+  "runner_conformance_binding": {
+    "package_id": "g4-runner-conformance-1c758f62-4412-45f4-89b9-5e417f902fc5",
+    "manifest_sha256": "3d4ac88660d8ffaadf761a8b760d449a925833f25f9f734ba691b5572e578114"
+  },
+  "frozen_design": {
+    "roster_group_count": 34,
+    "generated_group_count": 30,
+    "primary_group_count": 6,
+    "replication_group_count": 4,
+    "replication_opened": false,
+    "excluded_prompt_set_ids": [
+      "weekdays_v0",
+      "weekdays_shuffled_labels_v0"
+    ],
+    "roster_sha256": "24aa358a64c3ecc93b122f8fc835e49dd290ace5bde6931d3a8d831b1eff5c86",
+    "split_salt": "systems-resonance-pythia410m-g2-v0.1",
+    "assignment_sha256": "c51a704d4938b93cb4a51b9c24ead37aab84dc4007f41ddfb4d9c47bc15062d7",
+    "expected_role_counts": {
+      "shortcut_training": 15,
+      "shortcut_calibration": 9,
+      "primary_evaluation": 6,
+      "replication": 4
+    },
+    "metric_family_order": [
+      "projection_shadow",
+      "structural_observability",
+      "local_geometry_distortion",
+      "observer_metric_error"
+    ],
+    "penalty_grid": [
+      1e-06,
+      0.0001,
+      0.01,
+      1.0,
+      100.0
+    ],
+    "primary_tolerance": 0.5,
+    "minimum_primary_groups_within_tolerance": 5,
+    "target_permutation_seed": 73021
+  },
+  "resource_profile_binding": {
+    "cold_start_query_count": 60,
+    "byproduct_profile_status": "unavailable_g4_requested_generation",
+    "both_profiles_must_be_reported": true,
+    "profile_blending_forbidden": true
+  },
+  "authorization": {
+    "authorized_by": "Zac Nickens",
+    "authorized_at": "2026-08-01T23:32:08Z",
+    "authorization_source": "direct_user_instruction_in_codex_task",
+    "authorization_text_sha256": "1903f3fef1fcbe83aafaf5fb8e0cef8c80a89c8a21d89b60cdb04aa9ede0b720",
+    "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+    "execution_authorized": true,
+    "model_load_authorized": true,
+    "data_generation_authorized": true,
+    "shortcut_training_authorized": true,
+    "primary_evaluation_authorized": true,
+    "replication_authorized": false,
+    "explicit_one_shot_primary_authorization": true,
+    "authorization_consumed_on_model_load_attempt": true,
+    "retry_under_same_protocol_authorized": false
+  },
+  "package_contract": {
+    "required_artifact_paths": [
+      "split/assignment_lock.json",
+      "records/group_records.jsonl",
+      "results/primary_result.json",
+      "cost/cost_ledger.json",
+      "conformance/checks.json",
+      "provenance/provenance.json",
+      "operations/telemetry.json"
+    ],
+    "outside_git_required": true,
+    "exact_file_set_required": true,
+    "symlinks_forbidden": true,
+    "atomic_publish_required": true,
+    "manifest_written_last": true,
+    "failure_receipt_required": true
+  },
+  "finding_policy": {
+    "outcome_taxonomy": [
+      "candidate_reducibility_cold_start_recurring_60",
+      "predictive_shortcut_only",
+      "cold_start_cost_limited",
+      "byproduct_profile_ineligible",
+      "no_observed_shortcut",
+      "accuracy_limited",
+      "coverage_limited",
+      "control_equivalent",
+      "persistence_equivalent",
+      "baseline_invalid",
+      "execution_invalid"
+    ],
+    "preserve_null_negative_and_component_findings": true,
+    "failed_affine_trial_not_global_irreducibility": true,
+    "replication_requires_separate_authorization": true
+  },
+  "claims_not_supported": [
+    "A valid preflight is a shortcut, reducibility, resonance, safety, or causal result.",
+    "A primary pass transfers to another model, layer, prompt roster, metric, observer frame, or resource profile.",
+    "The 60-query cost projection establishes empirical scaling or an allometric law.",
+    "A failed affine trial proves global computational irreducibility or excludes another shortcut family.",
+    "The unavailable byproduct profile may be inferred, blended with cold-start cost, or presented as a result.",
+    "This protocol authorizes replication or a retry after the first model-load attempt."
+  ],
+  "stop_conditions": [
+    "Stop before model load if either source worktree is dirty, either bound commit is not merged, or an implementation hash drifts.",
+    "Stop before model load if the model attestation or runner-conformance package fails independent validation.",
+    "Stop before model load if the frozen roster, split, model revision, metric order, penalty grid, threshold, control seed, or cost profile drifts.",
+    "Treat any model-load attempt as consuming this authorization; do not retry under v0.3 after success or failure.",
+    "Never open, generate, analyze, or infer the four replication groups under this authorization.",
+    "Preserve every valid positive, null, negative, component, control, attribution, and cost outcome without changing thresholds or profiles."
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": "neural-prospective-dry-run-protocol.v0.1",
+  "protocol_id": "pythia410m-g3r-prospective-producer-dry-run.v0.1",
+  "contract_status": "frozen_before_dry_run_generation",
+  "evidence_stage": "E1",
+  "claim_classification": "producer_conformance_only_not_reducibility_evidence",
+  "source_query_contract": {
+    "path": "protocols/neural-geometry-pythia410m-producer-query.v0.1.json",
+    "sha256": "18c7c89afeafb62e5ea14a755bdc9a7414748be03052de54cfecd0a2a2c33c32",
+    "contract_id": "pythia410m-layer12-to24-metric-query.v0.1"
+  },
+  "producer_binding": {
+    "repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "source_layer_index": 12,
+    "target_layer_index": 24,
+    "replay_start_layer_exclusive": 12,
+    "replay_end_layer_inclusive": 24,
+    "token_position": "final_token",
+    "hook_point": "residual_stream",
+    "aggregation": "mean_final_token_state"
+  },
+  "dry_run_boundary": {
+    "role": "schema_and_replay_dry_run_only",
+    "group_id_namespace": "g3r_schema_dry_run",
+    "groups": [
+      {
+        "group_id": "g3r_schema_dry_run__weekdays_v0",
+        "prompt_set_id": "weekdays_v0",
+        "control_role": "positive_schema_probe"
+      },
+      {
+        "group_id": "g3r_schema_dry_run__weekdays_shuffled_labels_v0",
+        "prompt_set_id": "weekdays_shuffled_labels_v0",
+        "control_role": "shuffled_label_schema_probe"
+      }
+    ],
+    "permanently_excluded_from_shortcut_training": true,
+    "permanently_excluded_from_shortcut_calibration": true,
+    "permanently_excluded_from_primary_evaluation": true,
+    "permanently_excluded_from_replication": true,
+    "primary_or_replication_generation_authorized": false,
+    "shortcut_training_authorized": false,
+    "scientific_gating_authorized": false
+  },
+  "split_assignment_contract": {
+    "assignment_unit": "concept_exemplar_template_seed_cluster",
+    "algorithm": "sha256(split_salt + ':' + group_id) modulo 100",
+    "split_salt": "systems-resonance-pythia410m-g2-v0.1",
+    "assignment_locked_before_model_load": true,
+    "prospective_ranges": [
+      {
+        "role": "shortcut_training",
+        "lower_inclusive": 0,
+        "upper_exclusive": 60
+      },
+      {
+        "role": "shortcut_calibration",
+        "lower_inclusive": 60,
+        "upper_exclusive": 75
+      },
+      {
+        "role": "primary_evaluation",
+        "lower_inclusive": 75,
+        "upper_exclusive": 90
+      },
+      {
+        "role": "replication",
+        "lower_inclusive": 90,
+        "upper_exclusive": 100
+      }
+    ],
+    "dry_run_assignment_disposition": "record_computed_role_then_permanently_exclude_group"
+  },
+  "observer_record_contract": {
+    "record_schema_version": "sno.system_resonance_observer_record.v0.1",
+    "required_fields": [
+      "group_id",
+      "prompt_set_id",
+      "prompt_set_sha256",
+      "control_role",
+      "computed_prospective_split_role",
+      "dry_run_exclusion_status",
+      "member_prompt_ids",
+      "layer12_cluster_hidden_states",
+      "attention_mask",
+      "position_ids",
+      "group_to_tensor_row_mapping",
+      "fixed_model_config"
+    ],
+    "prohibited_field_patterns": [
+      "layer24",
+      "target",
+      "label",
+      "logit",
+      "primary_evaluation_metric",
+      "replication_metric"
+    ],
+    "prompt_text_persisted": false
+  },
+  "target_record_contract": {
+    "record_schema_version": "sno.system_resonance_target_record.v0.1",
+    "metric_adapter_schema_version": "sno.metric_adapter_contract.v0",
+    "metric_namespace": "canonical_sno_metrics_v0",
+    "metric_family_order": [
+      "projection_shadow",
+      "structural_observability",
+      "local_geometry_distortion",
+      "observer_metric_error"
+    ],
+    "component_mapping": [
+      {
+        "metric_family": "projection_shadow",
+        "canonical_metric_id": "PS"
+      },
+      {
+        "metric_family": "structural_observability",
+        "canonical_metric_id": "SO"
+      },
+      {
+        "metric_family": "local_geometry_distortion",
+        "canonical_metric_id": "LGD"
+      },
+      {
+        "metric_family": "observer_metric_error",
+        "canonical_metric_id": "PSE"
+      }
+    ],
+    "independent_generation_marker": "full_model_forward_target_generated_before_direct_replay",
+    "metric_semantics_disposition": "implemented_v0_adapter_semantics_for_instrument_conformance_only",
+    "formal_v1_or_domain_validity_claim_authorized": false
+  },
+  "baseline_replay_contract": {
+    "record_schema_version": "sno.system_resonance_baseline_replay_record.v0.1",
+    "baseline_id": "direct-layer12-to24-transformer-replay.v0.1",
+    "private_fields": [
+      "full_sequence_layer12_residual_state",
+      "full_sequence_layer24_target_state",
+      "attention_mask",
+      "position_ids",
+      "pinned_blocks_13_through_24"
+    ],
+    "state_max_absolute_error_tolerance": 0.0001,
+    "ordered_metric_vector_max_absolute_error_tolerance": 0.0001,
+    "target_fields_available_to_shortcut": false,
+    "baseline_private_fields_available_to_shortcut": false
+  },
+  "cost_contract": {
+    "ledger_schema_version": "sno.system_resonance_cost_ledger.v0.1",
+    "estimator_version": "g3r_transformer_component_flops.v0.1",
+    "primary_unit": "flop_estimate",
+    "required_components": [
+      "baseline_execution",
+      "baseline_verification",
+      "shortcut_frame_construction",
+      "shortcut_training",
+      "shortcut_inference",
+      "shortcut_verification"
+    ],
+    "query_count_and_amortization_required": true,
+    "unexecuted_shortcut_components_must_be_zero_with_reason": true,
+    "dry_run_cost_values_claim_bearing": false,
+    "g4_must_freeze_selected_shortcut_cost_formula": true
+  },
+  "provenance_contract": {
+    "required_fields": [
+      "origin_commit",
+      "runtime_versions",
+      "lockfile_hash",
+      "hardware_identity",
+      "worktree_state",
+      "producer_source_file_hashes",
+      "unique_run_manifest_id",
+      "protocol_sha256",
+      "pre_generation_split_assignment_sha256"
+    ],
+    "clean_worktree_required": false,
+    "dirty_worktree_requires_hashed_source_files_and_status_digest": true,
+    "unique_manifest_id_required": true,
+    "package_manifest_written_last": true,
+    "atomic_publish_required": true
+  },
+  "operations_contract": {
+    "telemetry_schema_version": "sno.system_resonance_operation_telemetry.v0.1",
+    "required_phase_timings": [
+      "contract_validation",
+      "split_lock",
+      "model_load",
+      "full_forward",
+      "direct_replay",
+      "artifact_write",
+      "package_validation"
+    ],
+    "resource_fields": [
+      "peak_rss",
+      "peak_rss_unit",
+      "device",
+      "precision",
+      "group_count",
+      "query_count"
+    ],
+    "raw_prompts_or_model_outputs_in_telemetry_forbidden": true
+  },
+  "gate_policy": {
+    "required_checks": [
+      "protocol-binding",
+      "exact-complete-package",
+      "pre-generation-split-lock",
+      "dry-run-permanent-exclusion",
+      "stable-group-linkage",
+      "observer-record-conformance",
+      "target-vector-conformance",
+      "independent-target-generation",
+      "baseline-private-boundary",
+      "direct-replay-fidelity",
+      "cost-ledger-completeness",
+      "provenance-completeness",
+      "operation-telemetry-completeness",
+      "target-and-future-statistic-leakage-rejection"
+    ],
+    "warning_conditions": [
+      "dirty_worktree_with_complete_source_hashes",
+      "non_claim_bearing_dry_run_cost_estimates",
+      "canonical_v0_metric_adapter_not_formal_v1_or_domain_validity"
+    ],
+    "pass_status": "producer_conformance_dry_run_passed",
+    "fail_status": "producer_conformance_dry_run_failed",
+    "pass_requires_every_required_check": true,
+    "warnings_do_not_suppress_retained_findings": true,
+    "cli_exit_code_pass": 0,
+    "cli_exit_code_gate_failure": 2,
+    "cli_exit_code_invalid_execution": 1
+  },
+  "claims_not_supported": [
+    "The dry-run package contains, trains, selects, or validates a computational shortcut.",
+    "Pythia 410M contains a reducibility pocket or resonance episode.",
+    "Canonical v0 adapter values establish formal-v1, domain, topology, behavior, mechanism, or safety validity.",
+    "The producer, metric vector, replay path, or cost model scales to another model size.",
+    "The dry-run group outcomes estimate population performance."
+  ],
+  "stop_conditions": [
+    "Stop before generation if the G2 source contract hash, model revision, layer boundary, split salt, or metric order drifts.",
+    "Stop before atomic package publication if any required artifact, hash, linkage, privacy boundary, or provenance field is incomplete.",
+    "Do not generate shortcut-training, calibration, primary-evaluation, or replication records in G3R.",
+    "Do not advance to G4 when any required conformance check fails."
+  ]
+}

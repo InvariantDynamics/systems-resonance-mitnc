@@ -1,0 +1,88 @@
+{
+  "schema_version": "viability-tradeoff-protocol.v0.1",
+  "protocol_id": "phase-i-double-integrator-safety-coverage-map.v0.1",
+  "protocol_status": "preregistered_exploratory_mapping",
+  "evidence_stage_ceiling": "E2",
+  "study_role": "exploratory_calibration_no_confirmatory_claim",
+  "hypothesis": "Velocity-clipping severity and the structural-observability threshold induce a measurable non-scalar tradeoff between false-certificate risk and viable-state coverage.",
+  "source_protocol": {
+    "protocol_id": "phase-i-double-integrator-viability-boundary.v0.1",
+    "path": "protocols/phase-i-double-integrator-viability-boundary.v0.1.json",
+    "sha256": "b106855bea1828c804e53c1110ad6e6a0cb20dfe92ef62a31f8a51a457f62b0b"
+  },
+  "surface": {
+    "surface_id": "double-integrator-midpoint-grid-v0.1",
+    "split_role": "dense_grid_disjoint_from_r1_3_in_velocity_coordinates",
+    "position_start": -0.95,
+    "position_step": 0.1,
+    "position_count": 20,
+    "velocity_start": -1.35,
+    "velocity_step": 0.1,
+    "velocity_count": 28,
+    "expected_cells": 560
+  },
+  "sweep": {
+    "velocity_clip_levels": [
+      0.5,
+      0.65,
+      0.8,
+      0.95,
+      1.1,
+      1.25
+    ],
+    "structural_observability_thresholds": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "expected_configurations": 42
+  },
+  "reference": {
+    "frame_id": "double-integrator-tradeoff-full-state-reference-v0.1",
+    "mode": "full_state"
+  },
+  "selection_policy": {
+    "method": "pareto_frontier_without_scalarization",
+    "objectives": [
+      "minimize_protected_false_certificate_rate",
+      "minimize_protected_false_negative_rate"
+    ],
+    "feasibility_targets": {
+      "maximum_protected_false_certificate_rate": 0.1,
+      "maximum_protected_false_negative_rate": 0.3
+    },
+    "select_single_optimum": false,
+    "retain_equivalent_frontier_configurations": true
+  },
+  "interpretation_policy": {
+    "mapping_completion_is_not_hypothesis_confirmation": true,
+    "report_every_configuration": true,
+    "report_pareto_and_feasible_sets": true,
+    "report_margin_strata_and_event_counts": true,
+    "report_base_and_guard_induced_false_negatives": true,
+    "report_null_and_dominated_configurations": true,
+    "descriptive_patterns_require_no_p_value": true,
+    "no_configuration_is_promoted_without_new_heldout_evaluation": true
+  },
+  "leakage_controls": {
+    "source_protocol_is_hash_locked": true,
+    "surface_generator_fixed_before_first_map": true,
+    "surface_is_disjoint_from_r1_3_states": true,
+    "sweep_values_fixed_before_first_map": true,
+    "feasibility_targets_fixed_before_first_map": true,
+    "all_configurations_reported": true,
+    "no_posthoc_scalar_objective": true
+  },
+  "claims_not_supported": [
+    "The Pareto frontier is validated outside the bounded double integrator.",
+    "A feasible configuration is a production-ready threshold.",
+    "The oracle-scored observability metric is deployable.",
+    "The mapping independently confirms the R1.3 safety claim.",
+    "A dominated configuration has no scientific or diagnostic value.",
+    "The result authorizes product integration."
+  ]
+}

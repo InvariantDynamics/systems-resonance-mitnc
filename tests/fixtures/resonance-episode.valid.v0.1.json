@@ -1,0 +1,127 @@
+{
+  "schema_version": "resonance-episode.v0.1",
+  "episode_id": "synthetic-episode-001",
+  "claim_classification": "resonance_episode_candidate_not_general_system_resonance",
+  "reducibility_atlas_reference": {
+    "binding_id": "structural-observability.reducibility-atlas.v0.1@6effd5b",
+    "source_repository": "https://github.com/InvariantDynamics/structural-observability.git",
+    "source_revision": "6effd5b0db07c547c5d5c161ad3b1f5d38333f70",
+    "source_schema_id": "https://structural-observability.local/schema/reducibility-atlas-entry.v0.1.json",
+    "source_schema_sha256": "e8ece02981f8e1925e0360f8e78452809a00ada663a70c9bb868a32fbd3bb278",
+    "atlas_entry_sha256": "92d1f5dd4b0922ed5a7fe67f91d506055c477a84c403469514d30236ad9aa45a",
+    "entry_id": "synthetic-pocket-001",
+    "trial_id": "synthetic-shortcut-trial-001",
+    "system_id": "synthetic-layer-trajectory-001",
+    "frame_id": "full-state-projection-v0.1",
+    "query_id": "predict-next-layer-region-v0.1",
+    "region_spec": {
+      "layer_start": 4,
+      "layer_end": 12,
+      "sample_ids": [
+        "fixture-a",
+        "fixture-b"
+      ]
+    },
+    "horizon": 8,
+    "tolerance": 0.05,
+    "error_metric": "normalized_l2",
+    "cost_unit": "normalized_compute_units",
+    "shortcut_gain_log": 1.2,
+    "coverage": 0.9,
+    "claim_status": "supported_reducibility",
+    "validity_scope": "Synthetic contract fixture over two declared samples and layers 4 through 12 only.",
+    "evidence_artifact": "fixture://synthetic-shortcut-trial-001",
+    "source_evidence_stage": "E1"
+  },
+  "ordered_axis": {
+    "kind": "layer_index",
+    "unit": "transformer_layer",
+    "start": 4,
+    "end": 12,
+    "observation_count": 9
+  },
+  "certificate": {
+    "task_gain": {
+      "value": 1.2,
+      "lower": 1.1,
+      "upper": 1.3,
+      "unit": "dimensionless_log_cost_ratio",
+      "method": "observer_relative_computational_reducibility_gain"
+    },
+    "dissipation": {
+      "value": 0.1,
+      "lower": 0.08,
+      "upper": 0.12,
+      "unit": "unit",
+      "method": "synthetic_fixture"
+    },
+    "intervention_burden": {
+      "value": 0.1,
+      "lower": 0.08,
+      "upper": 0.12,
+      "unit": "unit",
+      "method": "synthetic_fixture"
+    },
+    "component_stress": {
+      "layer_8": {
+        "value": 0.2,
+        "lower": 0.18,
+        "upper": 0.22,
+        "unit": "unit",
+        "method": "synthetic_fixture"
+      }
+    },
+    "return_probability": {
+      "value": 0.95,
+      "lower": 0.93,
+      "upper": 0.97,
+      "unit": "unit",
+      "method": "synthetic_fixture"
+    },
+    "recovery_cost": {
+      "value": 0.2,
+      "lower": 0.18,
+      "upper": 0.22,
+      "unit": "unit",
+      "method": "synthetic_fixture"
+    },
+    "structural_observability": {
+      "value": 0.95,
+      "lower": 0.93,
+      "upper": 0.97,
+      "unit": "unit",
+      "method": "synthetic_fixture"
+    },
+    "boundary_confidence": {
+      "value": 0.9,
+      "lower": 0.88,
+      "upper": 0.92,
+      "unit": "unit",
+      "method": "synthetic_fixture"
+    },
+    "evidence_stage": "E1",
+    "validity_scope": "Synthetic contract fixture only.",
+    "context": {
+      "reducibility_atlas_entry_id": "synthetic-pocket-001",
+      "reducibility_trial_id": "synthetic-shortcut-trial-001",
+      "system_id": "synthetic-layer-trajectory-001",
+      "frame_id": "full-state-projection-v0.1",
+      "query_id": "predict-next-layer-region-v0.1"
+    }
+  },
+  "validity_scope": "Synthetic layers 4 through 12 only.",
+  "provenance": {
+    "protocol_id": "reducibility-episode-fixture.v0.1",
+    "producer": "tests.test_reducibility_episode",
+    "source_record_ids": [
+      "synthetic-pocket-001",
+      "synthetic-shortcut-trial-001"
+    ],
+    "artifact_hashes": {
+      "synthetic-input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "limitations": [
+    "This fixture validates a contract, not a scientific result."
+  ]
+}

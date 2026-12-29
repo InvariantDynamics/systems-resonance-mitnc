@@ -1,0 +1,193 @@
+{
+  "schema_version": "neural-shortcut-trial-cost-profile.v0.2",
+  "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.2",
+  "contract_status": "preregistered_execution_blocked",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "claim_classification": "versioned_cost_profile_correction_not_shortcut_or_reducibility_evidence",
+  "base_protocol_binding": {
+    "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json",
+    "sha256": "2837030ea13db855a9e855334738ca5e26b64f68f96a05a246cc0b4d103d8990",
+    "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1",
+    "schema_version": "neural-shortcut-trial-preregistration.v0.1"
+  },
+  "cost_planning_binding": {
+    "path": "artifacts/reference/neural-geometry-pythia410m-g4-cost-planning.v0.1.json",
+    "sha256": "2b774c6b45f408cc03f7d0752212625ff4b6016afeb52ca00dc4e60b09d02342",
+    "reference_id": "neural-geometry-pythia410m-g4-cost-planning.v0.1",
+    "source_cost_ledger_sha256": "41f8dffa45f24bf9abe54ff778139a5833e9ebdaaba4baa26f4c467518f91c98"
+  },
+  "amendment_scope": {
+    "reason": "Correct the known v0.1 six-query fully burdened cost-horizon infeasibility without altering the frozen query, roster, split, shortcut family, error rule, or controls.",
+    "superseded_base_fields": [
+      "evaluation_contract.primary_candidate_reducibility_gate full-cost clause",
+      "cost_contract.primary_amortization_query_count",
+      "cost_contract.primary_cost_gate_feasibility",
+      "execution_boundary cost-horizon blocker"
+    ],
+    "unchanged_base_surfaces": [
+      "system boundary and observer frame",
+      "34-group roster and exclusions",
+      "split salt, assignment digest, and role counts",
+      "four-component metric order and normalization",
+      "affine-ridge family and penalty grid",
+      "accuracy, coverage, baseline, control, and attribution gates",
+      "primary and replication unopened state"
+    ],
+    "base_v0_1_preserved_as_immutable_predecessor": true,
+    "shortcut_outcomes_observed_before_revision": false,
+    "model_or_activation_data_read_for_revision": false
+  },
+  "resource_profiles": [
+    {
+      "profile_id": "cold_start_fully_burdened_recurring_60",
+      "allocation_basis": "Allocate all source-data acquisition, target generation, frame construction, ridge fitting, calibration, inference, and verification cost to the shortcut.",
+      "query_count": 60,
+      "claim_role": "profile_qualified_candidate_reducibility_gate",
+      "included_components": [
+        "blocks 1 through 24 source-data generation needed to produce layer12 inputs and layer24 targets for all training and calibration groups",
+        "training and calibration metric extraction and record verification",
+        "training and calibration layer12 feature construction",
+        "all five frozen ridge fits and calibration selection",
+        "60 distinct-query layer12 feature constructions",
+        "60 selected-ridge inferences",
+        "60 shortcut output verifications"
+      ],
+      "excluded_components": [],
+      "eligibility_required": false,
+      "gain_formula": "G_R_cold_60=ln(C_direct_60/C_shortcut_cold_start_60)",
+      "pass_condition": "Predictive shortcut gate passes, every claim-bearing numerical component is finite in one FLOP-estimator version, all separate operational diagnostics are complete, and G_R_cold_60 is strictly positive.",
+      "failure_disposition": "Retain predictive, break-even, component-cost, and cost-limited findings; do not claim cold-start reducibility at the 60-query profile."
+    },
+    {
+      "profile_id": "independent_upstream_byproduct_incremental_6",
+      "allocation_basis": "Allocate eligible independently generated training and calibration records as zero marginal acquisition cost to this profile while reporting their complete source cost in the cold-start profile.",
+      "query_count": 6,
+      "claim_role": "conditional_profile_qualified_candidate_reducibility_gate",
+      "included_components": [
+        "byproduct lineage validation and package integrity checks recorded as separate non-claim operational diagnostics",
+        "training and calibration record ingestion recorded as separate non-claim I/O diagnostics",
+        "all five frozen ridge fits and calibration selection",
+        "six primary layer12 feature constructions",
+        "six selected-ridge inferences",
+        "six shortcut output verifications"
+      ],
+      "excluded_components": [
+        "eligible upstream source-data acquisition and target generation charged in full to the cold-start reference profile"
+      ],
+      "eligibility_required": true,
+      "gain_formula": "G_R_byproduct_6=ln(C_direct_6/C_shortcut_incremental_6)",
+      "pass_condition": "Every byproduct eligibility check passes before G4 execution authorization, the predictive shortcut gate passes, all claim-bearing incremental numerical components are finite in the frozen FLOP estimator, all separate operational diagnostics are complete, and G_R_byproduct_6 is strictly positive.",
+      "failure_disposition": "If eligibility fails, mark this profile unavailable rather than reallocating costs after the fact; retain the cold-start and predictive findings."
+    }
+  ],
+  "recurring_workload_contract": {
+    "workload_id": "ten-distinct-batches-matched-to-frozen-six-group-primary-shapes.v0.1",
+    "primary_evaluation_group_count": 6,
+    "batch_count": 10,
+    "query_count": 60,
+    "query_instances_must_be_distinct": true,
+    "identical_response_cache_reuse_forbidden": true,
+    "shape_basis": "Repeat the six frozen primary group prompt-count and observer-frame shapes for cost projection only.",
+    "selection_rule": "Use the smallest already-preregistered G2 sensitivity horizon strictly above the analytic 24-target lower bound.",
+    "selected_before_model_load_or_data_generation": true,
+    "error_and_coverage_evidence_remains_exact_six_group_primary": true,
+    "performance_extrapolation_to_60_queries_forbidden": true,
+    "scaling_or_allometry_claim_forbidden": true
+  },
+  "byproduct_eligibility_contract": {
+    "eligible_training_and_calibration_group_count": 24,
+    "all_groups_must_be_eligible": true,
+    "required_evidence": [
+      "an upstream Neural Geometry protocol with an independently stated non-System-Resonance research objective",
+      "the upstream protocol was frozen before G4 execution authorization",
+      "layer12, layer24, model, prompt sets, and generation settings were selected by the upstream protocol rather than requested or tuned by G4",
+      "an immutable upstream manifest binds every training and calibration record to protocol, model snapshot, source commit, group ID, and artifact hash",
+      "the upstream run completed before the records were admitted to the G4 shortcut-training or calibration roles",
+      "no G4 threshold, error, cost, control, primary, or replication statistic influenced upstream generation",
+      "no missing or invalid record was regenerated specifically for G4"
+    ],
+    "marginal_source_acquisition_allocation_fraction": 0.0,
+    "cold_start_reference_allocation_fraction": 1.0,
+    "groupwise_partial_eligibility_authorized": false,
+    "g4_requested_generation_or_regeneration_disqualifies_profile": true,
+    "eligibility_failure_disposition": "profile_unavailable_fail_closed_not_zero_cost",
+    "eligibility_decision_must_precede_shortcut_training": true
+  },
+  "profile_specific_gates": {
+    "predictive_shortcut_gate": "Use the unchanged v0.1 direct-replay, 0.5 error, five-of-six coverage, training-mean, and capacity-matched target-permutation conditions.",
+    "cold_start_recurring_candidate_gate": "Predictive shortcut gate plus strictly positive G_R_cold_60 under the fully burdened 60-query profile.",
+    "byproduct_incremental_candidate_gate": "Byproduct eligibility plus predictive shortcut gate plus strictly positive G_R_byproduct_6 under the incremental six-query profile.",
+    "learned_affine_attribution_gate": "Unchanged v0.1 layer12-persistence comparison; equivalence blocks learned-map attribution only.",
+    "geometry_specific_interpretation_gate": "Unchanged v0.1 flat-feature comparison; equivalence blocks geometry-specific interpretation only.",
+    "candidate_language_must_name_resource_profile": true,
+    "unqualified_reducibility_claim_forbidden": true
+  },
+  "cost_vector_policy": {
+    "primary_unit": "flop_estimate",
+    "both_profiles_must_be_reported": true,
+    "cold_start_profile_cannot_be_suppressed_when_byproduct_profile_is_eligible": true,
+    "profile_costs_cannot_be_scalar_averaged_or_blended": true,
+    "break_even_query_count_required_for_both_profiles": true,
+    "component_costs_and_uncertainty_required": true,
+    "non_finite_or_missing_component_fails_affected_profile_closed": true,
+    "wall_time_memory_io_and_storage_remain_separate_non_claim_diagnostics": true,
+    "profile_or_horizon_changes_after_outcome_inspection_forbidden": true
+  },
+  "execution_boundary": {
+    "execution_authorized": false,
+    "model_load_authorized": false,
+    "data_generation_authorized": false,
+    "shortcut_training_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "resolved_design_blocker": "v0.1 six-query cost infeasibility is replaced by dual preregistered profiles and a 60-query recurring cold-start horizon",
+    "remaining_readiness_blockers": [
+      "clean merged Neural Geometry producer commit not frozen",
+      "clean merged Systems Resonance consumer commit not frozen",
+      "complete resolved model configuration, tokenizer, and weight byte-manifest attestation missing",
+      "G4 producer and shortcut runner not implemented or conformance-validated",
+      "byproduct profile lineage package not available or eligibility-adjudicated",
+      "explicit one-shot primary authorization absent"
+    ],
+    "next_execution_protocol_version_required": true
+  },
+  "finding_policy": {
+    "outcome_taxonomy": [
+      "candidate_reducibility_cold_start_recurring_60",
+      "candidate_reducibility_byproduct_incremental_6",
+      "predictive_shortcut_only",
+      "finite_break_even_above_60",
+      "cold_start_cost_limited",
+      "byproduct_profile_ineligible",
+      "byproduct_profile_cost_limited",
+      "no_observed_shortcut",
+      "accuracy_limited",
+      "coverage_limited",
+      "control_equivalent",
+      "persistence_equivalent",
+      "baseline_invalid",
+      "execution_invalid"
+    ],
+    "preserve_every_valid_profile_and_component_outcome": true,
+    "one_profile_failure_cannot_erase_another_profile_finding": true,
+    "byproduct_success_cannot_hide_cold_start_cost": true,
+    "predictive_and_break_even_findings_survive_cost_gate_failure": true,
+    "profile_conditioning_is_part_of_the_claim_scope": true,
+    "failed_affine_trial_not_global_irreducibility": true,
+    "post_hoc_profile_horizon_allocation_or_threshold_changes_require_new_version": true
+  },
+  "claims_not_supported": [
+    "This cost-policy correction establishes that a predictive shortcut or reducibility pocket exists.",
+    "A conditional byproduct-profile pass establishes cold-start or unconditional reducibility.",
+    "A 60-query cost projection establishes performance on 60 systems, computational scaling, transfer, or allometry.",
+    "Failure at either resource profile proves global computational irreducibility or rules out another shortcut family.",
+    "The byproduct profile is eligible before its independent lineage evidence passes fail-closed adjudication."
+  ],
+  "stop_conditions": [
+    "Do not load the model, generate G4 data, train the shortcut, or open primary or replication under this execution-blocked v0.2 protocol.",
+    "Do not use the byproduct profile when any required independence, lineage, timing, completeness, or no-regeneration evidence is missing.",
+    "Do not change the 60-query recurring horizon, six-query byproduct horizon, profile allocation, or profile-specific gates after outcomes are inspected.",
+    "Require a new execution-binding protocol version after clean commits, model byte attestation, runner conformance, profile readiness, and explicit authorization are available."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "checks": {
+      "path": "conformance/checks.json",
+      "sha256": "42197b53f85eea61e14d9054420ae01146f8fac5ef17343e02552b1a1ae12d50",
+      "size_bytes": 5791
+    },
+    "cost_ledger": {
+      "path": "cost/cost_ledger.json",
+      "sha256": "114999009d767ade488957651ea87b4e9b6a23566a9620e3987e3119e785aaf6",
+      "size_bytes": 2383
+    },
+    "fixture": {
+      "path": "synthetic/fixture.json",
+      "sha256": "bc79c3df9a45c518573554f926a8ec01f184bcf94ef89256706e4321d5d63083",
+      "size_bytes": 23582
+    },
+    "runner_result": {
+      "path": "results/runner_result.json",
+      "sha256": "3dbf08292f4b2a599415201bd8decb50c0158c485c39348fb9b1f6a7b42cfc3d",
+      "size_bytes": 12206
+    },
+    "telemetry": {
+      "path": "operations/telemetry.json",
+      "sha256": "010617cfb9931d0916226c5a3ceda9dd52a8368457fa610751d9bf6e55e3e0f3",
+      "size_bytes": 810
+    }
+  },
+  "atomic_publish": true,
+  "claim_classification": "synthetic_software_conformance_only_not_shortcut_or_reducibility_evidence",
+  "claims_not_supported": [
+    "A synthetic affine-recovery pass establishes a shortcut in Pythia 410M or any neural model.",
+    "Runner conformance authorizes model loading, G4 record generation, shortcut training on G4 records, primary evaluation, or replication.",
+    "Cost-template conformance establishes positive shortcut gain under either resource profile.",
+    "A six-row synthetic evaluation establishes statistical generality, scaling, transfer, or allometry."
+  ],
+  "complete": true,
+  "completed_at": "2026-08-01T23:31:36.418757Z",
+  "contract_id": "pythia410m-g4-affine-ridge-runner-conformance.v0.1",
+  "contract_sha256": "f4d70935d53781316073a3c4921f16d0c174a699fb5c9eb223db1a2b213bacff",
+  "created_at": "2026-08-01T23:31:36.401353Z",
+  "g4_execution_authorized": false,
+  "manifest_written_last": true,
+  "model_or_g4_data_accessed": false,
+  "package_id": "g4-runner-conformance-1c758f62-4412-45f4-89b9-5e417f902fc5",
+  "package_schema_version": "sno.system_resonance_g4_runner_conformance_package.v0.1",
+  "schema_version": "sno.system_resonance_g4_runner_conformance_manifest.v0.1",
+  "synthetic_only": true
+}

@@ -1,0 +1,339 @@
+{
+  "schema_version": "neural-producer-query-contract.v0.1",
+  "contract_id": "pythia410m-layer12-to24-metric-query.v0.1",
+  "contract_status": "frozen_before_shortcut_search",
+  "evidence_stage": "E1",
+  "claim_classification": "producer_query_contract_only_not_reducibility_evidence",
+  "upstream_reducibility_contract": {
+    "binding_id": "structural-observability.reducibility-atlas.v0.1@6effd5b",
+    "binding_protocol_path": "protocols/reducibility-source-binding.v0.1.json",
+    "binding_protocol_sha256": "8b80a79aff63be2a67636a6c6099709dc1162c616f84a5008626b00c3b2439e6",
+    "source_revision": "6effd5b0db07c547c5d5c161ad3b1f5d38333f70",
+    "query_schema": {
+      "schema_id": "https://structural-observability.local/schema/reducibility-query.v0.1.json",
+      "path": "projects/structural-observability-theory/computational-reducibility/schemas/reducibility-query.v0.1.schema.json",
+      "sha256": "79f7a4b87be41bcd2e2a4bfb3c7e9b5f77e38d6df9671adb21ea9585f37dd69a"
+    },
+    "cost_schema": {
+      "schema_id": "https://structural-observability.local/schema/cost-model.v0.1.json",
+      "path": "projects/structural-observability-theory/computational-reducibility/schemas/cost-model.v0.1.schema.json",
+      "sha256": "8e87a9c7d56f33b180cb6aa950a94b4854b86cb5167d13e239d61f7c5b3bdadf"
+    }
+  },
+  "producer_source_binding": {
+    "repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+    "revision": "10d91772a8affaf9febcb45becb2991473e48e17",
+    "source_files": [
+      {
+        "role": "benchmark_run_manifest",
+        "path": "protocols/benchmark_contracts/cyclic_weekday_month_run_manifest_v0.json",
+        "sha256": "f70dd93dc7168db01ce686328e5ab0ebe833496bedc8f27032e9d1162bca0fee"
+      },
+      {
+        "role": "metric_bundle_manifest",
+        "path": "protocols/benchmark_contracts/cyclic_weekday_month_metric_bundle_manifest_v0.json",
+        "sha256": "37cf63985de7c1a47067bcdf7b809fa039ef74994664e7cd47218f167374d28c"
+      },
+      {
+        "role": "activation_manifest",
+        "path": "protocols/benchmark_contracts/cyclic_weekday_month_activation_manifest_v0.json",
+        "sha256": "a20549ca25c22a70520f3392634174128792f0823e5b878cb9dbaca3d3ebe7a1"
+      },
+      {
+        "role": "behavior_manifest",
+        "path": "protocols/benchmark_contracts/cyclic_weekday_month_behavior_manifest_v0.json",
+        "sha256": "490d5f5aa2e0f90c3d8df5a01c982b49017ba316f1f6681f1d198867f8f4235c"
+      },
+      {
+        "role": "split_manifest",
+        "path": "protocols/benchmark_contracts/cyclic_weekday_month_split_manifest_v0.json",
+        "sha256": "e81b22ee774b3d153f0d0d577646398edfed9ec113c808c24fdad5adfe734f02"
+      },
+      {
+        "role": "model_registry",
+        "path": "protocols/models/small_causal_lms_v0.json",
+        "sha256": "5a61b9bd1fb67d7e8d8df3c2f7383a28ed343caf40bdc31c240744b3ecba2118"
+      },
+      {
+        "role": "producer_runner",
+        "path": "src/neural_geometry/cyclic_benchmark_runner.py",
+        "sha256": "a3c2095ffa445bf9187bbde4be9b882602f0299529f12164e636eb11c4517e2b"
+      },
+      {
+        "role": "legacy_payload_disposition",
+        "path": "protocols/governance/pythia_cyclic_legacy_disposition_v1.json",
+        "sha256": "91101131746837b1adadb84aedda13d333f92a30913a92e8bc1887e02dc83b32"
+      },
+      {
+        "role": "family_disposition_matrix",
+        "path": "protocols/governance/pythia_cyclic_family_disposition_matrix_v1.json",
+        "sha256": "89cbedaa8827c196e011fccb762afcc910af95a90f34b087ef05f9ca8594e0c8"
+      }
+    ]
+  },
+  "historical_payload": {
+    "lab_root_relative_path": "runs/pythia410m-counterfactual-payload",
+    "expected_files": [
+      "activations/final_token_layers_12_24.safetensors",
+      "behavior/final_token_layers_12_24.jsonl",
+      "cyclic_benchmark_execution_plan.json",
+      "metrics/metric_bundle.json",
+      "payload_run_summary.json"
+    ],
+    "availability_policy": "metadata_only_path_presence_no_payload_read_or_rehash",
+    "lineage_id": "lineage_pythia410m_94134f7ee1b4eafeebb9",
+    "run_id": "cyclic_payload_e3331a9e828868f2",
+    "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+    "identity_sha256": "94134f7ee1b4eafeebb9d1938095c6620738f8c8f4f653e7f98e071fd62200cf",
+    "artifact_set_sha256": "f0d95843be9b2f6c6dbda924fbd369ebec0f6a93577d6c6c6390041d99532c71",
+    "disposition_subject_sha256": "cda615397d35b7387c6429a364408c3d7cc215309790d4598dd5bcd6a5cd76d4",
+    "disposition_status": "quarantined_exploratory_only",
+    "payload_preserved_in_place": true,
+    "retrospective_gating_authorized": false,
+    "scientific_claim_authorized": false,
+    "family_aggregation_authorized": false,
+    "manifest_id_collision": true,
+    "allowed_uses": [
+      "metadata_only_source_availability_check",
+      "producer_shape_compatibility_planning",
+      "non_claim_bearing_adapter_smoke"
+    ],
+    "prohibited_uses": [
+      "shortcut_training",
+      "threshold_calibration",
+      "retrospective_scientific_gating",
+      "prospective_evaluation",
+      "family_aggregation",
+      "reducibility_or_resonance_claim"
+    ]
+  },
+  "system": {
+    "system_id": "pythia410m-deduped-c4fc8d5-layer12-to24",
+    "model_registry_id": "small_causal_lms_v0",
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "dynamics": "Fixed-weight GPT-NeoX forward evolution from hidden-state layer 12 through layer 24.",
+    "task_family": "cyclic_weekday_month_cluster_geometry",
+    "boundary": "One pinned model revision, final-token residual-stream cluster records, and the declared prospective split policy only."
+  },
+  "observer_frame": {
+    "frame_id": "pythia410m-layer12-final-token-cluster-frame.v0.1",
+    "unit_of_analysis": "concept_exemplar_template_seed_cluster",
+    "source_layer_index": 12,
+    "target_layer_index": 24,
+    "token_position": "final_token",
+    "hook_point": "residual_stream",
+    "aggregation": "mean_final_token_state",
+    "accessible_fields": [
+      "layer12_cluster_hidden_states",
+      "attention_mask",
+      "position_ids",
+      "group_id",
+      "fixed_model_config"
+    ],
+    "prohibited_fields": [
+      "layer24_hidden_states",
+      "layer24_metric_vector",
+      "final_token_logits",
+      "target_labels",
+      "primary_evaluation_statistics",
+      "replication_statistics"
+    ],
+    "metric_family_order": [
+      "projection_shadow",
+      "structural_observability",
+      "local_geometry_distortion",
+      "observer_metric_error"
+    ]
+  },
+  "reducibility_query": {
+    "query_id": "predict-layer24-cluster-metric-vector-from-layer12-frame.v0.1",
+    "observable": {
+      "input": "layer12 final-token residual-stream cluster frame",
+      "target": "layer24 ordered four-metric cluster vector",
+      "target_layer_index": 24,
+      "metric_family_order": [
+        "projection_shadow",
+        "structural_observability",
+        "local_geometry_distortion",
+        "observer_metric_error"
+      ],
+      "coarse_grained": true
+    },
+    "horizon": 12,
+    "tolerance": 0.5,
+    "error_metric": "training_iqr_normalized_rmse.v0.1",
+    "evaluation_distribution_id": "pythia410m-prospective-primary-evaluation.v0.1"
+  },
+  "target_semantics": {
+    "normalization": "Each target metric is centered and scaled by shortcut-training median and max(IQR, 1e-6); calibration, evaluation, and replication targets cannot alter the scale.",
+    "primary_tolerance": 0.5,
+    "tolerance_basis": "Coarse macro-observable prediction accepts average error up to one half of a training-distribution IQR; exact hidden-state reconstruction is not the query.",
+    "coverage_floor": 0.8,
+    "baseline_replay_tolerance": 0.0001,
+    "exploratory_tolerance_grid": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "claim_promotion_uses_primary_tolerance_only": true,
+    "continuous_error_distribution_required": true
+  },
+  "baseline": {
+    "baseline_id": "direct-layer12-to24-transformer-replay.v0.1",
+    "kind": "direct_replay",
+    "input_frame_id": "pythia410m-layer12-final-token-cluster-frame.v0.1",
+    "start_layer_exclusive": 12,
+    "end_layer_inclusive": 24,
+    "execution": "Apply pinned transformer blocks 13 through 24 using the declared attention mask, position IDs, model configuration, and weights.",
+    "verification": "Compute the same ordered layer24 metric vector and verify replay agreement against newly generated targets before shortcut comparison.",
+    "same_query_required": true,
+    "same_evaluation_groups_required": true,
+    "same_error_metric_required": true,
+    "same_tolerance_required": true
+  },
+  "cost_policy": {
+    "primary": {
+      "unit": "flop_estimate",
+      "measurement_method": "estimated",
+      "evaluation_queries": "exact prospective primary-evaluation group count",
+      "amortization_queries": "equal to the exact prospective primary-evaluation group count",
+      "baseline_components": [
+        "execution",
+        "verification"
+      ],
+      "shortcut_components": [
+        "frame_construction",
+        "training",
+        "inference",
+        "verification"
+      ],
+      "operator_accounting": "Count multiply-add and other declared tensor operations for both paths under one pinned estimator version."
+    },
+    "secondary_diagnostic": {
+      "unit": "wall_time_seconds",
+      "measurement_method": "measured",
+      "same_device_and_precision_required": true,
+      "warmup_repetitions": 5,
+      "measured_repetitions": 31,
+      "aggregate": "median",
+      "claim_bearing": false
+    },
+    "amortization_sensitivity_multipliers": [
+      1,
+      10,
+      100
+    ],
+    "break_even_query_count_required": true,
+    "cross_unit_scalar_combination_forbidden": true,
+    "post_evaluation_cost_rule_changes_forbidden": true
+  },
+  "split_policy": {
+    "historical_payload_role": "retrospective_adapter_only",
+    "historical_payload_excluded_from_all_prospective_splits": true,
+    "prospective_generation_required": true,
+    "assignment_unit": "concept_exemplar_template_seed_cluster",
+    "assignment_hash": "sha256(split_salt + ':' + group_id) modulo 100",
+    "split_salt": "systems-resonance-pythia410m-g2-v0.1",
+    "prospective_ranges": [
+      {
+        "role": "shortcut_training",
+        "lower_inclusive": 0,
+        "upper_exclusive": 60,
+        "allowed_use": "fit shortcut and target normalization only"
+      },
+      {
+        "role": "shortcut_calibration",
+        "lower_inclusive": 60,
+        "upper_exclusive": 75,
+        "allowed_use": "select model within the frozen shortcut family and diagnose tolerance only"
+      },
+      {
+        "role": "primary_evaluation",
+        "lower_inclusive": 75,
+        "upper_exclusive": 90,
+        "allowed_use": "one claim-bearing matched baseline and shortcut evaluation"
+      },
+      {
+        "role": "replication",
+        "lower_inclusive": 90,
+        "upper_exclusive": 100,
+        "allowed_use": "untouched same-system replication after primary interpretation is frozen"
+      }
+    ],
+    "system_family_transfer_holdout": "Every model key other than pythia410m remains unavailable until the later transfer stage.",
+    "primary_and_replication_untouched_until_declared_stage": true
+  },
+  "controls": [
+    {
+      "control_id": "direct-replay-baseline",
+      "kind": "baseline",
+      "definition": "Execute the pinned model from layer 12 through layer 24 and compute the target vector.",
+      "required_disposition": "baseline must meet replay tolerance and coverage before gain is interpreted"
+    },
+    {
+      "control_id": "training-mean-target",
+      "kind": "negative",
+      "definition": "Predict the shortcut-training mean target vector for every group.",
+      "required_disposition": "candidate must outperform this constant predictor on untouched groups"
+    },
+    {
+      "control_id": "layer12-persistence",
+      "kind": "baseline",
+      "definition": "Use the ordered layer12 metric vector as the layer24 prediction.",
+      "required_disposition": "candidate must add value beyond unchanged metric persistence"
+    },
+    {
+      "control_id": "target-permutation",
+      "kind": "destructive",
+      "definition": "Deterministically permute target group IDs within each split using seed 73021 while preserving target marginals.",
+      "required_disposition": "a qualifying shortcut must fail or lose its advantage under target permutation"
+    },
+    {
+      "control_id": "flat-feature-no-geometry",
+      "kind": "ablation",
+      "definition": "Replace the layer12 cluster frame with count, norm, and fixed model metadata only.",
+      "required_disposition": "geometry-specific interpretation is blocked if the ablation is equivalent"
+    }
+  ],
+  "leakage_firewall": {
+    "target_layer_access_forbidden": true,
+    "future_statistics_access_forbidden": true,
+    "split_assignment_before_generation_required": true,
+    "normalization_fit_on_shortcut_training_only": true,
+    "hyperparameter_selection_on_primary_or_replication_forbidden": true,
+    "group_ids_disjoint_across_prospective_roles": true,
+    "historical_payload_cannot_seed_or_tune_shortcut": true,
+    "prohibited_input_patterns": [
+      "layer24",
+      "target",
+      "label",
+      "logit",
+      "primary_evaluation_metric",
+      "replication_metric"
+    ]
+  },
+  "finding_policy": {
+    "preserve_no_shortcut_and_control_failure_results": true,
+    "report_full_error_and_cost_curves": true,
+    "report_break_even_even_when_primary_gain_fails": true,
+    "report_component_and_metric_family_errors": true,
+    "exploratory_tolerance_grid_cannot_promote_claims": true,
+    "post_hoc_query_or_threshold_changes_require_new_version": true,
+    "failed_shortcut_search_not_global_irreducibility": true
+  },
+  "claims_not_supported": [
+    "The historical Pythia 410M payload is scientifically admissible.",
+    "The declared layerwise query has an observed computational shortcut.",
+    "Pythia 410M contains a reducibility pocket or resonance episode.",
+    "Any MFKAN, neural network, or geometric surrogate is selected or validated.",
+    "The query, cost, or error behavior scales across model sizes."
+  ],
+  "stop_conditions": [
+    "Stop before shortcut search if the prospective producer cannot emit layer12 inputs and independently generated layer24 targets with stable group IDs.",
+    "Return to the query contract if direct replay cannot meet baseline fidelity or its cost cannot be measured in the same primary unit.",
+    "Do not reuse the quarantined historical payload for training, calibration, gating, replication, or family aggregation."
+  ]
+}

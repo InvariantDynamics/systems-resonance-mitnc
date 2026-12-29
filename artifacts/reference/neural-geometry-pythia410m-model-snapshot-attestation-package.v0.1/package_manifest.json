@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "checks": {
+      "path": "conformance/checks.json",
+      "sha256": "3c80f13815a81ab079cb26b0ba8e3a27c3e7438fddd9fcc58a7ba1ad58f72fda",
+      "size_bytes": 1474
+    },
+    "official_verification": {
+      "path": "verification/huggingface_cache_verify.json",
+      "sha256": "f11c93a54d4bcd13265b0a913b869ce03e62d1612e554a27f4467ee4896cc393",
+      "size_bytes": 665
+    },
+    "snapshot_attestation": {
+      "path": "snapshot/attestation.json",
+      "sha256": "f4f844a452131e34dbce4c7d5b91e12e418f3f56521baecd0f0960cdcf99edbb",
+      "size_bytes": 4611
+    },
+    "telemetry": {
+      "path": "operations/telemetry.json",
+      "sha256": "cc6c249f8cbbfc9d1dcab243c4aa6d09174476f39443d21d04a3bd50aea72f70",
+      "size_bytes": 873
+    }
+  },
+  "atomic_publish": true,
+  "claim_classification": "model_snapshot_byte_identity_and_provenance_only_not_model_behavior_or_reducibility_evidence",
+  "claims_not_supported": [
+    "the model is correct, safe, capable, or behaviorally equivalent to another snapshot",
+    "a neural shortcut exists",
+    "a pocket of computational reducibility exists",
+    "a resonance episode exists",
+    "the result transfers to another model, dataset, graph, task, or observer frame",
+    "the result scales or follows an allometric law"
+  ],
+  "complete": true,
+  "completed_at": "2026-08-01T22:27:31.160206Z",
+  "contract_id": "pythia410m-g4-model-snapshot-attestation.v0.1",
+  "contract_sha256": "3ca6bc4f9e411a943704d6547352f31c6a2e0c1b8bca702400f19687d8252f5a",
+  "created_at": "2026-08-01T22:27:29.206202Z",
+  "g4_execution_authorized": false,
+  "implementation_source_sha256": {
+    "consumer": "fbbe690220ebb80070c5db0e8a46922744cd1e2e98afef59be7458d742411f24",
+    "producer": "76b66ee09f29a841f81df6423aaea383ec67ddfd80ed842e9919caf7406d8fc2"
+  },
+  "manifest_written_last": true,
+  "model_loaded": false,
+  "package_id": "model-snapshot-attestation-fb5f29c5-04de-412a-a12a-87b37c02e6fb",
+  "package_schema_version": "sno.system_resonance_model_snapshot_attestation_package.v0.1",
+  "schema_version": "sno.system_resonance_model_snapshot_attestation_manifest.v0.1",
+  "weights_deserialized": false
+}

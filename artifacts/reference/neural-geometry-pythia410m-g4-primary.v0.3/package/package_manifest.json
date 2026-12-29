@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "assignment_lock": {
+      "path": "split/assignment_lock.json",
+      "sha256": "5b4b2043293fd6667edeaf29a1b51a04af89ccf5f45e33bec7336fc3d65e981e",
+      "size_bytes": 22421
+    },
+    "checks": {
+      "path": "conformance/checks.json",
+      "sha256": "49cd0b91a5bdc6a53ddf52251beeb3a852eddc9844efd88a1465d7b530fbe82a",
+      "size_bytes": 1825
+    },
+    "cost_ledger": {
+      "path": "cost/cost_ledger.json",
+      "sha256": "3e8d35d8ef5a9422c6998717592e4cc059caf878ee10d709c02714229d8a9e3b",
+      "size_bytes": 2163
+    },
+    "primary_result": {
+      "path": "results/primary_result.json",
+      "sha256": "7fdcd701bc83ccbdaa73beab6a84fd10f7d8f053356ea183e22f304abd45b54d",
+      "size_bytes": 12189
+    },
+    "provenance": {
+      "path": "provenance/provenance.json",
+      "sha256": "bb2304abcd9fad9612b026741534114e60e6faee2b191796d9027e3f72ddd284",
+      "size_bytes": 670
+    },
+    "records": {
+      "path": "records/group_records.jsonl",
+      "sha256": "0a30f2df1f9f74cc932eab3c499923cc9b2ede93a9971f516769e18eb8ddf8b3",
+      "size_bytes": 107300
+    },
+    "telemetry": {
+      "path": "operations/telemetry.json",
+      "sha256": "da446344fd40a6749cc7eb287fe2526b0879210224f40f850654b3edcd2026e4",
+      "size_bytes": 751
+    }
+  },
+  "atomic_publish": true,
+  "authorization_consumed": true,
+  "claims_not_supported": [
+    "A valid preflight is a shortcut, reducibility, resonance, safety, or causal result.",
+    "A primary pass transfers to another model, layer, prompt roster, metric, observer frame, or resource profile.",
+    "The 60-query cost projection establishes empirical scaling or an allometric law.",
+    "A failed affine trial proves global computational irreducibility or excludes another shortcut family.",
+    "The unavailable byproduct profile may be inferred, blended with cold-start cost, or presented as a result.",
+    "This protocol authorizes replication or a retry after the first model-load attempt."
+  ],
+  "complete": true,
+  "completed_at": "2026-08-01T23:50:05.830786Z",
+  "created_at": "2026-08-01T23:49:06.916477Z",
+  "evidence_stage": "E2",
+  "finding": "candidate_reducibility_cold_start_recurring_60",
+  "generated_group_count": 30,
+  "manifest_written_last": true,
+  "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+  "package_id": "g4-execution-0455947a-cab7-4372-a5d6-0d9b61d5164d",
+  "package_schema_version": "sno.system_resonance_g4_execution_package.v0.1",
+  "primary_group_count": 6,
+  "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3",
+  "protocol_sha256": "ab3e879af370a300294bd48ad71a69db3ff889935d272c0d0ac81c0fdf005b10",
+  "replication_opened": false,
+  "retry_under_same_protocol_authorized": false,
+  "schema_version": "sno.system_resonance_g4_execution_manifest.v0.1",
+  "scientific_gate_passed": true
+}

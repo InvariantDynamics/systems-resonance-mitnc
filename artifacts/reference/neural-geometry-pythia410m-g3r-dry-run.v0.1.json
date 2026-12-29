@@ -1,0 +1,86 @@
+{
+  "schema_version": "system-resonance-reference-receipt.v0.1",
+  "receipt_id": "neural-geometry-pythia410m-g3r-dry-run.v0.1",
+  "canonical_reference": true,
+  "claim_classification": "e1_producer_conformance_reference_not_reducibility_evidence",
+  "evidence_stage": "E1",
+  "executed_at": "2026-08-01T14:52:01.875189Z",
+  "protocol": {
+    "id": "pythia410m-g3r-prospective-producer-dry-run.v0.1",
+    "sha256": "dafb76335952dd995efc144f87bfe63980b96bacc75bb7bee3370e093def4db1"
+  },
+  "package": {
+    "id": "g3r_dry_run_767e51780e4b405a85acc5e9c2140a80",
+    "manifest_sha256": "5785a67c9c93d9c771f194518e45e65f32adfa63478b6b6f0c81f57ff60c7c6a",
+    "group_count": 2,
+    "group_ids": [
+      "g3r_schema_dry_run__weekdays_v0",
+      "g3r_schema_dry_run__weekdays_shuffled_labels_v0"
+    ],
+    "local_outside_git_path": "$NG_LAB_ROOT/system-resonance/g3r/2026-08-01-pythia410m-g3r-v0.1-hardened",
+    "path_is_workstation_local_and_nonportable": true,
+    "supersedes_local_diagnostic_runs": [
+      "$NG_LAB_ROOT/system-resonance/g3r/2026-08-01-pythia410m-g3r-v0.1"
+    ]
+  },
+  "model": {
+    "id": "EleutherAI/pythia-410m-deduped",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"
+  },
+  "producer": {
+    "origin_commit": "5ee48fbe46f6ee25629bedf48a7f70d1883cccbc",
+    "source_hash_count": 10,
+    "worktree_dirty_but_hash_bound": true,
+    "worktree_status_sha256": "de8b571347ebf2ed257a6e9eeb0b9010c12ce0b214a226161e0440435d0ee1d5"
+  },
+  "validation": {
+    "required_check_count": 14,
+    "producer_required_failure_count": 0,
+    "consumer_required_failure_count": 0,
+    "producer_validation_sha256": "e79c36c523ce2c9fe4ba981c6491307f30e4204609c12f8a949bb35171b45f99",
+    "consumer_validation_sha256": "7f2a51dd433203e824be06d480c4db1c6c65c745e91ada467b4e1b57b8c92897",
+    "state_replay_max_absolute_error": 0.0,
+    "ordered_metric_vector_max_absolute_error": 0.0,
+    "frozen_absolute_tolerance": 0.0001
+  },
+  "operation": {
+    "device": "cpu",
+    "precision": "float32_persisted_model_native_execution",
+    "peak_rss_bytes": 1327480832,
+    "group_count": 2,
+    "query_count": 2,
+    "phase_seconds": {
+      "artifact_write": 0.07091079200108652,
+      "contract_validation": 0.00024066599871730432,
+      "direct_replay": 0.11499337599889259,
+      "full_forward": 0.2729947909974726,
+      "model_load": 2.646581541001069,
+      "package_validation": 0.000004416000592755154,
+      "split_lock": 0.00036258299951441586
+    }
+  },
+  "retained_findings": [
+    "A prohibited target-layer metadata field was caught before atomic publication and removed from the observer record.",
+    "Independent reload exposed a persisted-versus-native replay dtype mismatch, which was repaired before the reference run.",
+    "The SRE sweep found and repaired a read-before-reject symlink path; both validators now reject internal symlinks before opening package content and publish validation reports atomically without overwrite.",
+    "The reference package passed all producer and independent-consumer conformance checks.",
+    "Both group replays had zero observed state and ordered-vector error under the frozen tolerance."
+  ],
+  "warnings": [
+    "dirty_worktree_with_complete_source_hashes",
+    "non_claim_bearing_dry_run_cost_estimates",
+    "canonical_v0_metric_adapter_not_formal_v1_or_domain_validity"
+  ],
+  "residual_risks": [
+    "The pinned local Hugging Face snapshot is identified by model revision but is not bound by a complete byte-level digest manifest; add that attestation under a new gate version before G4 execution."
+  ],
+  "supported_claim": "Under the frozen G3R protocol, the fresh two-group package satisfied producer and independent-consumer conformance, linkage, direct-replay, leakage, cost-ledger, provenance, telemetry, and package-integrity checks.",
+  "claims_not_supported": [
+    "The package contains, trains, selects, or validates a computational shortcut.",
+    "Pythia 410M contains a reducibility pocket or resonance episode.",
+    "Canonical v0 adapter values establish formal-v1, domain, topology, behavior, mechanism, or safety validity.",
+    "The producer, metric vector, replay path, or cost model scales to another model size.",
+    "The two dry-run group outcomes estimate population performance."
+  ],
+  "next_stage": "G4_protocol_planning_only"
+}

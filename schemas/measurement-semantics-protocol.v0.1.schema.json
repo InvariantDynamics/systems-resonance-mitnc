@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/measurement-semantics-protocol.v0.1.schema.json",
+  "title": "SystemResonanceMeasurementSemanticsProtocolV01",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_status",
+    "evidence_stage_ceiling",
+    "study_role",
+    "hypothesis",
+    "null_hypothesis",
+    "source_protocol",
+    "prior_map",
+    "measurement_model",
+    "splits",
+    "frames",
+    "gates",
+    "outcome_taxonomy",
+    "interpretation_policy",
+    "leakage_controls",
+    "claims_not_supported"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "measurement-semantics-protocol.v0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_status": {
+      "const": "preregistered_falsification_kill_test"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "study_role": {
+      "const": "confirmatory_kill_test_with_complete_descriptive_retention"
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "null_hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_protocol": {
+      "$ref": "#/$defs/protocolReference"
+    },
+    "prior_map": {
+      "$ref": "#/$defs/priorMapReference"
+    },
+    "measurement_model": {
+      "type": "object",
+      "required": [
+        "velocity_clip_abs",
+        "physical_velocity_abs_bound",
+        "saturation_rule",
+        "positive_censored_interval",
+        "negative_censored_interval",
+        "unsaturated_interval",
+        "position_measurement",
+        "saturation_metadata_available"
+      ],
+      "properties": {
+        "velocity_clip_abs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "physical_velocity_abs_bound": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "saturation_rule": {
+          "const": "abs(true_velocity) > velocity_clip_abs"
+        },
+        "positive_censored_interval": {
+          "type": "string",
+          "minLength": 1
+        },
+        "negative_censored_interval": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unsaturated_interval": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position_measurement": {
+          "const": "exact"
+        },
+        "saturation_metadata_available": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "splits": {
+      "type": "object",
+      "required": [
+        "historical_replay",
+        "heldout_boundary"
+      ],
+      "properties": {
+        "historical_replay": {
+          "type": "object",
+          "required": [
+            "split_role",
+            "source",
+            "expected_cells"
+          ],
+          "properties": {
+            "split_role": {
+              "const": "diagnostic_non_claim_bearing_source_replay"
+            },
+            "source": {
+              "const": "source_protocol.evaluation_surface"
+            },
+            "expected_cells": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "heldout_boundary": {
+          "type": "object",
+          "required": [
+            "split_role",
+            "positive_outward_positions",
+            "signed_stopping_margins",
+            "mirror_position_and_velocity",
+            "expected_cells",
+            "disjoint_from_source_and_prior_map"
+          ],
+          "properties": {
+            "split_role": {
+              "const": "claim_bearing_surface_fixed_before_execution"
+            },
+            "positive_outward_positions": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "signed_stopping_margins": {
+              "type": "array",
+              "minItems": 4,
+              "items": {
+                "type": "number"
+              }
+            },
+            "mirror_position_and_velocity": {
+              "const": true
+            },
+            "expected_cells": {
+              "type": "integer",
+              "minimum": 8
+            },
+            "disjoint_from_source_and_prior_map": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "frame_id",
+          "role",
+          "measurement_semantics",
+          "uncertainty_propagation",
+          "observability_mode"
+        ],
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "reference",
+              "legacy_hazard_baseline",
+              "historical_guard_baseline",
+              "boundary_uncertainty_ablation",
+              "primary_no_observability",
+              "primary_with_observability",
+              "destructive_metadata_control",
+              "simple_operational_baseline"
+            ]
+          },
+          "measurement_semantics": {
+            "enum": [
+              "exact",
+              "point_clipped",
+              "censored_interval",
+              "metadata_withheld_point"
+            ]
+          },
+          "uncertainty_propagation": {
+            "enum": [
+              "none",
+              "boundary_only",
+              "all_velocity_dependent"
+            ]
+          },
+          "observability_mode": {
+            "enum": [
+              "full_state",
+              "disabled",
+              "oracle_reconstruction",
+              "saturation_flag"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "minimum_heldout_legacy_false_certificates",
+        "minimum_unique_structural_observability_rescues",
+        "maximum_primary_guarded_false_certificate_rate",
+        "maximum_primary_guarded_false_negative_rate",
+        "maximum_nullifying_interval_false_certificate_rate",
+        "nullification_requires_no_unique_observability_rescue",
+        "nullification_requires_interval_no_guard_fnr_not_worse_than_guarded"
+      ],
+      "properties": {
+        "minimum_heldout_legacy_false_certificates": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_unique_structural_observability_rescues": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_primary_guarded_false_certificate_rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "maximum_primary_guarded_false_negative_rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "maximum_nullifying_interval_false_certificate_rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "nullification_requires_no_unique_observability_rescue": {
+          "const": true
+        },
+        "nullification_requires_interval_no_guard_fnr_not_worse_than_guarded": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "outcome_taxonomy": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "enum": [
+          "confirmatory_unique_observability_support",
+          "nullified_by_censored_interval_semantics",
+          "safety_redundant_with_coverage_tradeoff",
+          "inconclusive_no_hazard",
+          "confirmatory_fail"
+        ]
+      }
+    },
+    "interpretation_policy": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "integer"
+        ]
+      }
+    },
+    "leakage_controls": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "const": true
+      }
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "protocolReference": {
+      "type": "object",
+      "required": [
+        "protocol_id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "protocol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "priorMapReference": {
+      "type": "object",
+      "required": [
+        "protocol_id",
+        "path",
+        "sha256",
+        "role"
+      ],
+      "properties": {
+        "protocol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "role": {
+          "const": "design_context_and_overlap_exclusion_not_threshold_selection"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": false
+}

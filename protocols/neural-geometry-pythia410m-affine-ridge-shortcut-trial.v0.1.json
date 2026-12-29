@@ -1,0 +1,350 @@
+{
+  "schema_version": "neural-shortcut-trial-preregistration.v0.1",
+  "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1",
+  "contract_status": "preregistered_execution_blocked",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "claim_classification": "prospective_shortcut_trial_preregistration_not_reducibility_evidence",
+  "source_bindings": {
+    "g2_query_contract": {
+      "path": "protocols/neural-geometry-pythia410m-producer-query.v0.1.json",
+      "sha256": "18c7c89afeafb62e5ea14a755bdc9a7414748be03052de54cfecd0a2a2c33c32",
+      "id": "pythia410m-layer12-to24-metric-query.v0.1"
+    },
+    "g3r_protocol": {
+      "path": "protocols/neural-geometry-pythia410m-prospective-dry-run.v0.1.json",
+      "sha256": "dafb76335952dd995efc144f87bfe63980b96bacc75bb7bee3370e093def4db1",
+      "id": "pythia410m-g3r-prospective-producer-dry-run.v0.1"
+    },
+    "g3r_reference_receipt": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g3r-dry-run.v0.1.json",
+      "sha256": "3ba277e30819a869043a455fd20a026c66ba79066ad54ee178c091a28880080f",
+      "id": "neural-geometry-pythia410m-g3r-dry-run.v0.1"
+    }
+  },
+  "system_boundary": {
+    "producer_repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "source_layer_index": 12,
+    "target_layer_index": 24,
+    "token_position": "final_token",
+    "hook_point": "residual_stream",
+    "aggregation": "mean_final_token_state",
+    "query_scope": "Predict one ordered layer-24 canonical-v0 four-metric group vector from the corresponding layer-12 canonical-v0 four-metric group vector.",
+    "population_scope": "The exact frozen 34-group roster only; no prompt-family, model-family, neural-network, transfer, scaling, or population-generalization claim."
+  },
+  "dataset_roster": {
+    "producer_relative_glob": "protocols/prompt_sets/*.json",
+    "selection_rule": "Include every public prompt-set JSON present in the bound producer surface, then remove exactly the permanently consumed G3R prompt-set IDs before split assignment.",
+    "group_id_template": "g4_prospective__{prompt_set_id}",
+    "excluded_prompt_set_ids": [
+      "weekdays_v0",
+      "weekdays_shuffled_labels_v0"
+    ],
+    "exclusion_reason": "permanently_consumed_by_g3r_schema_and_replay_dry_run",
+    "canonical_row_fields": [
+      "path",
+      "prompt_set_id",
+      "sha256",
+      "evidence_class",
+      "control_of",
+      "prompt_count"
+    ],
+    "canonicalization": "UTF-8 JSON with sorted keys and compact separators over rows sorted by prompt_set_id then path",
+    "frozen_group_count": 34,
+    "frozen_roster_sha256": "24aa358a64c3ecc93b122f8fc835e49dd290ace5bde6931d3a8d831b1eff5c86",
+    "data_generation_status": "not_started"
+  },
+  "split_contract": {
+    "assignment_unit": "prompt_set_group",
+    "algorithm": "sha256(split_salt + ':' + group_id) modulo 100",
+    "split_salt": "systems-resonance-pythia410m-g2-v0.1",
+    "ranges": [
+      {
+        "role": "shortcut_training",
+        "lower_inclusive": 0,
+        "upper_exclusive": 60,
+        "allowed_use": "fit input normalization, target normalization, ridge coefficients, and constant baselines only"
+      },
+      {
+        "role": "shortcut_calibration",
+        "lower_inclusive": 60,
+        "upper_exclusive": 75,
+        "allowed_use": "select one frozen ridge penalty and diagnose behavior without changing the query or primary gate"
+      },
+      {
+        "role": "primary_evaluation",
+        "lower_inclusive": 75,
+        "upper_exclusive": 90,
+        "allowed_use": "one claim-bearing exact-roster evaluation after explicit authorization"
+      },
+      {
+        "role": "replication",
+        "lower_inclusive": 90,
+        "upper_exclusive": 100,
+        "allowed_use": "remain unopened until the primary result and interpretation are frozen"
+      }
+    ],
+    "expected_role_counts": {
+      "shortcut_training": 15,
+      "shortcut_calibration": 9,
+      "primary_evaluation": 6,
+      "replication": 4
+    },
+    "canonical_assignment_row_fields": [
+      "group_id",
+      "prompt_set_id",
+      "assignment_sha256",
+      "bucket",
+      "role"
+    ],
+    "frozen_assignment_sha256": "c51a704d4938b93cb4a51b9c24ead37aab84dc4007f41ddfb4d9c47bc15062d7",
+    "primary_group_ids": [
+      "g4_prospective__chromatic_notes_symbolic_shuffled_labels_v0",
+      "g4_prospective__compass_octants_shuffled_labels_v0",
+      "g4_prospective__letters_shuffled_labels_v0",
+      "g4_prospective__mod10_addition_shuffled_labels_v0",
+      "g4_prospective__mod10_addition_v0",
+      "g4_prospective__months_offset_addition_multitemplate_answered_v0"
+    ],
+    "replication_group_ids": [
+      "g4_prospective__letters_multitemplate_v0",
+      "g4_prospective__months_offset_addition_multitemplate_v0",
+      "g4_prospective__months_offset_addition_shuffled_labels_v0",
+      "g4_prospective__weekdays_identity_control_v0"
+    ],
+    "assignment_locked_before_model_load": true,
+    "historical_payload_excluded": true,
+    "g3r_groups_excluded_from_every_role": true,
+    "primary_and_replication_unopened": true
+  },
+  "observer_and_target": {
+    "input": "ordered canonical-v0 layer-12 group metric vector",
+    "target": "ordered canonical-v0 layer-24 group metric vector",
+    "metric_adapter_schema_version": "sno.metric_adapter_contract.v0",
+    "metric_namespace": "canonical_sno_metrics_v0",
+    "metric_family_order": [
+      "projection_shadow",
+      "structural_observability",
+      "local_geometry_distortion",
+      "observer_metric_error"
+    ],
+    "input_dimension": 4,
+    "target_dimension": 4,
+    "coarse_observable_only": true,
+    "hidden_state_reconstruction_claim": false,
+    "formal_v1_or_domain_validity_claim": false,
+    "target_layer_or_future_statistics_in_input_forbidden": true
+  },
+  "shortcut_family": {
+    "family_id": "multi-output-affine-ridge-4x4.v0.1",
+    "family_kind": "multi_output_affine_ridge",
+    "design_dimension_with_intercept": 5,
+    "output_dimension": 4,
+    "equation": "B_lambda=(X^T X + lambda*diag(0,1,1,1,1))^-1 X^T Y; prediction=[1,x] B_lambda",
+    "penalty_grid": [
+      0.000001,
+      0.0001,
+      0.01,
+      1.0,
+      100.0
+    ],
+    "solver": "numpy.linalg.solve",
+    "intercept_penalized": false,
+    "finite_values_required": true,
+    "numerical_failure_disposition": "execution_invalid_preserve_failure_receipt",
+    "neural_network_or_mfkan_authorized": false
+  },
+  "normalization_and_selection": {
+    "input_normalization": "componentwise training median and max(IQR, 1e-6)",
+    "target_normalization": "componentwise training median and max(IQR, 1e-6)",
+    "normalization_fit_role": "shortcut_training",
+    "selection_role": "shortcut_calibration",
+    "selection_metric": "macro_training_iqr_normalized_rmse",
+    "selection_rule": "Select the penalty with the lowest calibration macro normalized RMSE; exact ties choose the smallest penalty.",
+    "primary_or_replication_selection_forbidden": true,
+    "post_evaluation_refit_forbidden": true
+  },
+  "baselines_and_controls": {
+    "direct_replay": {
+      "id": "direct-layer12-to24-transformer-replay.v0.1",
+      "role": "claim_baseline",
+      "required_max_absolute_replay_error": 0.0001,
+      "must_pass_before_shortcut_interpretation": true
+    },
+    "training_mean": {
+      "id": "training-mean-target.v0.1",
+      "role": "simple_negative_baseline",
+      "required_disposition": "candidate must have lower primary macro error"
+    },
+    "layer12_persistence": {
+      "id": "layer12-metric-persistence.v0.1",
+      "role": "simple_baseline",
+      "required_disposition": "equivalence blocks learned-affine-map attribution but retains a generic persistence-shortcut finding if the primary reducibility gate otherwise passes"
+    },
+    "target_permutation": {
+      "id": "capacity-matched-target-permutation.v0.1",
+      "role": "destructive_capacity_matched_null",
+      "seed": 73021,
+      "permutation_scope": "within shortcut-training and shortcut-calibration roles only",
+      "required_disposition": "candidate must have lower primary macro error"
+    },
+    "flat_feature_ablation": {
+      "id": "flat-feature-no-geometry.v0.1",
+      "role": "interpretive_ablation",
+      "features": [
+        "prompt_count",
+        "mean_layer12_state_norm",
+        "fixed_model_parameter_count",
+        "fixed_horizon"
+      ],
+      "required_disposition": "equivalence blocks geometry-specific interpretation only; it does not erase a valid generic shortcut or cost finding"
+    }
+  },
+  "evaluation_contract": {
+    "primary_error_metric": "macro_training_iqr_normalized_rmse.v0.1",
+    "group_error_definition": "root mean square error across the four ordered training-normalized metric components for one group",
+    "primary_tolerance": 0.5,
+    "coverage_floor": 0.8,
+    "primary_group_count": 6,
+    "minimum_primary_groups_within_tolerance": 5,
+    "continuous_group_and_component_errors_required": true,
+    "every_group_reported": true,
+    "p_value_or_population_inference_authorized": false,
+    "predictive_shortcut_gate": "Direct replay valid; candidate meets the frozen error and coverage rule and has lower primary macro error than both the training mean and capacity-matched target-permutation null.",
+    "amortizable_shortcut_gate": "Predictive shortcut gate plus shortcut variable cost below direct baseline variable cost and a finite fully burdened break-even query count.",
+    "primary_candidate_reducibility_gate": [
+      "direct replay passes the 1e-4 fidelity tolerance",
+      "primary macro error and at least five of six primary groups meet the frozen 0.5 tolerance policy",
+      "full-cost shortcut gain is strictly positive at six primary queries",
+      "candidate primary macro error is lower than the training-mean baseline",
+      "candidate primary macro error is lower than the capacity-matched target-permutation null"
+    ],
+    "learned_affine_attribution_gate": "Primary candidate gate plus lower primary macro error than layer12 persistence.",
+    "geometry_specific_interpretation_gate": "Primary candidate gate plus lower primary macro error than the flat-feature ablation.",
+    "replication_open_condition": "Freeze the complete primary result, outcome taxonomy, and interpretation before separately authorizing replication."
+  },
+  "cost_contract": {
+    "primary_unit": "flop_estimate",
+    "estimator_version": "g4_affine_ridge_and_g3r_transformer_components.v0.1",
+    "shortcut_gain": "G_R=ln(C_baseline_primary_total/C_shortcut_primary_amortized_total)",
+    "primary_amortization_query_count": 6,
+    "baseline_primary_components": [
+      "direct blocks 13 through 24 execution for each primary group",
+      "layer24 target metric computation and replay verification for each primary group"
+    ],
+    "shortcut_fixed_components": [
+      "direct blocks 13 through 24 target generation for every training and calibration group",
+      "layer12 input feature construction for every training and calibration group",
+      "ridge fitting for every frozen penalty",
+      "calibration inference and verification for penalty selection"
+    ],
+    "shortcut_primary_variable_components": [
+      "layer12 input feature construction for every primary group",
+      "selected ridge inference for every primary group",
+      "primary prediction verification"
+    ],
+    "dimensions": {
+      "training_groups": 15,
+      "calibration_groups": 9,
+      "primary_groups": 6,
+      "design_dimension": 5,
+      "output_dimension": 4,
+      "penalty_count": 5
+    },
+    "ridge_fit_flop_formula_per_penalty": "2*N_train*D*D + (2/3)*D^3 + 2*N_train*D*O + 2*D*D*O",
+    "calibration_inference_flop_formula": "2*K*N_calibration*D*O",
+    "primary_inference_flop_formula": "2*N_primary*D*O",
+    "training_and_calibration_target_generation_must_be_counted": true,
+    "primary_cost_gate_feasibility": "structurally_unreachable_under_v0.1_fully_burdened_six_query_accounting",
+    "minimum_training_target_generation_to_primary_baseline_ratio": 4.0,
+    "required_redesign_before_execution": "A new protocol version must freeze either a scientifically justified deployment query horizon above the measured break-even point or an explicit byproduct-data cost-allocation profile alongside the fully burdened profile; neither may be chosen after outcome inspection.",
+    "break_even_query_count_required": true,
+    "amortization_sensitivity_multipliers": [
+      1,
+      10,
+      100
+    ],
+    "sensitivity_is_non_promotional": true,
+    "cross_unit_scalar_combination_forbidden": true,
+    "wall_time_diagnostic": {
+      "claim_bearing": false,
+      "same_device_and_precision_required": true,
+      "warmup_repetitions": 5,
+      "measured_repetitions": 31,
+      "aggregate": "median"
+    }
+  },
+  "execution_boundary": {
+    "execution_authorized": false,
+    "model_load_authorized": false,
+    "split_generation_authorized": false,
+    "shortcut_training_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "required_clean_merged_producer_commit": null,
+    "required_clean_merged_consumer_commit": null,
+    "required_model_snapshot_attestation_path": null,
+    "required_model_snapshot_attestation_sha256": null,
+    "required_g4_runner_validation_receipt": null,
+    "explicit_one_shot_primary_authorization": false,
+    "readiness_blockers": [
+      "clean merged Neural Geometry producer commit not frozen",
+      "clean merged Systems Resonance consumer commit not frozen",
+      "complete resolved model configuration, tokenizer, and weight byte-manifest attestation missing",
+      "G4 producer and shortcut runner not implemented or conformance-validated",
+      "fully burdened six-query cost gate is structurally unreachable because 24 direct target-generation calls precede six primary baseline queries",
+      "explicit one-shot primary authorization absent"
+    ]
+  },
+  "operations_contract": {
+    "device": "cpu",
+    "offline_execution_required": true,
+    "outside_git_output_required": true,
+    "atomic_publish_and_no_overwrite_required": true,
+    "raw_prompts_logits_or_hidden_states_in_telemetry_forbidden": true,
+    "max_peak_rss_bytes": 8589934592,
+    "max_package_bytes": 5368709120,
+    "max_phase_seconds": 1800,
+    "resource_limit_disposition": "operational_stop_preserve_failure_receipt_not_scientific_falsifier"
+  },
+  "finding_policy": {
+    "outcome_taxonomy": [
+      "candidate_reducibility",
+      "predictive_shortcut_only",
+      "amortizable_shortcut_candidate",
+      "no_observed_shortcut",
+      "accuracy_limited",
+      "coverage_limited",
+      "cost_limited_at_primary_horizon",
+      "control_equivalent",
+      "persistence_equivalent",
+      "baseline_invalid",
+      "execution_invalid"
+    ],
+    "preserve_every_valid_outcome": true,
+    "confirmatory_gate_controls_claim_strength_not_finding_retention": true,
+    "component_control_and_sensitivity_findings_remain_reportable": true,
+    "flat_ablation_failure_blocks_geometry_interpretation_only": true,
+    "persistence_equivalence_blocks_learned_map_attribution_only": true,
+    "predictive_and_break_even_findings_survive_primary_cost_failure": true,
+    "failed_trial_not_global_irreducibility": true,
+    "post_hoc_threshold_query_split_or_cost_change_requires_new_protocol": true
+  },
+  "claims_not_supported": [
+    "This preregistration establishes that a shortcut exists.",
+    "A future affine-ridge pass would establish global reducibility, a resonance episode, mechanism, formal metric validity, transfer, scaling, or allometry.",
+    "A failed affine-ridge trial would establish global computational irreducibility or rule out another shortcut family.",
+    "The exact 34-group roster supports population inference beyond its frozen scope.",
+    "The G3R dirty-but-hash-bound producer state or revision-only model pin is sufficient for claim-bearing G4 execution."
+  ],
+  "stop_conditions": [
+    "Do not load the model, generate any G4 record, train the shortcut, or open a split under this execution-blocked protocol.",
+    "Require a new protocol version that fills every execution binding and passes the same closed validator before any G4 execution.",
+    "Do not execute until a new version resolves the structurally unreachable six-query fully burdened cost gate without selecting the cost profile after seeing outcomes.",
+    "Stop if the prompt roster, split assignment, query, metric order, tolerance, controls, or full cost accounting drifts.",
+    "Preserve baseline, numerical, resource, leakage, no-shortcut, partial, and null outcomes without weakening the completed primary gate."
+  ]
+}

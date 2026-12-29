@@ -1,0 +1,24 @@
+{
+  "bytes_read_for_hashing": 1824952788,
+  "cache_path_persisted": false,
+  "claim_classification": "operational_attestation_telemetry_not_scientific_evidence",
+  "completed_at": "2026-08-01T22:27:31.159896Z",
+  "g4_records_accessed_or_generated": false,
+  "inference_executed": false,
+  "model_loaded": false,
+  "phase_seconds": {
+    "official_hub_verification": 1.2921761660036282,
+    "streaming_byte_attestation": 0.6607489999951213
+  },
+  "raw_model_bytes_persisted_in_package": false,
+  "resources": {
+    "device": "cpu_streaming_file_io",
+    "hash_chunk_bytes": 1048576,
+    "python": "3.12.13"
+  },
+  "schema_version": "sno.system_resonance_model_snapshot_attestation_telemetry.v0.1",
+  "started_at": "2026-08-01T22:27:29.206202Z",
+  "tokenizer_instantiated": false,
+  "wall_time_io_and_storage_not_combined_with_flops": true,
+  "weights_deserialized": false
+}

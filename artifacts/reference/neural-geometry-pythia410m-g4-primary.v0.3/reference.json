@@ -1,0 +1,130 @@
+{
+  "schema_version": "system-resonance-neural-g4-primary-reference.v0.1",
+  "reference_id": "neural-geometry-pythia410m-g4-primary.v0.3",
+  "canonical_reference": true,
+  "recorded_on": "2026-08-01",
+  "evidence_stage": "E2",
+  "claim_classification": "internally_controlled_exact_roster_candidate_reducibility_under_cold_start_recurring_60_profile",
+  "protocol": {
+    "id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3",
+    "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.3.json",
+    "sha256": "ab3e879af370a300294bd48ad71a69db3ff889935d272c0d0ac81c0fdf005b10"
+  },
+  "execution": {
+    "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+    "package_id": "g4-execution-0455947a-cab7-4372-a5d6-0d9b61d5164d",
+    "package_path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package",
+    "package_manifest_sha256": "054803545c6af32bf91765844b4e1a55fe6105784964bdb9eadf101961e228cb",
+    "committed_package_byte_identical_to_original": true,
+    "generated_group_count": 30,
+    "training_group_count": 15,
+    "calibration_group_count": 9,
+    "primary_group_count": 6,
+    "replication_group_count_opened": 0,
+    "authorization_consumed": true,
+    "retry_under_same_protocol_authorized": false,
+    "replication_authorized": false
+  },
+  "receipts": {
+    "preflight": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/receipts/execution-preflight.json",
+      "sha256": "2e15a99931b2f583aa5324c12c6b2437bd8d115765d90bed8bf11594b093bc64"
+    },
+    "one_shot_attempt": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/receipts/one-shot-attempt.json",
+      "sha256": "76d9d95d77fffa981a820cd3d05c8f8a13b10a6d215b58e0af86e877343d8148"
+    },
+    "independent_consumer_validation": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/receipts/consumer-validation.json",
+      "sha256": "a2ae31326b767690df43f63755d0b846ebefe9ffe76d46e0c0cf4d4af655930d"
+    }
+  },
+  "preflight_dependencies": {
+    "model_attestation_package": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-model-snapshot-attestation-package.v0.1",
+      "package_id": "model-snapshot-attestation-fb5f29c5-04de-412a-a12a-87b37c02e6fb",
+      "manifest_sha256": "0a9e426dc3f9f927d6a69940936549b5b942d372566594c0712099bebe446b5f"
+    },
+    "runner_conformance_package": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g4-runner-conformance-package.v0.1",
+      "package_id": "g4-runner-conformance-1c758f62-4412-45f4-89b9-5e417f902fc5",
+      "manifest_sha256": "6c2a1c3d8c04a3c7a8e6370b6245cc91702d9b1e6c85158ab0e60738648dd8ad"
+    }
+  },
+  "source_bindings": {
+    "producer": {
+      "repository": "InvariantDynamics/neural-geometry",
+      "commit": "9339a31c012e8f34692290c00570efdaf54591c5",
+      "implementation_path": "src/neural_geometry/system_resonance_g4_execution.py",
+      "implementation_sha256": "3d5e69269cab16de407e86da8ca1c94a7d8c1eb14d01620d78c00909f4e9d54f",
+      "uv_lock_sha256": "1ae6b2fd25f78a25176fc5bb799153cd74e2f80f103807ebcea5a3b82d067bd7"
+    },
+    "consumer": {
+      "repository": "InvariantDynamics/systems-resonance",
+      "execution_binding_commit": "47e1db8cf30d602d798e6679ea3b4c06c105a0fa",
+      "implementation_commit": "f423a90fc45bfdac283ed91c1fd947bc885e900e",
+      "implementation_path": "src/system_resonance/neural_g4_execution.py",
+      "implementation_sha256": "b994807eb7b967a39f88651c54eff768c8098d22f8e58694510da3d997153c81",
+      "uv_lock_sha256": "2319786933a8a2d516c6f8744e6ae1c15a8ef39d813513d256edc240a404dafd"
+    }
+  },
+  "model": {
+    "repo_id": "EleutherAI/pythia-410m-deduped",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "exact_file_count": 8,
+    "total_size_bytes": 1824952788,
+    "weights_committed_to_git": false
+  },
+  "runtime": {
+    "os": "macOS 26.5.2 build 25F84",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Max",
+    "physical_memory_bytes": 38654705664,
+    "uv": "0.12.0",
+    "producer_environment": {
+      "python": "3.12.13",
+      "numpy": "2.4.5",
+      "torch": "2.12.0",
+      "transformers": "5.8.1",
+      "huggingface_hub": "1.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "consumer_environment": {
+      "python": "3.12.13",
+      "numpy": "2.5.1",
+      "huggingface_hub_verifier": "1.14.0"
+    },
+    "device": "cpu",
+    "precision": "float32_model_native_execution",
+    "peak_rss_bytes": 2072412160
+  },
+  "result": {
+    "finding": "candidate_reducibility_cold_start_recurring_60",
+    "scientific_gate_passed": true,
+    "candidate_macro_error": 0.49943623132091625,
+    "tolerance": 0.5,
+    "groups_within_tolerance": 5,
+    "required_groups_within_tolerance": 5,
+    "selected_penalty": 1.0,
+    "strongest_control": "layer12_persistence",
+    "strongest_control_macro_error": 0.5488824054621864,
+    "maximum_primary_group_rmse": 1.2889467644094368,
+    "direct_replay_max_absolute_error": 0.0,
+    "cold_start_query_count": 60,
+    "cold_start_shortcut_gain": 0.4226459680384159,
+    "cold_start_baseline_to_shortcut_ratio": 1.5259939496908002,
+    "cold_start_fractional_flop_reduction": 0.34468940705654705,
+    "cold_start_break_even_query_count": 39.31863005459756,
+    "byproduct_profile_available": false
+  },
+  "supported_claim": "Under the exact frozen Pythia 410M model, 34-group roster, six-group primary split, layer-12 to layer-24 four-metric observer frame, affine-ridge shortcut family, and 60-query fully burdened FLOP profile, the one-shot internally controlled primary produced an E2 candidate pocket of computational reducibility.",
+  "claims_not_supported": [
+    "The result transfers to another model, checkpoint, layer pair, prompt family, observer frame, shortcut family, or resource profile.",
+    "The result establishes a stable or general computational-reducibility pocket.",
+    "The result establishes a resonance episode or validates the eight-component resonance certificate.",
+    "The 60-query FLOP projection establishes measured operational savings, empirical scaling, or an allometric law.",
+    "The unavailable six-query byproduct profile may be inferred or blended with the passing cold-start profile.",
+    "The primary result authorizes retry or replication under protocol v0.3."
+  ],
+  "next_boundary": "Freeze a new protocol before deciding whether to open the four untouched replication groups; do not refit, retune, or rerun v0.3."
+}

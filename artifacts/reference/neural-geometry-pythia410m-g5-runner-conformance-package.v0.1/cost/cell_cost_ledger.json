@@ -1,0 +1,200 @@
+{
+  "cell_count": 9,
+  "cell_profiles": [
+    {
+      "baseline_flop_estimate": 5040269107200.0,
+      "break_even_query_count": 41.95476042929567,
+      "cell_id": "fixed-gap-12__layer04-to16",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 2926800000000,
+        "baseline_verification_flops": 166072320,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 2926966906032,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.357752534557622,
+      "six_group_baseline_flops": 504026910720.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 5040269107200.0,
+      "break_even_query_count": 41.95476042929567,
+      "cell_id": "fixed-gap-12__layer06-to18",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 2926800000000,
+        "baseline_verification_flops": 166072320,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 2926966906032,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.357752534557622,
+      "six_group_baseline_flops": 504026910720.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 5040269107200.0,
+      "break_even_query_count": 41.95476042929567,
+      "cell_id": "fixed-gap-12__layer08-to20",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 2926800000000,
+        "baseline_verification_flops": 166072320,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 2926966906032,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.357752534557622,
+      "six_group_baseline_flops": 504026910720.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 5040269107200.0,
+      "break_even_query_count": 41.95476042929567,
+      "cell_id": "fixed-gap-12__layer10-to22",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 2926800000000,
+        "baseline_verification_flops": 166072320,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 2926966906032,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.357752534557622,
+      "six_group_baseline_flops": 504026910720.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 6720427622400.0,
+      "break_even_query_count": 31.465745888654222,
+      "cell_id": "fixed-target-24__layer08-to24",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 3902439960576,
+        "baseline_verification_flops": 221429760,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 3902662224048,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.6454448464102519,
+      "six_group_baseline_flops": 672042762240.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 5880382771200.0,
+      "break_even_query_count": 35.960800939711135,
+      "cell_id": "fixed-target-24__layer10-to24",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 3414639960576,
+        "baseline_verification_flops": 193751040,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 3414834545328,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.5119149165487202,
+      "six_group_baseline_flops": 588038277120.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 4200293068800.0,
+      "break_even_query_count": 50.344890576979836,
+      "cell_id": "fixed-target-24__layer14-to24",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 2439039960576,
+        "baseline_verification_flops": 138393600,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 2439179187888,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.17544736075470022,
+      "six_group_baseline_flops": 420029306880.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 3360248217600.0,
+      "break_even_query_count": 62.930860853032534,
+      "cell_id": "fixed-target-24__layer16-to24",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 1951239960576,
+        "baseline_verification_flops": 110714880,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 1951351509168,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": -0.04769209485368886,
+      "six_group_baseline_flops": 336024821760.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    },
+    {
+      "baseline_flop_estimate": 5040337920000.0,
+      "break_even_query_count": 41.95418764520721,
+      "cell_id": "observer-ablation__layer12-penultimate-to24-final",
+      "g4_fixed_cost_flops": 3524387044078.6665,
+      "g5_localization_measurement_components": {
+        "baseline_execution_flops": 2926839960576,
+        "baseline_verification_flops": 166072320,
+        "shortcut_affine_inference_flops": 1200,
+        "shortcut_frame_flops": 832512
+      },
+      "g5_localization_measurement_cost_charged_to_recurring_shortcut": false,
+      "g5_localization_measurement_flops": 2927006866608,
+      "profile_id": "cell_specific_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.35776618706878843,
+      "six_group_baseline_flops": 504033792000.0,
+      "six_group_shortcut_variable_flops": 143600.0,
+      "synthetic_costs_claim_bearing": false
+    }
+  ],
+  "empirical_scaling_or_allometry_evaluated": false,
+  "primary_unit": "flop_estimate",
+  "profile_blending_performed": false,
+  "schema_version": "sno.system_resonance_g5_runner_synthetic_cost.v0.1",
+  "scientific_cost_claim_authorized": false,
+  "wall_time_memory_io_energy_financial_combined_with_flops": false
+}

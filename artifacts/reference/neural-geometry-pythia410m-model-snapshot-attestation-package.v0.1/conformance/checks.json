@@ -1,0 +1,66 @@
+{
+  "all_required_checks_passed": true,
+  "checks": [
+    {
+      "check_id": "protocol-bindings",
+      "status": "pass"
+    },
+    {
+      "check_id": "exact-snapshot-roster",
+      "status": "pass"
+    },
+    {
+      "check_id": "cache-symlink-containment",
+      "status": "pass"
+    },
+    {
+      "check_id": "complete-streaming-sha256",
+      "status": "pass"
+    },
+    {
+      "check_id": "stable-file-identity",
+      "status": "pass"
+    },
+    {
+      "check_id": "lfs-content-address-match",
+      "status": "pass"
+    },
+    {
+      "check_id": "official-hub-verification",
+      "status": "pass"
+    },
+    {
+      "check_id": "exact-complete-package",
+      "status": "pass"
+    },
+    {
+      "check_id": "no-model-deserialization",
+      "status": "pass"
+    },
+    {
+      "check_id": "no-g4-data-access",
+      "status": "pass"
+    },
+    {
+      "check_id": "telemetry-separation",
+      "status": "pass"
+    }
+  ],
+  "g4_execution_authorized": false,
+  "model_loaded": false,
+  "required_check_ids": [
+    "protocol-bindings",
+    "exact-snapshot-roster",
+    "cache-symlink-containment",
+    "complete-streaming-sha256",
+    "stable-file-identity",
+    "lfs-content-address-match",
+    "official-hub-verification",
+    "exact-complete-package",
+    "no-model-deserialization",
+    "no-g4-data-access",
+    "telemetry-separation"
+  ],
+  "schema_version": "sno.system_resonance_model_snapshot_attestation_checks.v0.1",
+  "weights_deserialized": false
+}

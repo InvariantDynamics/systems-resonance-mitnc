@@ -1,0 +1,14 @@
+{
+  "consumer_commit": "f423a90fc45bfdac283ed91c1fd947bc885e900e",
+  "model_attestation_manifest_sha256": "050468e3d0b578546ab4b6d76ea4592a6b99391f8e57c3f1e643386d50ff8fcc",
+  "numpy": "2.4.5",
+  "offline_execution": true,
+  "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+  "preflight_sha256": "87fb9c4222df0a08b3a51903bc9dba63a0be91acb1271f052db7f1e30573bac0",
+  "producer_commit": "9339a31c012e8f34692290c00570efdaf54591c5",
+  "producer_worktree_clean": true,
+  "protocol_sha256": "ab3e879af370a300294bd48ad71a69db3ff889935d272c0d0ac81c0fdf005b10",
+  "python": "3.12.13",
+  "schema_version": "sno.system_resonance_g4_provenance.v0.1",
+  "torch": "2.12.0"
+}

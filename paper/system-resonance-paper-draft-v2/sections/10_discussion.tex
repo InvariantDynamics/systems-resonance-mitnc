@@ -1,0 +1,192 @@
+\section{Discussion and Limitations}
+
+\subsection{A general form without universal units}
+
+The proposed certificate has a general form but no universal unit. This is a
+feature only if it is handled honestly. Shortcut gain, useful work,
+dissipation, stress, and recovery can be measured physically in one domain,
+operationally in another, and only through validated proxies in a third. The
+common structure supports comparative reasoning: reducibility gain must be
+tested against burden, stress, return, recovery, observability, and boundary
+confidence. It does not support direct
+numerical comparison between a bridge, a service graph, a neural network, and
+an engineering organization.
+
+The pressure signature has the same limitation. Writing
+\(\vect{K}_{f,\Task,\rho}\) does not demonstrate the existence of a latent
+field waiting to be recovered. It records a family of measured or inferred
+constraints and burdens under an observer frame. A scalar pressure field may
+emerge in a particular experiment, but the scalarization must earn its
+meaning through prediction and intervention. The theory should resist the
+temptation to use mathematical notation as evidence for an object that has not
+yet been identified.
+
+\subsection{The counterfactual problem in extrinsic friction}
+
+Extrinsic friction depends on a conditional minimum that is rarely known.
+Operational systems expose observed trajectories, not the best feasible
+trajectory under every policy. Estimates can be biased by a weak comparison
+class, missing constraints, or an observer that does not see burden exported to
+another component. An organization may appear to have reduced friction by
+transferring work to a vendor, another team, or an unmeasured future period.
+
+Several practices can reduce, but not eliminate, this problem: report the best
+observed frontier rather than an unqualified optimum; compute analytical lower
+bounds where possible; compare multiple policy classes; audit burden transfer;
+perform sensitivity analysis over system boundaries; and retain uncertainty in
+\(\widehat{\Fric}_{\mathrm{ext}}\). The label \term{intrinsic} should always be
+read as conditional on the declared observer frame \(f\), observer access and
+resource profile \(\rho\), task \(\Task\), and policy class \(\Pi_\rho\).
+Changing any of these changes the comparison set and may change both
+\(\Fric_{\mathrm{int}}\) and
+\(\Sigma_{\Fric_{\mathrm{ext}}}\). Today's irreducible burden may become
+tomorrow's avoidable toil after a new interface, model, observer, or
+architecture changes the feasible set. Draft 2.0 therefore treats empirical
+frontiers, convex or analytical lower bounds, and model-conditional upper
+bounds as estimator evidence, not as access to an unconditional optimum.
+
+\subsection{Resonance can be local, plural, and contested}
+
+A complex system may contain multiple candidate resonance episodes for
+different tasks.
+An architecture that resonates with rapid experimentation may conflict with a
+task requiring strict determinism. A team configuration that amplifies one
+kind of work may exclude another. A neural intervention that improves one
+behavior may degrade another. There is no reason to expect a single natural
+state toward which the system ``wants'' to move.
+
+The theory is therefore plural and normative. The task declaration identifies
+what is valued; the admissible set identifies what may not be sacrificed; the
+observer frame identifies what can be known; and the resource profile
+identifies the practical decision boundary. Disagreement about those choices
+cannot be resolved by discovering a gradient. It requires governance.
+
+This is especially important for organizations. The language of resonance can
+be abused to present conformity as alignment or silence as low friction. A
+healthy organization can contain disagreement because disagreement reveals
+different information and values. The relevant question is whether that
+difference can be processed into better decisions without persistent
+exhaustion, coercion, or information loss. Human systems require voice,
+consent, and contestability in addition to efficiency.
+
+\subsection{Scale and aggregation}
+
+Resonance at one scale can conceal dissipation at another. A service can appear
+stable because a downstream dependency absorbs retries. A platform can appear
+efficient because teams carry undocumented operational burden. A model can
+improve an aggregate score while minority or tail behavior worsens. A physical
+assembly can amplify an intended mode while concentrating stress at a joint.
+
+The certificate should therefore be evaluated across relevant scales and
+components. Aggregation rules must preserve critical tails. Nested systems may
+require a multilevel profile
+\begin{equation}
+\left\{
+\mathcal{C}_{R}^{(0)},
+\mathcal{C}_{R}^{(1)},
+\ldots,
+\mathcal{C}_{R}^{(L)}
+\right\},
+\end{equation}
+with coupling terms that identify burden transfer across levels. A
+whole-system certificate should not be granted when a required subsystem
+violates a hard stress or viability boundary.
+
+\subsection{Temporal nonstationarity}
+
+The territory changes. Code, dependencies, workloads, people, incentives,
+markets, and representation geometry evolve. A resonance certificate is
+therefore versioned evidence, not a permanent property. The observer must
+detect when the generating regime, measurement model, or task has changed
+enough that prior calibration no longer applies.
+
+Structural Spectrography is relevant precisely because snapshot metrics cannot
+distinguish a stable basin from a transient crossing. Drift tests, sequential
+calibration, change-point detection, and validity-expiration policies should be
+part of any implementation. The cost of maintaining the certificate also
+belongs in the burden accounting. A supposedly low-friction system that
+requires an expensive measurement apparatus may simply have moved its control
+burden into observation.
+
+\subsection{Causality and intervention}
+
+The certificate is initially associational. A region may exhibit high task
+gain and low corrective effort because of an unmeasured common cause. A
+pressure signature can predict failure without representing the mechanism that
+produces it. A geometric neural score can correlate with behavior without
+being causally responsible for that behavior.
+
+Causal language should enter only after interventions distinguish plausible
+models. Even then, intervention effects can be local to a regime. The research
+program's staged evidence ladder is designed to prevent a predictive result
+from becoming a mechanistic claim by prose alone. Horizon can use calibrated
+prediction operationally before the mechanism is complete, but its actions
+must be bounded by the evidence actually available.
+
+\subsection{The observer changes the system}
+
+Observation and control are not costless. Instrumentation consumes resources,
+changes timing, creates security surface, and can affect human behavior.
+Probing friction can move a system closer to a boundary. Publishing a metric
+can create incentives to game the metric. The observer is therefore part of
+the dynamical environment it attempts to map.
+
+This reflexivity is not a reason to abandon measurement. It is a reason to
+include observation burden and policy response in the model. Active probes
+should be reversible and risk-bounded. Organizational metrics should be used
+for learning rather than individual performance scoring unless separately
+validated and governed. Sensors inside containers or runtimes should obey
+least-privilege, data-minimization, and retention constraints.
+
+\subsection{Relation to engineering practice}
+
+Even before the general theory is validated, the framework yields a disciplined
+set of questions:
+
+\begin{enumerate}
+  \item What useful behavior is being amplified, and for whom?
+  \item What input, control, and human effort produce that behavior?
+  \item Which components absorb the stress?
+  \item What burden is unavoidable under the declared constraints, and what
+  appears avoidable?
+  \item Does removing visible toil change the generating structure or merely
+  automate compensation?
+  \item What happens under perturbation, and what does recovery cost?
+  \item Which observer frame supports the claim, and what can it not see?
+  \item Where is the estimated boundary, and how has that boundary been tested?
+\end{enumerate}
+
+These questions improve engineering because they make burden transfer and
+measurement limits visible. They do not require an organization to adopt the
+word \term{resonance}. The construct will deserve its place only if the full
+certificate explains or predicts something that the component questions do
+not capture as effectively on their own.
+
+\subsection{What the paper does not establish}
+
+For clarity, this draft does not establish:
+
+\begin{itemize}
+  \item that a universal system-resonance field exists;
+  \item that \(\vect{K}\) is a physical force, stiffness, or conservative
+  potential in software or organizations;
+  \item that friction magnitude is proportional to information value;
+  \item that toil accounts for all human or extrinsic burden;
+  \item that every complex system contains useful reducibility pockets;
+  \item that the retained Pythia 410M candidate has been admitted as
+  \texttt{supported\_reducibility}, localized, or replicated;
+  \item that any resonance episode has been evaluated or qualified;
+  \item that the current structural-observability score provides unique safety
+  value in the double-integrator clipping family;
+  \item that resonance implies equilibrium, optimality, or global
+  predictability;
+  \item that neural representation geometry is universally manifold-like or
+  causally controlling;
+  \item that Horizon has learned autonomous convergence toward resonant
+  operating regions; or
+  \item that product telemetry, interface demonstrations, or internal
+  manuscript agreement constitutes independent scientific validation.
+\end{itemize}
+
+These exclusions are not disclaimers appended to an otherwise universal claim.
+They define the present stage of the work.

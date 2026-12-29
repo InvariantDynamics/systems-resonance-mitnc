@@ -1,0 +1,153 @@
+\section{Introduction}
+
+Most engineering is concerned with overcoming resistance. When systems begin
+to strain, we add compute, labor, capital, redundancy, process, or control. We
+make components stronger. We increase the rate at which we can detect a
+failure, route around it, and restore a known state. These interventions are
+often necessary, and any serious theory of complex systems must preserve the
+value of repair, reliability, and operational discipline. But greater applied
+force does not necessarily produce a healthier system. A platform that meets
+its service objective only through continuous emergency intervention may be
+available without being coherent. An organization that increases output by
+consuming its people may be productive on a quarterly report while destroying
+the components that make future production possible. A neural or computational
+system that exhibits a large response to a small perturbation may be highly
+sensitive rather than constructively aligned.
+
+The alternative is not passivity. It is resonance: the discovery and
+cultivation of configurations in which structure, dynamics, observation, and
+intervention support one another strongly enough that useful behavior is
+amplified without a proportional increase in dissipative effort or component
+stress. Physics supplies the canonical intuition. When a forcing function
+aligns with a natural mode, a system may produce a response whose amplitude is
+large relative to the applied input. Yet physics also supplies the warning.
+Resonance can destroy a bridge, saturate a component, or drive a nonlinear
+system across a bifurcation. A generalized theory cannot equate resonance with
+high gain alone. It must distinguish constructive amplification from
+destructive amplification and must make sustainability, controllability, and
+recovery part of the definition.\endnote{For the classical and nonlinear
+foundations of resonance, stability, and bifurcation, see Ali H. Nayfeh and
+Dean T. Mook, \emph{Nonlinear Oscillations} (New York: Wiley, 1979); and John
+Guckenheimer and Philip Holmes, \emph{Nonlinear Oscillations, Dynamical
+Systems, and Bifurcations of Vector Fields} (New York: Springer, 1983).}
+
+This paper asks whether that intuition can be stated with sufficient precision
+to become useful beyond literal oscillatory mechanics. The answer is
+necessarily conditional. Software systems, organizations, neural networks,
+markets, and careers are not interchangeable physical objects. Their states,
+inputs, constraints, outputs, and costs are established through different
+measurement practices. Any proposal that describes all of them with the same
+metaphor, while leaving its observables undefined, produces rhetoric rather
+than science. The purpose here is therefore not to announce that all complex
+systems resonate. It is to define the conditions under which a claim of system
+resonance would be meaningful, measurable, and capable of being disproved.
+
+The motivating engineering heuristic is personal. Years ago, Kit Merker taught
+me to \emph{move toward friction}: in an organization, in a technical stack,
+and in a career. The exact sentence has changed in my memory, but the lesson
+has not. Friction is where assumptions fail, where interfaces reveal their
+actual contracts, where incentives diverge from declared purpose, and where
+the cost of an incomplete model becomes visible. The instruction was never to
+glorify difficulty. It was to treat resistance as information and to understand
+why a system requires more force than it should.\endnote{The attribution to Kit
+Merker is an acknowledgment of intellectual provenance. Because the wording
+is reconstructed after many years, the phrase is deliberately presented as a
+paraphrase.}
+
+At first glance, moving toward friction appears to contradict the pursuit of
+resonance. It does not. Friction is an observation; resonance is a candidate
+destination. We move toward friction to locate the places where our model is
+wrong, our trajectory is poorly aligned, or our system has accumulated
+avoidable burden. We do not remain there. We infer the geometry that produced
+the resistance, determine which part of the burden is unavoidable, and search
+for a configuration in which useful effort propagates instead of dissipating.
+This progression---observation, discrimination, redesign, and verified
+intervention---is the practical spine of the theory.
+
+The cave offers an intuitive representation. Imagine entering an unexplored
+cave through a narrow tunnel. The geometry admits little meaningful choice.
+If the passage continues for a kilometer, traversing that kilometer may be the
+only way to reach its end. Every step is part of the computation. Then the
+tunnel opens into a chamber. The chamber contains vastly more accessible
+coordinates, yet crossing it does not require tracing a space-filling curve
+through each one. Walls, ridges, openings, gradients, and other structure
+permit shorter paths. The shortcut is not imposed by the observer. It is latent
+in the geometry and becomes available when the observer can represent enough
+of that geometry to navigate it.
+
+The tunnel and chamber should not be mistaken for a proof about computational
+irreducibility. They distinguish two empirical possibilities. In one region,
+no shortcut is available within a declared model class and resource profile.
+In another, a compressed model supports a bounded-error transition or
+decision. The broader system may remain computationally difficult while
+containing local pockets of reducibility. Structural Observability concerns
+the conditions under which those pockets and their boundaries can be
+identified from a particular observer frame. Resonance adds a different
+question: when does the path through such a region not merely reduce
+computation, but also align useful dynamics with the structure well enough to
+lower dissipation, corrective effort, and stress?
+
+This distinction matters because four properties that are often collapsed are
+not equivalent:
+
+\begin{enumerate}
+  \item A region may be observable without being easily controllable.
+  \item A region may be locally reducible without producing a sustainable
+  operating regime.
+  \item A configuration may produce high gain while being destructive or
+  fragile.
+  \item A system may be stable while producing little useful work.
+\end{enumerate}
+
+A theory of resonance must therefore be task-conditioned, observer-relative,
+and resource-bounded. It must say what counts as useful behavior; which
+disturbances, interventions, and horizons matter; how stress and dissipation
+are measured; what the observer can access; and how uncertain the boundary of
+the claimed region remains. Without these declarations, ``resonance'' becomes
+a retrospective label applied to whatever outcome appears desirable.
+
+The present paper develops such a conditional framework. It begins by placing
+system resonance within an existing body of work on Structural Observability,
+Perceptual Shadows, Decision Geometry, Structural Spectrography, Neural
+Tomology and Tomography, and Structural Neural Observability. This placement
+is not cosmetic. The observer-frame discipline prevents the theory from
+claiming access to an unmediated system state. The computational-irreducibility
+work prevents shortcut non-discovery from becoming a proof that no shortcut
+exists. Decision Geometry prevents structural pressure from being treated as
+an unexplained physical force. Structural Spectrography provides a proposed
+measurement family for temporal structural change. Neural Geometry provides a
+specialized and falsifiable domain in which alignment, representational
+structure, and intervention can be studied without assuming that any geometric
+description is automatically causal.
+
+The formal development then makes seven contributions. First, it defines a
+system and task relative to an observer frame and resource profile. Second, it
+introduces a vector-valued structural-pressure signature, denoted
+\(\vect{K}_f(x,t)\), while explicitly refusing to assume that the pressures of a
+complex sociotechnical system combine into a universal scalar potential.
+Third, it distinguishes scalarizable burden from non-additive burden vectors,
+defines intrinsic friction as a conditional minimum or Pareto frontier, and
+propagates estimator bounds into extrinsic-friction uncertainty. This permits
+operational toil to be located as one human-cost projection of a broader class
+of avoidable resistance. Fourth, it formalizes moving toward friction as
+risk-bounded active observation whose value depends on expected information
+gain, not on the magnitude of resistance alone. Fifth, it requires a positive,
+observer-relative computational shortcut before a claim-bearing resonance
+evaluation and binds certificate task gain to that shortcut's declared cost
+advantage. Sixth, it defines an exact eight-component, vector-thresholded
+resonance certificate over an adaptive evaluation horizon rather than a single
+optimizing ratio. Seventh, it reports the implemented research trajectory,
+including positive calibrations, failed informativeness gates, a
+measurement-semantics nullification, and one narrow neural reducibility
+candidate.
+
+The claim remains intentionally narrower than the ambition. The repository now
+shows that the instrument can execute, abstain, preserve negative results, and
+replay a bounded neural shortcut result. It does not establish a universal law
+of resonance or even one qualified resonance episode. It does not demonstrate
+that Horizon can autonomously heal production systems into an optimal
+configuration. It does not show that organizational friction has a literal
+gradient, nor that neural representations form a smooth manifold at every
+useful scale. It proposes a theory precise enough to fail and records where the
+first implementations did fail. That is evidence of a functioning research
+program, not the conclusion of one.

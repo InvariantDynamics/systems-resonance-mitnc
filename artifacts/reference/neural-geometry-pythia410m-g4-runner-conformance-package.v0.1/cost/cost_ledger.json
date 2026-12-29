@@ -1,0 +1,67 @@
+{
+  "both_profiles_reported": true,
+  "claim_classification": "cost_formula_conformance_only_not_shortcut_gain",
+  "component_rows": [
+    {
+      "component": "ridge_fit_per_penalty",
+      "executed_on_synthetic_fixture": true,
+      "flop_estimate_each": 1633.3333333333335,
+      "flop_estimate_total": 8166.666666666668,
+      "formula": "2*N_train*D*D + (2/3)*D^3 + 2*N_train*D*O + 2*D*D*O",
+      "multiplicity": 5
+    },
+    {
+      "component": "calibration_inference_all_penalties",
+      "executed_on_synthetic_fixture": true,
+      "flop_estimate_each": 1800,
+      "flop_estimate_total": 1800,
+      "formula": "2*K*N_calibration*D*O",
+      "multiplicity": 1
+    },
+    {
+      "component": "evaluation_inference_selected_penalty",
+      "executed_on_synthetic_fixture": true,
+      "flop_estimate_each": 240,
+      "flop_estimate_total": 240,
+      "formula": "2*N_evaluation*D*O",
+      "multiplicity": 1
+    },
+    {
+      "component": "source_acquisition_and_target_generation",
+      "executed_on_synthetic_fixture": false,
+      "flop_estimate_each": null,
+      "flop_estimate_total": null,
+      "formula": "resolved only from a future byte-bound G4 execution ledger",
+      "multiplicity": 1
+    }
+  ],
+  "estimator_version": "g4_affine_ridge_and_g3r_transformer_components.v0.1",
+  "primary_unit": "flop_estimate",
+  "profiles_blended": false,
+  "resource_profiles": [
+    {
+      "claim_status": "not_evaluated_conformance_only",
+      "eligibility_status": "not_applicable_cold_start",
+      "profile_id": "cold_start_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_gain": null,
+      "source_acquisition_allocation_fraction": 1.0,
+      "source_acquisition_flop_estimate": null,
+      "total_flop_estimate": null
+    },
+    {
+      "claim_status": "not_evaluated_conformance_only",
+      "eligibility_status": "unavailable_not_adjudicated",
+      "profile_id": "independent_upstream_byproduct_incremental_6",
+      "query_count": 6,
+      "shortcut_gain": null,
+      "source_acquisition_allocation_fraction": 0.0,
+      "source_acquisition_flop_estimate": null,
+      "total_flop_estimate": null
+    }
+  ],
+  "schema_version": "sno.system_resonance_g4_runner_cost_conformance.v0.1",
+  "source_acquisition_cost_unresolved": true,
+  "synthetic_costs_claim_bearing": false,
+  "wall_time_memory_io_storage_combined_with_flops": false
+}

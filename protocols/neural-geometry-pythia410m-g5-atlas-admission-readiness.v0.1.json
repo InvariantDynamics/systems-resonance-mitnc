@@ -1,0 +1,307 @@
+{
+  "schema_version": "neural-reducibility-atlas-admission.v0.1",
+  "protocol_id": "pythia410m-g5-atlas-admission-readiness.v0.1",
+  "contract_status": "admission_readiness_instrument_not_execution_authority",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "boundary": {
+    "system_id": "pythia410m-deduped-c4fc8d5-layer12-to24",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "candidate_frame_id": "pythia410m-layer12-final-token-cluster-frame.v0.1",
+    "query_id": "predict-layer24-cluster-metric-vector-from-layer12-frame.v0.1",
+    "candidate_region": {
+      "source_layer_index": 12,
+      "target_layer_index": 24,
+      "token_position": "final_token",
+      "hook_point": "residual_stream",
+      "metric_family_order": [
+        "projection_shadow",
+        "structural_observability",
+        "local_geometry_distortion",
+        "observer_metric_error"
+      ]
+    },
+    "resource_profile_id": "cold_start_fully_burdened_recurring_60",
+    "scope_statement": "One pinned Pythia 410M revision, the exact frozen G4 34-group roster, a layer-12 final-token residual-stream cluster frame, the ordered layer-24 four-metric query, and the fully burdened recurring-60 FLOP profile only."
+  },
+  "source_bindings": {
+    "systems_resonance": {
+      "repository": "git@github.com:InvariantDynamics/systems-resonance.git",
+      "evidence_commit": "0000000000000000000000000000000000000000",
+      "artifacts": [
+        {
+          "role": "g4_reference",
+          "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/reference.json",
+          "sha256": "8157a1ed33e72a5a35db7577840aa106f88a59e9204b72e1f7d0015d93e12718"
+        },
+        {
+          "role": "g4_execution_protocol",
+          "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.3.json",
+          "sha256": "ab3e879af370a300294bd48ad71a69db3ff889935d272c0d0ac81c0fdf005b10"
+        },
+        {
+          "role": "g4_package_manifest",
+          "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/package_manifest.json",
+          "sha256": "054803545c6af32bf91765844b4e1a55fe6105784964bdb9eadf101961e228cb"
+        },
+        {
+          "role": "g4_primary_result",
+          "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/results/primary_result.json",
+          "sha256": "7fdcd701bc83ccbdaa73beab6a84fd10f7d8f053356ea183e22f304abd45b54d"
+        },
+        {
+          "role": "g4_cost_ledger",
+          "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/cost/cost_ledger.json",
+          "sha256": "3e8d35d8ef5a9422c6998717592e4cc059caf878ee10d709c02714229d8a9e3b"
+        },
+        {
+          "role": "g4_group_records",
+          "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/records/group_records.jsonl",
+          "sha256": "0a30f2df1f9f74cc932eab3c499923cc9b2ede93a9971f516769e18eb8ddf8b3"
+        },
+        {
+          "role": "g4_split_lock",
+          "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/split/assignment_lock.json",
+          "sha256": "5b4b2043293fd6667edeaf29a1b51a04af89ccf5f45e33bec7336fc3d65e981e"
+        }
+      ]
+    },
+    "structural_observability": {
+      "repository": "https://github.com/InvariantDynamics/structural-observability-mitnc.git",
+      "source_revision": "84b5361bc7391972f28c716e065d3ec550b2be75",
+      "binding_status": "compatibility_binding_not_canonicalization",
+      "source_files": [
+        {
+          "role": "canonical_atlas_entry_schema",
+          "path": "projects/structural-observability-theory/computational-reducibility/schemas/reducibility-atlas-entry.v0.1.schema.json",
+          "sha256": "e8ece02981f8e1925e0360f8e78452809a00ada663a70c9bb868a32fbd3bb278"
+        },
+        {
+          "role": "formal_reducibility_specification",
+          "path": "projects/structural-observability-theory/computational-reducibility/formal-spec.md",
+          "sha256": "51c7ddc3293f5666dff7cbb96a39cc7a8a56597783d1948a829536e4b81afb72"
+        },
+        {
+          "role": "typed_reducibility_implementation",
+          "path": "experiments/src/ps_suite/reducibility.py",
+          "sha256": "e9b9b4a9204971ae35663e518496e5c044aaaca11c0fe7f429705e2df47e6694"
+        }
+      ]
+    }
+  },
+  "candidate_entry_proposal": {
+    "proposal_status": "schema_compatible_not_admitted",
+    "entry": {
+      "entry_id": "pythia410m-g4-layer12-to24-recurring60-candidate-v0.1",
+      "trial_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3",
+      "system_id": "pythia410m-deduped-c4fc8d5-layer12-to24",
+      "frame_id": "pythia410m-layer12-final-token-cluster-frame.v0.1",
+      "query_id": "predict-layer24-cluster-metric-vector-from-layer12-frame.v0.1",
+      "region_spec": {
+        "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+        "source_layer_index": 12,
+        "target_layer_index": 24,
+        "token_position": "final_token",
+        "hook_point": "residual_stream",
+        "aggregation": "mean_final_token_state",
+        "metric_family_order": [
+          "projection_shadow",
+          "structural_observability",
+          "local_geometry_distortion",
+          "observer_metric_error"
+        ],
+        "roster_sha256": "24aa358a64c3ecc93b122f8fc835e49dd290ace5bde6931d3a8d831b1eff5c86",
+        "assignment_sha256": "c51a704d4938b93cb4a51b9c24ead37aab84dc4007f41ddfb4d9c47bc15062d7",
+        "primary_group_count": 6,
+        "replication_opened": false,
+        "resource_profile_id": "cold_start_fully_burdened_recurring_60"
+      },
+      "horizon": 12,
+      "tolerance": 0.5,
+      "error_metric": "training_iqr_normalized_rmse.v0.1",
+      "cost_unit": "flop_estimate",
+      "shortcut_gain_log": 0.4226459680384159,
+      "coverage": 0.8333333333333334,
+      "claim_status": "candidate_reducibility",
+      "validity_scope": "Exact frozen Pythia 410M G4 v0.3 roster and six-group primary evaluation for the layer-12 to layer-24 final-token four-metric query under the fully burdened recurring-60 FLOP profile. Five of six primary groups were within tolerance; one outlier is retained; replication and neighboring regions are unopened.",
+      "evidence_artifact": "InvariantDynamics/systems-resonance@0000000000000000000000000000000000000000:artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/reference.json#sha256=9a9e2a6de8159c9dab3eca11eea73f78a9f019f098e43169737b818a35ceeaf1"
+    },
+    "evidence_stage_attestation": "E2_exact_roster_primary_candidate",
+    "localization_status": "not_run",
+    "upstream_admission_record_present": false
+  },
+  "localization_design": {
+    "status": "readiness_design_not_execution_preregistration",
+    "objective": "Separate a discrete layer-12 to layer-24 candidate from a broader reducibility region by mapping position at fixed horizon, horizon at fixed target, observer dependence, prompt-family heterogeneity, and explicit failed or uncertain boundaries.",
+    "ordered_axes": [
+      {
+        "axis_id": "layer_position_fixed_gap_12",
+        "axis_kind": "fixed_layer_gap",
+        "cells": [
+          {
+            "source_layer_index": 4,
+            "target_layer_index": 16,
+            "horizon": 12
+          },
+          {
+            "source_layer_index": 6,
+            "target_layer_index": 18,
+            "horizon": 12
+          },
+          {
+            "source_layer_index": 8,
+            "target_layer_index": 20,
+            "horizon": 12
+          },
+          {
+            "source_layer_index": 10,
+            "target_layer_index": 22,
+            "horizon": 12
+          },
+          {
+            "source_layer_index": 12,
+            "target_layer_index": 24,
+            "horizon": 12
+          }
+        ],
+        "candidate_cell": {
+          "source_layer_index": 12,
+          "target_layer_index": 24
+        },
+        "purpose": "Distinguish a late-model pocket from a generic twelve-layer shortcut while holding the layer gap fixed."
+      },
+      {
+        "axis_id": "horizon_fixed_target_layer_24",
+        "axis_kind": "fixed_target_layer",
+        "cells": [
+          {
+            "source_layer_index": 8,
+            "target_layer_index": 24,
+            "horizon": 16
+          },
+          {
+            "source_layer_index": 10,
+            "target_layer_index": 24,
+            "horizon": 14
+          },
+          {
+            "source_layer_index": 12,
+            "target_layer_index": 24,
+            "horizon": 12
+          },
+          {
+            "source_layer_index": 14,
+            "target_layer_index": 24,
+            "horizon": 10
+          },
+          {
+            "source_layer_index": 16,
+            "target_layer_index": 24,
+            "horizon": 8
+          }
+        ],
+        "candidate_cell": {
+          "source_layer_index": 12,
+          "target_layer_index": 24
+        },
+        "purpose": "Distinguish horizon sensitivity from target-layer identity while holding the target layer fixed."
+      }
+    ],
+    "observer_frame_ablation": {
+      "primary_token_position": "final_token",
+      "ablation_token_position": "penultimate_token",
+      "target_token_position": "final_token",
+      "same_query_target_required": true,
+      "claim_role": "observer_dependence_ablation_not_neighbor_admission"
+    },
+    "prompt_scope_strata": [
+      "base_task_prompt_sets",
+      "shuffled_label_controls",
+      "multitemplate_variants",
+      "identity_controls"
+    ],
+    "split_roles": [
+      {
+        "role": "localization_discovery",
+        "allowed_use": "Map continuous errors, costs, prompt strata, and feasibility; may inform a later version before any claim-bearing split is opened."
+      },
+      {
+        "role": "localization_calibration",
+        "allowed_use": "Freeze cell-wise normalization, uncertainty summaries, and no-tuning decision rules without reading boundary evaluation or replication."
+      },
+      {
+        "role": "boundary_primary_evaluation",
+        "allowed_use": "One claim-bearing localization and boundary challenge under a later source-bound execution protocol."
+      },
+      {
+        "role": "same_system_replication",
+        "allowed_use": "Untouched replication under the same frozen rules after primary interpretation is locked and separately authorized."
+      }
+    ],
+    "execution_protocol_requirements": [
+      "Freeze an exact new prompt-group roster, role counts, split salt, and assignment digest before model load.",
+      "Bind clean merged producer and consumer commits plus exact implementation hashes.",
+      "Bind reviewed model-snapshot attestation receipts for every model revision used.",
+      "Declare whether the G4 affine map is frozen-transfer-only or independently refit per cell; do not blend those questions.",
+      "Freeze cell-wise normalization, tolerance, coverage, continuous effect summaries, multiple-cell interpretation, and failure taxonomy before boundary evaluation.",
+      "Preserve prompt-stratum results, every axis cell, the G4 outlier, controls, negative neighbors, and uncertainty without scope widening.",
+      "Recompute full burdened cost per eligible cell and keep FLOPs, wall time, memory, I/O, energy, and financial cost separate.",
+      "Require explicit one-shot authorization before localization measurement and separate authorization before replication."
+    ],
+    "admission_rules": {
+      "exact_g4_candidate_retained_on_localization_failure": true,
+      "continuous_cell_results_required": true,
+      "negative_and_uncertain_boundaries_required": true,
+      "candidate_scope_expansion_requires_passed_cells": true,
+      "supported_status_requires_separately_authorized_replication": true,
+      "single_cell_candidate_allowed": true,
+      "global_irreducibility_from_neighbor_failure_forbidden": true
+    },
+    "result_fields_present": false
+  },
+  "finding_policy": {
+    "promotion_gate_controls_claim_strength_only": true,
+    "exploratory_maps_retained_after_gate_failure": true,
+    "partial_null_negative_and_uncertain_findings_retained": true,
+    "continuous_effect_and_cost_reporting_required": true,
+    "candidate_exact_scope_not_erased_by_localization_failure": true,
+    "posthoc_confirmatory_relabeling_forbidden": true
+  },
+  "authorization": {
+    "model_load_authorized": false,
+    "record_generation_authorized": false,
+    "shortcut_refit_authorized": false,
+    "localization_calibration_authorized": false,
+    "boundary_primary_authorized": false,
+    "replication_authorized": false,
+    "upstream_repository_mutation_authorized": false,
+    "atlas_admission_authorized": false,
+    "resonance_episode_evaluation_authorized": false,
+    "product_promotion_authorized": false
+  },
+  "promotion_gate": {
+    "g5_scientific_gate_status": "not_run",
+    "claim_disposition": "blocked",
+    "candidate_entry_is_proposal_only": true,
+    "upstream_admission_required": true,
+    "localization_boundary_report_required": true,
+    "new_source_binding_version_required_before_g6": true
+  },
+  "claims_not_supported": [
+    "The proposed entry has been admitted to the Structural Observability atlas.",
+    "The candidate extends beyond the exact G4 layer-12 to layer-24 cell, prompt roster, observer frame, tolerance, and recurring-60 cost profile.",
+    "A stable reducibility region or boundary has been measured.",
+    "The untouched G4 replication split has been opened or evaluated.",
+    "Any neighboring failure establishes global computational irreducibility.",
+    "A System Resonance episode or any of its eight certificate components has been evaluated on this pocket.",
+    "Scaling, allometry, transfer, mechanism, or product fitness has been established."
+  ],
+  "stop_condition": {
+    "current_slice_complete_when": "The contract, upstream schema binding, merged G4 evidence binding, candidate proposal, localization axes, finding policy, and fail-closed validator are reviewable and reproducible without model access.",
+    "next_authorized_action": "review_contract_and_decide_whether_to_fund_g5_execution_preregistration",
+    "new_execution_protocol_required": true,
+    "explicit_authorization_required": true,
+    "replication_remains_unopened": true
+  }
+}

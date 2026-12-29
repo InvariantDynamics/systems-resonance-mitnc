@@ -1,0 +1,79 @@
+{
+  "schema_version": "system-resonance-neural-localization-runner-conformance-reference.v0.1",
+  "reference_id": "pythia410m-g5-runner-conformance-reference.v0.1",
+  "recorded_at": "2026-08-02T21:36:17Z",
+  "evidence_stage": "E1",
+  "claim_classification": "source_bound_producer_and_independent_consumer_synthetic_conformance_only",
+  "bindings": {
+    "contract": {
+      "path": "protocols/neural-geometry-pythia410m-g5-runner-conformance.v0.1.json",
+      "sha256": "2785dd9df7cd4d68bc8eb1cca667ac9f28fdc5553a37de11d507e119c592e448"
+    },
+    "schema": {
+      "path": "schemas/neural-localization-runner-conformance.v0.1.schema.json",
+      "sha256": "f3a3f955662a07e4115a447e3a326dbf4f27e6593893e60fb30b3df4eeb6c3b4"
+    },
+    "design_protocol": {
+      "path": "protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.2.json",
+      "sha256": "df3a1c32b6182c2e81b3a7f11603f2e274862f604397dff47a274259a1436551"
+    },
+    "producer_revision": "040047afc31911fddb907de8cc4bb1d3844b4e7b",
+    "reference_package": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g5-runner-conformance-package.v0.1",
+      "package_id": "g5-runner-conformance-0be07e85-8526-497d-b6c7-2f3262b8034a",
+      "manifest_sha256": "b0851d125f85d30db740a7138fa7eb0635176203c1b557f75078d90354c3026d",
+      "total_file_bytes": 657241
+    },
+    "outside_git_attempt_receipt_sha256": "4818f4b9136293704e3561891ae2deca66afdab6e3c471cbd1041aeead9515f9"
+  },
+  "producer_validation": {
+    "valid": true,
+    "required_checks_passed": 13,
+    "cell_count": 9,
+    "record_count": 270,
+    "python": "3.12.13",
+    "numpy": "2.4.5",
+    "torch": "2.12.0",
+    "model_loaded": false,
+    "scientific_gate_evaluated": false,
+    "replication_opened": false
+  },
+  "independent_consumer_validation": {
+    "valid": true,
+    "required_checks_passed": 15,
+    "cell_count": 9,
+    "record_count": 270,
+    "python": "3.12.13",
+    "numpy": "2.5.1",
+    "producer_code_imported": false,
+    "model_loaded": false,
+    "scientific_gate_evaluated": false,
+    "replication_opened": false,
+    "g5_scientific_execution_authorized": false
+  },
+  "capture_controls": {
+    "producer_worktree_clean": true,
+    "producer_revision_reachable_from_origin_main": true,
+    "outside_git_atomic_publication": true,
+    "manifest_written_last_at_capture": true,
+    "committed_reference_mtime_exception_only": true,
+    "all_file_hash_size_record_control_cost_and_replay_checks_preserved": true
+  },
+  "validation_commands": [
+    "uv run --locked ng-validate-system-resonance-g5-runner-conformance --consumer-repo-root ../systems-resonance --protocol ../systems-resonance/protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.2.json --package-dir ../systems-resonance/artifacts/reference/neural-geometry-pythia410m-g5-runner-conformance-package.v0.1",
+    "uv run --locked system-resonance-validate-neural-atlas-runner-conformance --contract protocols/neural-geometry-pythia410m-g5-runner-conformance.v0.1.json --producer-repo-root ../neural-geometry --package-dir artifacts/reference/neural-geometry-pythia410m-g5-runner-conformance-package.v0.1 --git-reference",
+    "uv run --locked python -m unittest -v tests/test_neural_atlas_runner_conformance.py tests/test_reducibility_trajectory.py",
+    "uv run --locked python -m unittest discover -s tests -v",
+    "uv run --locked system-resonance-validate-ladder --ladder protocols/system-resonance-validation-trajectory.v0.6.json"
+  ],
+  "stop_condition": {
+    "model_load_authorized": false,
+    "localization_measurement_authorized": false,
+    "replication_authorized": false,
+    "next_gate": "new_source_bound_g5_execution_protocol_and_explicit_one_shot_authorization"
+  },
+  "claims_not_supported": [
+    "No neural localization measurement was executed.",
+    "No neighboring cell, observer frame, scaling law, allometry, resonance episode, atlas admission, mechanism, or product capability was established."
+  ]
+}

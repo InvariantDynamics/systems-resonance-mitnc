@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invariantdynamics.dev/schemas/neural-shortcut-runner-conformance.v0.1.schema.json",
+  "title": "Neural shortcut runner conformance protocol v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "claim_classification",
+    "protocol_bindings",
+    "conformance_boundary",
+    "algorithm_contract",
+    "synthetic_fixture_contract",
+    "cost_emission_contract",
+    "package_contract",
+    "gate_policy",
+    "execution_readiness",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "neural-shortcut-runner-conformance.v0.1"},
+    "contract_id": {"const": "pythia410m-g4-affine-ridge-runner-conformance.v0.1"},
+    "contract_status": {"const": "synthetic_runner_conformance_authorized"},
+    "evidence_stage": {"const": "E1"},
+    "evidence_stage_ceiling": {"const": "E1"},
+    "claim_classification": {"const": "synthetic_software_conformance_only_not_shortcut_or_reducibility_evidence"},
+    "protocol_bindings": {"$ref": "#/$defs/protocol_bindings"},
+    "conformance_boundary": {"$ref": "#/$defs/conformance_boundary"},
+    "algorithm_contract": {"$ref": "#/$defs/algorithm_contract"},
+    "synthetic_fixture_contract": {"$ref": "#/$defs/synthetic_fixture_contract"},
+    "cost_emission_contract": {"$ref": "#/$defs/cost_emission_contract"},
+    "package_contract": {"$ref": "#/$defs/package_contract"},
+    "gate_policy": {"$ref": "#/$defs/gate_policy"},
+    "execution_readiness": {"$ref": "#/$defs/execution_readiness"},
+    "claims_not_supported": {"$ref": "#/$defs/nonempty_strings"},
+    "stop_conditions": {"$ref": "#/$defs/nonempty_strings"}
+  },
+  "$defs": {
+    "nonempty_strings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "protocol_id"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "protocol_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "protocol_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_trial", "cost_policy"],
+      "properties": {
+        "base_trial": {"$ref": "#/$defs/binding"},
+        "cost_policy": {"$ref": "#/$defs/binding"}
+      }
+    },
+    "conformance_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "synthetic_fixture_execution_authorized",
+        "model_load_authorized",
+        "model_cache_or_weight_access_authorized",
+        "neural_geometry_lab_access_authorized",
+        "g4_record_generation_authorized",
+        "g4_shortcut_training_authorized",
+        "primary_evaluation_authorized",
+        "replication_authorized",
+        "outside_git_output_required",
+        "synthetic_namespace_required"
+      ],
+      "properties": {
+        "synthetic_fixture_execution_authorized": {"const": true},
+        "model_load_authorized": {"const": false},
+        "model_cache_or_weight_access_authorized": {"const": false},
+        "neural_geometry_lab_access_authorized": {"const": false},
+        "g4_record_generation_authorized": {"const": false},
+        "g4_shortcut_training_authorized": {"const": false},
+        "primary_evaluation_authorized": {"const": false},
+        "replication_authorized": {"const": false},
+        "outside_git_output_required": {"const": true},
+        "synthetic_namespace_required": {"const": true}
+      }
+    },
+    "normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fit_role", "location", "scale", "quartile_method", "scale_floor"],
+      "properties": {
+        "fit_role": {"const": "synthetic_conformance_training"},
+        "location": {"const": "componentwise_median"},
+        "scale": {"const": "max_componentwise_iqr_1e-6"},
+        "quartile_method": {"const": "numpy.quantile_method_linear"},
+        "scale_floor": {"const": 0.000001}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "metric", "rule", "evaluation_selection_forbidden", "post_evaluation_refit_forbidden"],
+      "properties": {
+        "role": {"const": "synthetic_conformance_calibration"},
+        "metric": {"const": "macro_training_iqr_normalized_rmse"},
+        "rule": {"const": "lowest_calibration_macro_error_exact_ties_smallest_penalty"},
+        "evaluation_selection_forbidden": {"const": true},
+        "post_evaluation_refit_forbidden": {"const": true}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "group_count", "group_error", "tolerance", "minimum_groups_within_tolerance", "continuous_group_and_component_errors_required", "population_inference_authorized"],
+      "properties": {
+        "role": {"const": "synthetic_conformance_evaluation_not_g4_primary"},
+        "group_count": {"const": 6},
+        "group_error": {"const": "rmse_across_four_training_normalized_target_components"},
+        "tolerance": {"const": 0.5},
+        "minimum_groups_within_tolerance": {"const": 5},
+        "continuous_group_and_component_errors_required": {"const": true},
+        "population_inference_authorized": {"const": false}
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["training_mean_required", "layer12_persistence_required", "target_permutation_seed", "target_permutation_training_and_calibration_separate", "flat_feature_ablation_required", "all_control_errors_reported"],
+      "properties": {
+        "training_mean_required": {"const": true},
+        "layer12_persistence_required": {"const": true},
+        "target_permutation_seed": {"const": 73021},
+        "target_permutation_training_and_calibration_separate": {"const": true},
+        "flat_feature_ablation_required": {"const": true},
+        "all_control_errors_reported": {"const": true}
+      }
+    },
+    "algorithm_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family_id", "solver", "input_dimension", "design_dimension_with_intercept", "output_dimension", "penalty_grid", "intercept_penalized", "normalization", "selection", "evaluation", "controls", "direct_replay_max_absolute_error_tolerance", "finite_values_required"],
+      "properties": {
+        "family_id": {"const": "multi-output-affine-ridge-4x4.v0.1"},
+        "solver": {"const": "numpy.linalg.solve"},
+        "input_dimension": {"const": 4},
+        "design_dimension_with_intercept": {"const": 5},
+        "output_dimension": {"const": 4},
+        "penalty_grid": {"const": [0.000001, 0.0001, 0.01, 1.0, 100.0]},
+        "intercept_penalized": {"const": false},
+        "normalization": {"$ref": "#/$defs/normalization"},
+        "selection": {"$ref": "#/$defs/selection"},
+        "evaluation": {"$ref": "#/$defs/evaluation"},
+        "controls": {"$ref": "#/$defs/controls"},
+        "direct_replay_max_absolute_error_tolerance": {"const": 0.0001},
+        "finite_values_required": {"const": true}
+      }
+    },
+    "synthetic_fixture_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture_id", "seed", "namespace_prefix", "training_group_count", "calibration_group_count", "evaluation_group_count", "input_generator", "target_generator", "replay_perturbation", "flat_feature_generator", "fixture_rows_persisted_in_conformance_package", "raw_neural_prompts_logits_hidden_states_or_model_outputs_present", "expected_affine_recovery_gate", "required_adversarial_self_tests"],
+      "properties": {
+        "fixture_id": {"const": "affine-recovery-and-failure-controls.v0.1"},
+        "seed": {"const": 20260801},
+        "namespace_prefix": {"const": "g4_runner_conformance_synthetic__"},
+        "training_group_count": {"const": 15},
+        "calibration_group_count": {"const": 9},
+        "evaluation_group_count": {"const": 6},
+        "input_generator": {"const": "numpy_random_default_rng_standard_normal_4d"},
+        "target_generator": {"const": "fixed_full_rank_affine_4_to_4_without_noise"},
+        "replay_perturbation": {"const": "deterministic_componentwise_absolute_error_at_most_1e-6"},
+        "flat_feature_generator": {"const": "independent_seeded_standard_normal_4d"},
+        "fixture_rows_persisted_in_conformance_package": {"const": true},
+        "raw_neural_prompts_logits_hidden_states_or_model_outputs_present": {"const": false},
+        "expected_affine_recovery_gate": {"const": "pass"},
+        "required_adversarial_self_tests": {"const": ["non_finite_input_rejected", "wrong_input_dimension_rejected", "wrong_role_count_rejected", "post_selection_evaluation_refit_rejected_by_absence"]}
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["training_groups", "calibration_groups", "evaluation_groups", "design_dimension", "output_dimension", "penalty_count"],
+      "properties": {
+        "training_groups": {"const": 15},
+        "calibration_groups": {"const": 9},
+        "evaluation_groups": {"const": 6},
+        "design_dimension": {"const": 5},
+        "output_dimension": {"const": 4},
+        "penalty_count": {"const": 5}
+      }
+    },
+    "resource_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile_id", "query_count", "source_acquisition_allocation_fraction"],
+      "properties": {
+        "profile_id": {"enum": ["cold_start_fully_burdened_recurring_60", "independent_upstream_byproduct_incremental_6"]},
+        "query_count": {"enum": [60, 6]},
+        "source_acquisition_allocation_fraction": {"enum": [1.0, 0.0]}
+      }
+    },
+    "cost_emission_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "estimator_version", "primary_unit", "dimensions", "ridge_fit_formula_per_penalty", "calibration_inference_formula", "evaluation_inference_formula", "resource_profile_templates", "both_profiles_required", "profile_blending_forbidden", "component_rows_required", "synthetic_costs_claim_bearing", "source_acquisition_cost_must_remain_unresolved_in_conformance", "wall_time_memory_io_and_storage_separate_from_flops"],
+      "properties": {
+        "schema_version": {"const": "sno.system_resonance_g4_runner_cost_conformance.v0.1"},
+        "estimator_version": {"const": "g4_affine_ridge_and_g3r_transformer_components.v0.1"},
+        "primary_unit": {"const": "flop_estimate"},
+        "dimensions": {"$ref": "#/$defs/dimensions"},
+        "ridge_fit_formula_per_penalty": {"type": "string", "minLength": 1},
+        "calibration_inference_formula": {"type": "string", "minLength": 1},
+        "evaluation_inference_formula": {"type": "string", "minLength": 1},
+        "resource_profile_templates": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/resource_profile"}},
+        "both_profiles_required": {"const": true},
+        "profile_blending_forbidden": {"const": true},
+        "component_rows_required": {"const": true},
+        "synthetic_costs_claim_bearing": {"const": false},
+        "source_acquisition_cost_must_remain_unresolved_in_conformance": {"const": true},
+        "wall_time_memory_io_and_storage_separate_from_flops": {"const": true}
+      }
+    },
+    "package_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package_schema_version", "manifest_schema_version", "required_artifact_paths", "exact_file_set_required", "symlinks_forbidden", "atomic_publish_and_no_overwrite_required", "manifest_written_last", "artifact_sha256_and_size_required", "failure_receipt_required"],
+      "properties": {
+        "package_schema_version": {"const": "sno.system_resonance_g4_runner_conformance_package.v0.1"},
+        "manifest_schema_version": {"const": "sno.system_resonance_g4_runner_conformance_manifest.v0.1"},
+        "required_artifact_paths": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "exact_file_set_required": {"const": true},
+        "symlinks_forbidden": {"const": true},
+        "atomic_publish_and_no_overwrite_required": {"const": true},
+        "manifest_written_last": {"const": true},
+        "artifact_sha256_and_size_required": {"const": true},
+        "failure_receipt_required": {"const": true}
+      }
+    },
+    "gate_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_checks", "pass_requires_every_required_check", "pass_status", "fail_status", "cli_exit_code_pass", "cli_exit_code_gate_failure", "cli_exit_code_invalid_execution"],
+      "properties": {
+        "required_checks": {"type": "array", "minItems": 13, "maxItems": 13, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "pass_requires_every_required_check": {"const": true},
+        "pass_status": {"const": "synthetic_runner_conformance_passed"},
+        "fail_status": {"const": "synthetic_runner_conformance_failed"},
+        "cli_exit_code_pass": {"const": 0},
+        "cli_exit_code_gate_failure": {"const": 2},
+        "cli_exit_code_invalid_execution": {"const": 1}
+      }
+    },
+    "execution_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["g4_execution_authorized", "runner_implementation_blocker_resolved_only_after_producer_and_independent_consumer_pass", "remaining_blockers_after_conformance"],
+      "properties": {
+        "g4_execution_authorized": {"const": false},
+        "runner_implementation_blocker_resolved_only_after_producer_and_independent_consumer_pass": {"const": true},
+        "remaining_blockers_after_conformance": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

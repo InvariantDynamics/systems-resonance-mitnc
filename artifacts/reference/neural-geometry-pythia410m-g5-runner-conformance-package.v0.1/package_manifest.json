@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "cell_results": {
+      "path": "results/cell_results.json",
+      "sha256": "b3c2b5b60b6a4e8dfe01e5810bc622a435414bd5f2e92b538f04bff46ce839d8",
+      "size_bytes": 117957
+    },
+    "checks": {
+      "path": "conformance/checks.json",
+      "sha256": "bf19c6885a0cf6f87164c41d50c245a17e564b141efd0c04be55545951140a54",
+      "size_bytes": 1811
+    },
+    "cost_ledger": {
+      "path": "cost/cell_cost_ledger.json",
+      "sha256": "f1c16d999ce310c27c7f17dc9cf0af7164548d6df4e4ac194343b3f16cb6d791",
+      "size_bytes": 8744
+    },
+    "fixture": {
+      "path": "synthetic/fixture.json",
+      "sha256": "a2d3fe1ea539d1dc1bcb079e3899ecd7d4679f98ba53b7fe7754fcaab0d596e4",
+      "size_bytes": 525822
+    },
+    "provenance": {
+      "path": "provenance/provenance.json",
+      "sha256": "307229e0a531ccd2e5a1bb42ea298ce4f3ddce7c30cddcc007767c1b5c0a52bd",
+      "size_bytes": 507
+    },
+    "telemetry": {
+      "path": "operations/telemetry.json",
+      "sha256": "972fdcbdef30417986345cae249773501ec45a7dd207978868a7a5b822363604",
+      "size_bytes": 475
+    }
+  },
+  "atomic_publish": true,
+  "cell_count": 9,
+  "claim_classification": "synthetic_software_conformance_only_not_g5_measurement",
+  "complete": true,
+  "completed_at": "2026-08-02T21:16:29.271354Z",
+  "created_at": "2026-08-02T21:16:29.224006Z",
+  "evidence_stage": "E1",
+  "manifest_written_last": true,
+  "model_loaded": false,
+  "package_id": "g5-runner-conformance-0be07e85-8526-497d-b6c7-2f3262b8034a",
+  "package_schema_version": "sno.system_resonance_g5_runner_conformance_package.v0.1",
+  "protocol_id": "pythia410m-g5-fixed-map-localization-preregistration.v0.2",
+  "protocol_sha256": "a69a71395bc865876f60e3891117d74e739473443b6a836ffafaec4239e898ff",
+  "record_count": 270,
+  "replication_opened": false,
+  "schema_version": "sno.system_resonance_g5_runner_conformance_manifest.v0.1",
+  "scientific_gate_evaluated": false
+}

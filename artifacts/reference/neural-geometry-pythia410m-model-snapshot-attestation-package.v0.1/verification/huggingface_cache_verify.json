@@ -1,0 +1,15 @@
+{
+  "cache_path_persisted": false,
+  "checked_file_count": 8,
+  "command_template": "hf cache verify <REPO_ID> --revision <REVISION> --cache-dir <CACHE_ROOT> --fail-on-missing-files --fail-on-extra-files --format json",
+  "fail_on_extra_files": true,
+  "fail_on_missing_files": true,
+  "raw_stdout_sha256": "64adcab9c09a41957d0c1ebe7d50b4c833d533156626504b518093180af308c1",
+  "repo_id": "EleutherAI/pythia-410m-deduped",
+  "repo_type": "model",
+  "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+  "schema_version": "sno.huggingface_cache_verification_receipt.v0.1",
+  "status": "pass",
+  "verifier": "huggingface_hub_cli",
+  "verifier_version": "1.15.0"
+}

@@ -1,0 +1,474 @@
+\section{Friction as Burden, Excess, and Observation}
+\label{sec:friction}
+
+Friction is often used as a synonym for inconvenience. That usage is too broad
+for measurement and too narrow for theory. In a complex system, the burden
+experienced along a trajectory can arise from at least five sources:
+intervention effort, dissipative loss, constraint conflict, coordination cost,
+and terminal failure or shortfall. Directional disagreement with an estimated
+flow may contribute to those sources, but it is not identical to their sum.
+Throughout Sections~\ref{sec:friction} and~\ref{sec:resonance},
+\(\varepsilon_{\mathrm{num}}>0\) denotes a preregistered numerical guard used
+only to prevent division by zero. It is not a fitted performance parameter,
+and sensitivity to its value must be reported.
+
+\subsection{Trajectory burden}
+
+Let \(\gamma:[t_0,t_1]\rightarrow\X\) be a trajectory generated under policy
+\(\pi\) and intervention \(u\). Define the task- and frame-conditioned burden
+functional
+\begin{align}
+\mathcal{J}_{f,\Task,\rho}[\gamma,u]
+=&
+\int_{t_0}^{t_1}
+\Bigl[
+\ell_{\mathrm{int}}(x,u,t)
++
+\ell_{\mathrm{diss}}(x,u,t)
++
+\ell_{\mathrm{constraint}}(x,\dot{x},t)
+\nonumber\\
+&\qquad\quad
++
+\ell_{\mathrm{coord}}(x,u,t)
++
+\ell_{\mathrm{stress}}(x,u,t)
+\Bigr]\,dt
++
+L_{\Task}\bigl(x(t_1)\bigr).
+\label{eq:burden}
+\end{align}
+Here \(\ell_{\mathrm{int}}\) measures corrective or control effort;
+\(\ell_{\mathrm{diss}}\) measures input that does not become declared useful
+work; \(\ell_{\mathrm{constraint}}\) measures approach to or violation of
+admissibility boundaries; \(\ell_{\mathrm{coord}}\) measures burden imposed by
+coupling, waiting, handoff, synchronization, or reconciliation; and
+\(\ell_{\mathrm{stress}}\) measures loading that consumes component health or
+headroom. The terminal loss \(L_{\Task}\) prevents a low-burden trajectory
+that simply abandons the task from appearing favorable.
+
+Equation~\eqref{eq:burden} is a continuous scalarizable template, not the
+universal or default empirical representation. Its terms require
+domain-specific operationalization and may not be additively commensurate.
+The primary empirical record should therefore retain the burden vector in
+Equation~\eqref{eq:vector-burden}. Equation~\eqref{eq:burden} is a permissible
+policy projection only when the units, normalization, and weighting policy are
+part of the declared task. Where a weighted sum would hide tradeoffs,
+comparisons should use partial orders or Pareto sets.
+
+For noncommensurate or discrete burdens, define instead
+\begin{equation}
+\vect{\mathcal{J}}_{f,\Task,\rho}[\gamma,u]
+=
+\left(
+\mathcal{J}_{\mathrm{int}},
+\mathcal{J}_{\mathrm{diss}},
+\mathcal{J}_{\mathrm{constraint}},
+\mathcal{J}_{\mathrm{coord}},
+\mathcal{J}_{\mathrm{stress}},
+L_{\Task}
+\right).
+\label{eq:vector-burden}
+\end{equation}
+This form is appropriate when, for example, a software transition changes a
+graph edge, crosses an approval boundary, consumes a retry budget, and imposes
+human coordination cost that cannot be converted defensibly into one common
+unit. For two candidate trajectories \(a\) and \(b\), Pareto dominance is
+\begin{equation}
+\vect{\mathcal{J}}^{(a)}
+\preceq_{\mathrm{P}}
+\vect{\mathcal{J}}^{(b)}
+\quad\Longleftrightarrow\quad
+\mathcal{J}^{(a)}_k
+\leq
+\mathcal{J}^{(b)}_k
+\ \forall k,
+\quad
+\mathcal{J}^{(a)}_j
+<
+\mathcal{J}^{(b)}_j
+\ \text{for at least one }j.
+\label{eq:pareto-burden}
+\end{equation}
+The nondominated candidates form the burden Pareto frontier. When the task
+requires strict priority among burdens, a lexicographic order
+\(\preceq_{\mathrm{lex}(\sigma,\vect{\epsilon})}\) may be declared through
+priority permutation \(\sigma\) and indifference tolerances
+\(\vect{\epsilon}\). Hard admissibility and stress limits are applied before
+either comparison. A weighted scalarization is permitted only when its units,
+normalization, and trade policy have been justified; it may rank eligible
+candidates but must not make a dominated or inadmissible trajectory appear
+preferable.
+
+\subsection{Intrinsic and extrinsic friction}
+
+Let \(\Gamma_{a\rightarrow b}^{f,\Task,\rho}\) be the set of trajectories and
+policies available from state region \(a\) to a task-adequate terminal region
+\(b\), under the observer frame, constraints, declared policy class
+\(\Pi_\rho\), and resource profile. In the scalarizable case, the conditional
+minimum burden is
+\begin{equation}
+\Fric_{\mathrm{int}}
+\bigl(
+a,b
+\given
+f,\Task,\rho
+\bigr)
+=
+\inf_{(\gamma,u)\in
+\Gamma_{a\rightarrow b}^{f,\Task,\rho}}
+\mathcal{J}_{f,\Task,\rho}[\gamma,u].
+\label{eq:intrinsic}
+\end{equation}
+
+\begin{definition}[Intrinsic friction]
+Intrinsic friction is the minimum burden required to complete the declared
+transition or task within the stated system boundary, observer frame, policy
+class, constraints, and resource profile.
+\end{definition}
+
+For vector-valued burden, the corresponding intrinsic object is not generally
+a single minimum. It is the nondominated set
+\begin{equation}
+\mathfrak{P}_{\mathrm{int}}
+=
+\operatorname{ND}_{\preceq_{\mathrm{P}}}
+\left\{
+\vect{\mathcal{J}}_{f,\Task,\rho}[\gamma,u]
+:
+(\gamma,u)\in
+\Gamma_{a\rightarrow b}^{f,\Task,\rho}
+\right\},
+\label{eq:intrinsic-frontier}
+\end{equation}
+with a lexicographic minimum used only when the task declares a priority order.
+
+For an observed trajectory \((\hat{\gamma},\hat{u})\), define
+\begin{equation}
+\Fric_{\mathrm{ext}}
+\bigl[
+\hat{\gamma},\hat{u}
+\given
+f,\Task,\rho
+\bigr]
+=
+\mathcal{J}_{f,\Task,\rho}[\hat{\gamma},\hat{u}]
+-
+\Fric_{\mathrm{int}}
+\bigl(
+a,b
+\given
+f,\Task,\rho
+\bigr).
+\label{eq:extrinsic}
+\end{equation}
+
+\begin{definition}[Extrinsic friction]
+Extrinsic friction is the excess burden of an observed or proposed trajectory
+above the conditional minimum burden for the declared task and accessible
+policy class. In empirical use it is reported as an estimate
+\(\widehat{\Fric}_{\mathrm{ext}}\) together with estimator uncertainty
+\(\Sigma_{\Fric_{\mathrm{ext}}}\), or with explicit lower and upper bounds
+when a covariance representation is not justified. For vector-valued burden,
+excess is evaluated relative to the estimated intrinsic Pareto frontier rather
+than subtracted from an arbitrary scalarized point.
+\end{definition}
+
+By construction, \(\Fric_{\mathrm{ext}}\geq 0\) when the infimum and observed
+burden are evaluated under the same assumptions. The definition has two
+important consequences. First, intrinsic does not mean metaphysically
+unavoidable. A new technology, observer frame, resource budget, or policy
+class can lower the minimum. Second, extrinsic friction is not directly
+observed unless the conditional minimum is known. In real systems it must be
+estimated through lower bounds, competing policies, counterfactual models, or
+best-observed frontiers. The paper's intuitive language should not obscure
+this identification problem.
+
+\subsubsection{Estimating the conditional minimum}
+
+No single estimator is appropriate across all domains. A best-observed policy
+or empirical Pareto frontier supplies an \emph{upper} bound on the unknown
+minimum because an unobserved policy may do better. Counterfactual simulation,
+model-predictive search, or policy optimization supplies another upper bound,
+conditional on model adequacy. A valid convex relaxation, dual program,
+admissible heuristic, queueing bound, or physically derived lower-bound
+surrogate can supply a \emph{lower} bound. The strongest practical estimate
+brackets the quantity:
+\begin{equation}
+\underline{\Fric}_{\mathrm{int}}
+\leq
+\Fric_{\mathrm{int}}
+\leq
+\overline{\Fric}_{\mathrm{int}}.
+\label{eq:intrinsic-bounds}
+\end{equation}
+
+\begin{proposition}[Bias of the best-observed estimator]
+Let \(\mathcal{D}_N\) be a finite set of observed feasible trajectories under
+the declared \((f,\Task,\rho,\Pi_\rho)\), and define
+\begin{equation}
+\widehat{\Fric}_{\mathrm{int}}^{\mathrm{obs}}
+=
+\min_{(\gamma,u)\in\mathcal{D}_N}
+\mathcal{J}_{f,\Task,\rho}[\gamma,u].
+\label{eq:best-observed-intrinsic}
+\end{equation}
+Then
+\(\Fric_{\mathrm{int}}\leq
+\widehat{\Fric}_{\mathrm{int}}^{\mathrm{obs}}\).
+Consequently, ignoring observation error,
+\(\widehat{\Fric}_{\mathrm{ext}}^{\mathrm{obs}}
+=
+\widehat{\mathcal{J}}
+-
+\widehat{\Fric}_{\mathrm{int}}^{\mathrm{obs}}\)
+is a lower-biased estimate of extrinsic friction.
+\end{proposition}
+
+\noindent The result follows because \(\mathcal{D}_N\) is a subset of the
+feasible comparison set. It formalizes the danger in treating ``best policy
+tried'' as ``intrinsic minimum'': unexplored policies can lower the minimum and
+increase the inferred avoidable burden. For vector burdens, the empirical
+Pareto frontier is an inner approximation of the observed attainable set, not
+proof that its points are nondominated in the full feasible set. Frontier
+expansion with additional policies is therefore evidence about estimator
+coverage, not a change in the theoretical definition.
+
+For observed-burden interval
+\([\underline{\mathcal{J}},\overline{\mathcal{J}}]\), the induced
+extrinsic-friction interval is
+\begin{equation}
+\Fric_{\mathrm{ext}}
+\in
+\left[
+\max\!\left\{
+0,\,
+\underline{\mathcal{J}}
+-
+\overline{\Fric}_{\mathrm{int}}
+\right\},
+\;
+\max\!\left\{
+0,\,
+\overline{\mathcal{J}}
+-
+\underline{\Fric}_{\mathrm{int}}
+\right\}
+\right].
+\label{eq:extrinsic-bounds}
+\end{equation}
+When probabilistic estimators are defensible, first-order propagation gives
+\begin{equation}
+\Sigma_{\Fric_{\mathrm{ext}}}
+\approx
+\Sigma_{\mathcal{J}}
++
+\Sigma_{\Fric_{\mathrm{int}}}
+-
+2\operatorname{Cov}
+\left(
+\mathcal{J},
+\widehat{\Fric}_{\mathrm{int}}
+\right).
+\label{eq:extrinsic-uncertainty}
+\end{equation}
+The covariance term matters because the same observations may inform both
+burden and the estimated frontier. If its identification is weak, interval or
+ensemble reporting is preferred to a falsely precise variance.
+
+For vector burdens, bounds are componentwise and the estimated frontier is
+reported with coverage or set uncertainty. Evaluation should measure frontier
+coverage, dominance misclassification, hypervolume error, and regret relative
+to an oracle where one is available. A point estimate of extrinsic friction
+without its estimator class, comparison set, and uncertainty object is
+incomplete.
+
+The cave analogy now has a precise role. The tunnel can impose a high
+conditional minimum path cost because the admissible set contains no shortcut.
+In the chamber, multiple trajectories may reach the same terminal region. A
+space-filling path accumulates excess burden relative to a shorter admissible
+crossing. Whether the shortest crossing has actually been found remains an
+empirical and computational question.
+
+\subsection{Directional misalignment as a diagnostic}
+
+When locally supported motion \(d_f\) and intended motion \(v\) are defined in
+a common tangent space with metric \(M(x)\), a directional-misalignment score
+can be written
+\begin{equation}
+\Fric_{\theta}(x,v)
+=
+1
+-
+\frac{
+\langle v,d_f\rangle_{M}
+}{
+\lVert v\rVert_{M}\lVert d_f\rVert_{M}
++\varepsilon_{\mathrm{num}}
+}.
+\label{eq:misalignment}
+\end{equation}
+The score is small when directions align and large when they oppose one
+another. The orthogonal component
+\begin{equation}
+\Fric_{\perp}(x,v)
+=
+\left\lVert
+v
+-
+\frac{\langle v,d_f\rangle_M}
+{\lVert d_f\rVert_M^2+\varepsilon_{\mathrm{num}}}
+d_f
+\right\rVert_M
+\end{equation}
+captures movement unsupported by the estimated flow.
+
+Neither quantity is a complete friction measure. Moving against endogenous
+motion may be necessary to prevent failure. Following endogenous motion may
+lead directly out of the viable region. A reliable controller can deliberately
+accept short-term misalignment to reduce total burden over the horizon.
+Directional scores are therefore diagnostics inside
+\(\mathcal{J}\), not substitutes for the task, safety, and terminal terms.
+
+\subsection{Toil as a human projection of extrinsic friction}
+
+Reliability engineers already possess a concrete name for one visible form of
+extrinsic friction: toil. Let \(h_i(t)\) denote human effort allocated to work
+item \(i\), and let the indicators \(r_i,a_i,\tau_i,n_i,s_i\in[0,1]\) represent
+the degree to which the item is repetitive, automatable, tactical,
+non-enduring, and scaling with service growth. A provisional toil measure is
+\begin{equation}
+\mathcal{T}_{\mathrm{toil}}
+=
+\int_{t_0}^{t_1}
+\sum_i
+h_i(t)\,
+r_i(t)\,
+a_i(t)\,
+\tau_i(t)\,
+n_i(t)\,
+s_i(t)\,dt.
+\label{eq:toil}
+\end{equation}
+This multiplicative form is intentionally strict: it is a theoretical construct
+filter, not the default estimator for noisy production telemetry. Work is not
+toil merely because it is manual or unpleasant. The equation's purpose is to
+make the classification criteria explicit.
+
+Production telemetry may require a relaxed estimator because noise or an
+unobserved factor can force the strict product to zero. Let
+\(\vect{z}_i=(r_i,a_i,\tau_i,n_i,s_i)\). A calibrated logistic model
+\begin{equation}
+p_i^{\mathrm{toil}}
+=
+\operatorname{logit}^{-1}
+\left(
+\beta_0+\vect{\beta}^{\top}\vect{z}_i
+\right)
+\label{eq:toil-relaxed}
+\end{equation}
+or an additive rubric with a hard classification threshold may estimate
+toil under noisy observation. In production studies, this calibrated
+probability or an equivalently validated rubric is the default empirical
+estimator. Such a relaxation is an instrument, not a redefinition: it must be
+validated against expert labels, report false positives and false negatives,
+and preserve the distinction between toil and necessary operational work.
+
+Let \(\Pi_{\mathrm{human}}\) project system burden onto human labor and
+attention. Then the conceptual relation is
+\begin{equation}
+\mathcal{T}_{\mathrm{toil}}
+\subseteq
+\Pi_{\mathrm{human}}
+\left(
+\Fric_{\mathrm{ext}}
+\right),
+\end{equation}
+where the subset symbol denotes construct scope rather than a numerical set
+identity. Some extrinsic friction appears as toil: recurring restarts,
+reconciliation, approval chasing, manual data repair, or repeated execution of
+a known runbook. Some appears elsewhere: contention, retries, excess
+replication, unnecessary serialization, schema conversion, opaque ownership,
+or latency imposed before a human ever touches the system.
+
+The practical implication is that toil is telemetry emitted by structural
+misalignment. Automating a toilful action may reduce its human projection
+while preserving the underlying extrinsic friction in machine form. A bot that
+restarts a failing job every morning can improve human sustainability and
+still return the platform to the same fragile basin. The intervention is useful
+but incomplete. The theory asks whether the dependency, interface, or control
+logic that makes the restart necessary can be changed without increasing
+intrinsic burden elsewhere.
+
+\subsection{When friction is informative}
+
+Resistance is not information by definition. Let \(\Theta_K\) denote uncertain
+structural parameters, including hidden coupling, boundary location, or
+pressure components. For candidate observation or intervention \(a\), define
+expected information gain
+\begin{equation}
+\operatorname{EIG}(a)
+=
+\E_{Y\sim p(Y\mid a)}
+\left[
+\KL\!\left(
+p(\Theta_K\mid Y,a)
+\;\Vert\;
+p(\Theta_K)
+\right)
+\right].
+\label{eq:eig}
+\end{equation}
+A friction event is informative when its observations discriminate among
+plausible models, reduce decision-relevant uncertainty, or reveal a boundary
+that changes the feasible policy set. Repeated paging from an already
+understood failure mode may have high burden and nearly zero information gain.
+Conversely, a small anomaly at an architectural seam may have high information
+value.
+
+The heuristic ``move toward friction'' can now be stated as a bounded
+experimental policy:
+\begin{equation}
+a^\star
+=
+\arg\max_{a\in\mathcal{A}_{\mathrm{probe}}}
+\left[
+\operatorname{EIG}(a)
+-
+\lambda C(a)
+-
+\eta\,\operatorname{Risk}(a)
+-
+\zeta\,\operatorname{Burden}_{\mathrm{human}}(a)
+\right],
+\label{eq:friction-policy}
+\end{equation}
+subject to hard safety and ethical constraints. The policy moves toward
+\emph{informative disagreement}, not maximum pain. It favors probes,
+instrumentation, canaries, shadow traffic, counterfactual replay, bounded
+fault injection, structured interviews, and other methods that expose geometry
+without imposing uncontrolled harm.
+
+\subsection{Friction maps and model revision}
+
+Observed friction events can be accumulated into an atlas
+\begin{equation}
+\mathfrak{F}_f
+=
+\left\{
+(R_i,\widehat{\mathcal{J}}_i,
+\widehat{\Fric}_{\mathrm{ext},i},
+\widehat{\operatorname{EIG}}_i,
+\Sigma_i,
+\mathcal{V}_i)
+\right\}_{i=1}^{N},
+\end{equation}
+where \(R_i\) is a region or event class, \(\Sigma_i\) records uncertainty, and
+\(\mathcal{V}_i\) records the evidence stage and validation history. The map is
+useful when it changes future action: repeated incidents update topology;
+failed deployments revise dependency models; saturation events refine safe
+boundaries; organizational handoff delays reveal authority or information
+constraints.
+
+The mistake is not encountering friction. The mistake is repeatedly paying
+for the same resistance while preserving a model that cannot explain it.

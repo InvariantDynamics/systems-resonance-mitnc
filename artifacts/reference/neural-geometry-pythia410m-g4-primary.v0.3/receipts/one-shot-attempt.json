@@ -1,0 +1,9 @@
+{
+  "attempt_started_at": "2026-08-01T23:49:06.916789Z",
+  "authorization_consumed": true,
+  "model_load_attempted_after_receipt": true,
+  "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+  "protocol_sha256": "dc720be716118976558c59f0ef6100f524759f51a2ed9bcbe12179d3421c7c32",
+  "retry_under_same_protocol_authorized": false,
+  "schema_version": "sno.system_resonance_g4_one_shot_attempt.v0.1"
+}

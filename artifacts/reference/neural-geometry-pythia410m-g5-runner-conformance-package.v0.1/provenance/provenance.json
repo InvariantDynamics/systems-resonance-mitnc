@@ -1,0 +1,13 @@
+{
+  "model_loaded": false,
+  "numpy": "2.4.5",
+  "producer_commit": "040047afc31911fddb907de8cc4bb1d3844b4e7b",
+  "protocol_id": "pythia410m-g5-fixed-map-localization-preregistration.v0.2",
+  "protocol_sha256": "a69a71395bc865876f60e3891117d74e739473443b6a836ffafaec4239e898ff",
+  "python": "3.12.13",
+  "replication_opened": false,
+  "schema_version": "sno.system_resonance_g5_runner_provenance.v0.1",
+  "scientific_execution_authorized": false,
+  "synthetic_conformance_only": true,
+  "torch": "2.12.0"
+}

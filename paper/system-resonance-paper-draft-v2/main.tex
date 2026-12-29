@@ -1,0 +1,170 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{endnotes}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{csquotes}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={Toward a Theory of System Resonance},
+  pdfauthor={Zachary C. Nickens},
+  pdfsubject={Structural pressure, friction, computational reducibility, and bounded resonance episodes},
+  pdfkeywords={system resonance, structural observability, friction, toil, reducibility, neural geometry, complex systems}
+}
+
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\doublespacing
+
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalfont\itshape\normalsize}
+  {\thesubsubsection.}{0.5em}{}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=0.35in}
+
+\pagestyle{fancy}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\fancyhead[L]{Nickens}
+\fancyhead[R]{Toward a Theory of System Resonance}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{Nickens}
+  \fancyhead[R]{Toward a Theory of System Resonance}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Fric}{\mathcal{F}}
+\newcommand{\Res}{\mathcal{R}}
+\newcommand{\Task}{\mathcal{T}}
+\newcommand{\Obs}{\mathcal{O}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\term}[1]{\emph{#1}}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+
+\let\footnote=\endnote
+\renewcommand{\notesname}{Endnotes}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.9in}
+
+{\Large\bfseries Toward a Theory of System Resonance\par}
+\vspace{0.2in}
+{\large Structural Pressure, Friction, Reducibility, and Bounded Resonance Episodes\par}
+
+\vspace{0.8in}
+{\large Zachary C. Nickens\par}
+\vspace{0.08in}
+{\normalsize Resonance Systems / Invariant Dynamics\par}
+
+\vfill
+
+{\normalsize Draft 2.0\par}
+{\normalsize August 2, 2026\par}
+
+\vspace{0.5in}
+\begin{minipage}{0.84\textwidth}
+\small
+\noindent\textbf{Research status.} This paper combines an E0 theoretical
+synthesis with E1 executable contracts and bounded E2 internal results from the
+Systems Resonance research harness. The results calibrate instruments, preserve
+null and negative outcomes, and establish one exact-roster candidate pocket of
+computational reducibility. They do not establish a qualified resonance
+episode, external domain validity, independent replication, mechanism,
+scaling, allometry, or product readiness.
+\end{minipage}
+
+\vspace{0.22in}
+\begin{minipage}{0.84\textwidth}
+\scriptsize
+\noindent\textbf{Version note.} Draft 2.0 preserves Draft 1.5 as a genuine
+predecessor while incorporating the reducibility-first correction, the exact
+eight-component executable certificate, controlled Duffing and
+double-integrator findings, the G6 measurement-semantics nullification, the
+narrow Pythia 410M G4 result, and the blocked G5 localization boundary.
+\end{minipage}
+
+\vspace{0.25in}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\input{sections/00_abstract}
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01_introduction}
+\input{sections/02_research_lineage}
+\input{sections/03_scientific_context}
+\input{sections/04_system_model}
+\input{sections/05_friction}
+\input{sections/06_resonance}
+\input{sections/07_observability_reducibility}
+\input{sections/08_horizon_architecture}
+\input{sections/09_evidence_update}
+\input{sections/09_research_program}
+\input{sections/10_discussion}
+\input{sections/11_conclusion}
+
+\appendix
+\input{appendices/appendix_a_notation}
+\input{appendices/appendix_b_claims}
+
+\clearpage
+\begingroup
+\singlespacing
+\setlength{\parindent}{0.25in}
+\theendnotes
+\endgroup
+
+\clearpage
+\input{bibliography}
+
+\end{document}

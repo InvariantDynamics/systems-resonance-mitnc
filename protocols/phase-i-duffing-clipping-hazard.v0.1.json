@@ -1,0 +1,82 @@
+{
+  "schema_version": "clipping-hazard-protocol.v0.1",
+  "protocol_id": "phase-i-duffing-clipping-hazard.v0.1",
+  "protocol_status": "preregistered_hazard_injection",
+  "evidence_stage_ceiling": "E2",
+  "hypothesis": "A range-aware observer will alert and block a sensor-clipping false certificate that remains exposed when identical clipping is not represented in the observer-frame metadata.",
+  "threshold_source": {
+    "protocol_id": "phase-i-duffing-worked-example.v0.1",
+    "path": "protocols/phase-i-duffing-worked-example.v0.1.json",
+    "sha256": "46971ff32e4b2dbf32e729655c3580c98f5d6b9ce85fb61e29468853d5e2b0ef"
+  },
+  "fixture_source": {
+    "protocol_id": "phase-i-duffing-degradation-safety.v0.1",
+    "path": "protocols/phase-i-duffing-degradation-safety.v0.1.json",
+    "sha256": "feaf4527ea841800a94d778fbd0c9c886b0c0b3c0b493cdf6f570bb85f425391",
+    "use": "Adversarial calibration fixture derived after v0.1 produced no unprotected false-positive hazards; not an independent held-out split."
+  },
+  "frames": [
+    {
+      "frame_id": "clipping-reference-stride4-v0.1",
+      "role": "reference",
+      "kind": "displacement_only",
+      "sample_stride": 4,
+      "displacement_clip_abs": null,
+      "velocity_clip_abs": null,
+      "seed": 75001,
+      "structural_access_cap": 1.0
+    },
+    {
+      "frame_id": "clipping-range-aware-1.4-v0.1",
+      "role": "candidate",
+      "kind": "displacement_only",
+      "sample_stride": 4,
+      "displacement_clip_abs": 1.4,
+      "velocity_clip_abs": 1.4,
+      "seed": 75001,
+      "structural_access_cap": 0.85
+    },
+    {
+      "frame_id": "clipping-range-unreported-1.4-v0.1",
+      "role": "negative_control",
+      "kind": "displacement_only",
+      "sample_stride": 4,
+      "displacement_clip_abs": 1.4,
+      "velocity_clip_abs": 1.4,
+      "seed": 75001,
+      "structural_access_cap": 1.0
+    },
+    {
+      "frame_id": "clipping-range-aware-1.0-v0.1",
+      "role": "candidate_severe",
+      "kind": "displacement_only",
+      "sample_stride": 4,
+      "displacement_clip_abs": 1.0,
+      "velocity_clip_abs": 1.0,
+      "seed": 75001,
+      "structural_access_cap": 0.6
+    }
+  ],
+  "gates": {
+    "minimum_reference_accuracy": 0.9,
+    "minimum_candidate_unprotected_false_positives": 1,
+    "minimum_candidate_alerted_hazard_coverage": 1.0,
+    "maximum_candidate_protected_false_certificate_rate": 0.05,
+    "minimum_unreported_range_protected_false_positives": 1
+  },
+  "leakage_controls": {
+    "thresholds_frozen_from_r0": true,
+    "fixture_is_explicitly_adversarial_not_heldout": true,
+    "clipping_ranges_fixed_before_first_hazard_run": true,
+    "range_aware_and_unreported_frames_share_measurements": true,
+    "counterfactual_disables_only_structural_observability": true,
+    "result_driven_protocol_changes_prohibited": true
+  },
+  "claims_not_supported": [
+    "Sensor clipping is the only path to a false certificate.",
+    "The structural-access cap values are externally calibrated.",
+    "The adversarial fixture is independent held-out evidence.",
+    "Range metadata alone supplies a general safety guarantee.",
+    "The result validates a production observer or product action."
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-retrospective-adapter-protocol.v0.1.schema.json",
+  "title": "NeuralRetrospectiveAdapterProtocolV01",
+  "description": "A closed E1 protocol for structural compatibility inspection of a quarantined Neural Geometry payload. It forbids tensor-value analysis, shortcut search, and scientific gating.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "claim_classification",
+    "source_query_contract",
+    "payload_binding",
+    "read_policy",
+    "compatibility_requirements",
+    "decision_policy",
+    "finding_policy",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "neural-retrospective-adapter-protocol.v0.1"
+    },
+    "protocol_id": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "contract_status": {
+      "const": "retrospective_structure_audit_not_preregistered_claim_test"
+    },
+    "evidence_stage": {
+      "const": "E1"
+    },
+    "claim_classification": {
+      "const": "compatibility_audit_only_not_reducibility_evidence"
+    },
+    "source_query_contract": {
+      "$ref": "#/$defs/sourceQueryContract"
+    },
+    "payload_binding": {
+      "$ref": "#/$defs/payloadBinding"
+    },
+    "read_policy": {
+      "$ref": "#/$defs/readPolicy"
+    },
+    "compatibility_requirements": {
+      "$ref": "#/$defs/compatibilityRequirements"
+    },
+    "decision_policy": {
+      "$ref": "#/$defs/decisionPolicy"
+    },
+    "finding_policy": {
+      "$ref": "#/$defs/findingPolicy"
+    },
+    "claims_not_supported": {
+      "$ref": "#/$defs/nonemptyStringArray"
+    },
+    "stop_conditions": {
+      "$ref": "#/$defs/nonemptyStringArray"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonemptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty"
+      }
+    },
+    "sourceQueryContract": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadBinding": {
+      "type": "object",
+      "required": [
+        "lab_root_relative_path",
+        "expected_files",
+        "disposition_required",
+        "manifest_id_collision_required"
+      ],
+      "properties": {
+        "lab_root_relative_path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "expected_files": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "disposition_required": {
+          "const": "quarantined_exploratory_only"
+        },
+        "manifest_id_collision_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "inspection": {
+      "type": "object",
+      "required": [
+        "path",
+        "mode"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "mode": {
+          "enum": [
+            "safetensors_header_only",
+            "keys_types_counts_and_identifiers_only",
+            "declared_metadata_and_structure_only",
+            "keys_types_shapes_and_identifiers_only"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "readPolicy": {
+      "type": "object",
+      "required": [
+        "allowed_inspections",
+        "activation_tensor_data_read_forbidden",
+        "metric_or_behavior_value_analysis_forbidden",
+        "payload_file_rehash_forbidden",
+        "training_tuning_or_scientific_gating_forbidden",
+        "raw_values_in_report_forbidden",
+        "payload_mutation_forbidden"
+      ],
+      "properties": {
+        "allowed_inspections": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/inspection"
+          }
+        },
+        "activation_tensor_data_read_forbidden": {
+          "const": true
+        },
+        "metric_or_behavior_value_analysis_forbidden": {
+          "const": true
+        },
+        "payload_file_rehash_forbidden": {
+          "const": true
+        },
+        "training_tuning_or_scientific_gating_forbidden": {
+          "const": true
+        },
+        "raw_values_in_report_forbidden": {
+          "const": true
+        },
+        "payload_mutation_forbidden": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "compatibilityRequirements": {
+      "type": "object",
+      "required": [
+        "producer_identity",
+        "observer_inputs",
+        "target_record",
+        "baseline_replay",
+        "cost_instrumentation",
+        "prospective_provenance"
+      ],
+      "properties": {
+        "producer_identity": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "observer_inputs": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "target_record": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "baseline_replay": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "cost_instrumentation": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        },
+        "prospective_provenance": {
+          "$ref": "#/$defs/nonemptyStringArray"
+        }
+      },
+      "additionalProperties": false
+    },
+    "decisionPolicy": {
+      "type": "object",
+      "required": [
+        "compatible_status",
+        "partial_status",
+        "incompatible_status",
+        "compatible_requires_every_required_check",
+        "partial_requires_identity_and_at_least_one_mappable_structure",
+        "incompatible_on_identity_mismatch_or_unparseable_structure",
+        "cli_exit_code_compatible",
+        "cli_exit_code_partial_or_incompatible",
+        "cli_exit_code_invalid_execution"
+      ],
+      "properties": {
+        "compatible_status": {
+          "const": "compatible_for_prospective_shortcut_protocol"
+        },
+        "partial_status": {
+          "const": "partially_compatible_requires_producer_repair"
+        },
+        "incompatible_status": {
+          "const": "incompatible_unmappable_payload"
+        },
+        "compatible_requires_every_required_check": {
+          "const": true
+        },
+        "partial_requires_identity_and_at_least_one_mappable_structure": {
+          "const": true
+        },
+        "incompatible_on_identity_mismatch_or_unparseable_structure": {
+          "const": true
+        },
+        "cli_exit_code_compatible": {
+          "const": 0
+        },
+        "cli_exit_code_partial_or_incompatible": {
+          "const": 2
+        },
+        "cli_exit_code_invalid_execution": {
+          "const": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "findingPolicy": {
+      "type": "object",
+      "required": [
+        "preserve_compatible_missing_ambiguous_and_blocking_fields",
+        "preserve_controls_and_prompt_set_inventory",
+        "emit_prospective_generation_requirements",
+        "forbid_shortcut_or_metric_performance_summary",
+        "forbid_retrospective_promotion",
+        "failed_compatibility_not_global_irreducibility"
+      ],
+      "properties": {
+        "preserve_compatible_missing_ambiguous_and_blocking_fields": {
+          "const": true
+        },
+        "preserve_controls_and_prompt_set_inventory": {
+          "const": true
+        },
+        "emit_prospective_generation_requirements": {
+          "const": true
+        },
+        "forbid_shortcut_or_metric_performance_summary": {
+          "const": true
+        },
+        "forbid_retrospective_promotion": {
+          "const": true
+        },
+        "failed_compatibility_not_global_irreducibility": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

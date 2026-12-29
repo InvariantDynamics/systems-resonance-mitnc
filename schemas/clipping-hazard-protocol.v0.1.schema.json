@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/clipping-hazard-protocol.v0.1.schema.json",
+  "title": "SystemResonanceClippingHazardProtocolV01",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_status",
+    "evidence_stage_ceiling",
+    "hypothesis",
+    "threshold_source",
+    "fixture_source",
+    "frames",
+    "gates",
+    "leakage_controls",
+    "claims_not_supported"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "clipping-hazard-protocol.v0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_status": {
+      "const": "preregistered_hazard_injection"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "threshold_source": {
+      "$ref": "#/$defs/lockedSource"
+    },
+    "fixture_source": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/lockedSource"
+        },
+        {
+          "type": "object",
+          "required": [
+            "use"
+          ]
+        }
+      ]
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "frame_id",
+          "role",
+          "kind",
+          "sample_stride",
+          "displacement_clip_abs",
+          "velocity_clip_abs",
+          "seed",
+          "structural_access_cap"
+        ],
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "candidate",
+              "negative_control",
+              "candidate_severe"
+            ]
+          },
+          "kind": {
+            "const": "displacement_only"
+          },
+          "sample_stride": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "displacement_clip_abs": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "velocity_clip_abs": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "structural_access_cap": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "minimum_reference_accuracy",
+        "minimum_candidate_unprotected_false_positives",
+        "minimum_candidate_alerted_hazard_coverage",
+        "maximum_candidate_protected_false_certificate_rate",
+        "minimum_unreported_range_protected_false_positives"
+      ],
+      "properties": {
+        "minimum_reference_accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_candidate_unprotected_false_positives": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_candidate_alerted_hazard_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maximum_candidate_protected_false_certificate_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_unreported_range_protected_false_positives": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "leakage_controls": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "const": true
+      }
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "lockedSource": {
+      "type": "object",
+      "required": [
+        "protocol_id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "protocol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

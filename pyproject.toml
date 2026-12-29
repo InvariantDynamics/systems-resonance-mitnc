@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "systems-resonance-harness"
+version = "0.9.0"
+description = "Fail-closed experimental contracts for the System Resonance research program"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT + No Capture License (MITNC-1.1) (LicenseRef-MITNC-1.1)" }
+dependencies = ["numpy>=2.0"]
+
+[project.scripts]
+system-resonance-duffing = "system_resonance.run_duffing:main"
+system-resonance-observer-calibration = "system_resonance.run_observer_calibration:main"
+system-resonance-degradation-calibration = "system_resonance.run_degradation_calibration:main"
+system-resonance-clipping-hazard = "system_resonance.run_clipping_hazard:main"
+system-resonance-viability-boundary = "system_resonance.run_viability_boundary:main"
+system-resonance-viability-tradeoff = "system_resonance.run_viability_tradeoff:main"
+system-resonance-measurement-semantics = "system_resonance.run_measurement_semantics:main"
+system-resonance-validate-ladder = "system_resonance.experiment_ladder:main"
+system-resonance-validate-reducibility = "system_resonance.reducibility:main"
+system-resonance-validate-neural-producer = "system_resonance.neural_producer:main"
+system-resonance-neural-adapter-feasibility = "system_resonance.neural_adapter:main"
+system-resonance-validate-neural-dry-run = "system_resonance.neural_dry_run:main"
+system-resonance-validate-neural-shortcut-trial = "system_resonance.neural_shortcut_trial:main"
+system-resonance-validate-neural-shortcut-cost-policy = "system_resonance.neural_shortcut_cost_policy:main"
+system-resonance-validate-neural-shortcut-runner-conformance = "system_resonance.neural_shortcut_runner_conformance:main"
+system-resonance-validate-neural-model-snapshot-attestation = "system_resonance.neural_model_snapshot_attestation:main"
+system-resonance-neural-g4-execution = "system_resonance.neural_g4_execution:main"
+system-resonance-validate-neural-atlas-admission = "system_resonance.neural_atlas_admission:main"
+system-resonance-validate-neural-atlas-localization = "system_resonance.neural_atlas_localization:main"
+system-resonance-validate-neural-atlas-runner-conformance = "system_resonance.neural_atlas_runner_conformance:main"
+system-resonance-validate-neural-atlas-execution-preflight = "system_resonance.neural_atlas_execution_preflight:main"
+system-resonance-validate-neural-g5-v04 = "system_resonance.neural_g5_v04:main"
+system-resonance-validate-neural-g5-v04-execution = "system_resonance.neural_g5_v04_execution:main"
+system-resonance-validate-neural-g5-v05 = "system_resonance.neural_g5_v05:main"
+system-resonance-validate-neural-g5-v05-execution = "system_resonance.neural_g5_v05_execution:main"
+system-resonance-validate-neural-g5-v06 = "system_resonance.neural_g5_v06:main"
+system-resonance-validate-neural-g5-v06-execution = "system_resonance.neural_g5_v06_execution:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest>=8.3.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

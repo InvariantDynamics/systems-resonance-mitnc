@@ -1,0 +1,153 @@
+{
+  "schema_version": "neural-model-snapshot-attestation.v0.1",
+  "contract_id": "pythia410m-g4-model-snapshot-attestation.v0.1",
+  "contract_status": "preregistered_read_only_attestation",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E1",
+  "claim_classification": "model_snapshot_byte_identity_and_provenance_only_not_model_behavior_or_reducibility_evidence",
+  "protocol_bindings": {
+    "base_trial": {
+      "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1",
+      "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json",
+      "sha256": "2837030ea13db855a9e855334738ca5e26b64f68f96a05a246cc0b4d103d8990"
+    },
+    "cost_policy": {
+      "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.2",
+      "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.2.json",
+      "sha256": "6ce7b7560065b71aaf1e59c7b9f947eb633ba1ec51a9a2c0f7978f687348aa45"
+    },
+    "runner_conformance": {
+      "protocol_id": "pythia410m-g4-affine-ridge-runner-conformance.v0.1",
+      "path": "protocols/neural-geometry-pythia410m-g4-runner-conformance.v0.1.json",
+      "sha256": "8677041f52095cbe40d58be09da822168d43f6fbd9f0f89c663ba9ce7b49fd41"
+    }
+  },
+  "snapshot_identity": {
+    "provider": "huggingface_hub",
+    "repo_type": "model",
+    "repo_id": "EleutherAI/pythia-410m-deduped",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "cache_repo_directory": "models--EleutherAI--pythia-410m-deduped",
+    "exact_files": [
+      {
+        "path": ".gitattributes",
+        "role": "repository_metadata"
+      },
+      {
+        "path": "README.md",
+        "role": "model_card"
+      },
+      {
+        "path": "config.json",
+        "role": "model_configuration"
+      },
+      {
+        "path": "model.safetensors",
+        "role": "model_weights_safetensors"
+      },
+      {
+        "path": "pytorch_model.bin",
+        "role": "model_weights_pytorch"
+      },
+      {
+        "path": "special_tokens_map.json",
+        "role": "tokenizer_special_tokens"
+      },
+      {
+        "path": "tokenizer.json",
+        "role": "tokenizer_definition"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "role": "tokenizer_configuration"
+      }
+    ]
+  },
+  "attestation_boundary": {
+    "cached_snapshot_byte_reads_authorized": true,
+    "network_metadata_verification_authorized": true,
+    "model_load_authorized": false,
+    "weight_deserialization_authorized": false,
+    "tokenizer_instantiation_authorized": false,
+    "inference_authorized": false,
+    "g4_record_generation_authorized": false,
+    "shortcut_training_authorized": false,
+    "primary_or_replication_access_authorized": false
+  },
+  "official_verification_contract": {
+    "verifier": "huggingface_hub_cli",
+    "command": "hf cache verify",
+    "output_format": "json",
+    "fail_on_missing_files": true,
+    "fail_on_extra_files": true,
+    "expected_checked_file_count": 8,
+    "rerun_by_independent_consumer": true
+  },
+  "integrity_contract": {
+    "hash_algorithm": "sha256",
+    "snapshot_file_set_must_be_exact": true,
+    "snapshot_entries_must_be_cache_symlinks": true,
+    "symlink_targets_must_resolve_beneath_blobs_directory": true,
+    "every_resolved_blob_must_be_a_regular_file": true,
+    "every_file_is_stream_hashed": true,
+    "before_and_after_file_identity_must_match": true,
+    "sixty_four_hex_blob_ids_must_equal_content_sha256": true,
+    "package_file_set_must_be_exact": true,
+    "package_symlinks_forbidden": true,
+    "manifest_written_last": true,
+    "atomic_publish_required": true
+  },
+  "implementation_contract": {
+    "producer_path": "src/neural_geometry/system_resonance_model_snapshot_attestation.py",
+    "consumer_path": "src/system_resonance/neural_model_snapshot_attestation.py"
+  },
+  "package_contract": {
+    "artifacts": {
+      "snapshot_attestation": "snapshot/attestation.json",
+      "official_verification": "verification/huggingface_cache_verify.json",
+      "checks": "conformance/checks.json",
+      "telemetry": "operations/telemetry.json"
+    },
+    "manifest_path": "package_manifest.json",
+    "required_check_ids": [
+      "protocol-bindings",
+      "exact-snapshot-roster",
+      "cache-symlink-containment",
+      "complete-streaming-sha256",
+      "stable-file-identity",
+      "lfs-content-address-match",
+      "official-hub-verification",
+      "exact-complete-package",
+      "no-model-deserialization",
+      "no-g4-data-access",
+      "telemetry-separation"
+    ]
+  },
+  "execution_readiness": {
+    "model_snapshot_byte_attestation_authorized": true,
+    "g4_execution_authorized": false,
+    "remaining_blockers_after_valid_attestation": [
+      "merge clean producer and consumer source commits",
+      "freeze a new execution-binding protocol version to the merged commits and reviewed attestation receipt",
+      "obtain explicit one-shot authorization before model load or prospective record generation",
+      "adjudicate all twenty-four independent lineage records before using the byproduct cost profile"
+    ]
+  },
+  "claims_not_supported": [
+    "the model is correct, safe, capable, or behaviorally equivalent to another snapshot",
+    "a neural shortcut exists",
+    "a pocket of computational reducibility exists",
+    "a resonance episode exists",
+    "the result transfers to another model, dataset, graph, task, or observer frame",
+    "the result scales or follows an allometric law"
+  ],
+  "stop_conditions": [
+    "the Hub verifier fails or reports a different repo, revision, roster, or checked-file count",
+    "the local snapshot file roster is missing, extra, nested, or non-symlinked",
+    "a cache symlink resolves outside the declared blobs directory",
+    "a blob changes identity while being hashed",
+    "a sixty-four-character LFS blob identifier differs from its content SHA-256",
+    "the output directory already exists or is inside either repository",
+    "the package is incomplete, contains symlinks, or fails producer or independent-consumer validation"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "system-resonance-model-snapshot-attestation-reference.v0.1",
+  "reference_id": "neural-geometry-pythia410m-model-snapshot-attestation.v0.1",
+  "canonical_reference": true,
+  "claim_classification": "e1_model_snapshot_byte_identity_and_provenance_only_not_model_behavior_or_reducibility_evidence",
+  "evidence_stage": "E1",
+  "contract": {
+    "id": "pythia410m-g4-model-snapshot-attestation.v0.1",
+    "sha256": "3ca6bc4f9e411a943704d6547352f31c6a2e0c1b8bca702400f19687d8252f5a"
+  },
+  "package": {
+    "id": "model-snapshot-attestation-fb5f29c5-04de-412a-a12a-87b37c02e6fb",
+    "manifest_sha256": "050468e3d0b578546ab4b6d76ea4592a6b99391f8e57c3f1e643386d50ff8fcc",
+    "outside_git": true,
+    "absolute_path_persisted": false,
+    "complete": true,
+    "atomic_publish": true
+  },
+  "model": {
+    "provider": "huggingface_hub",
+    "repo_id": "EleutherAI/pythia-410m-deduped",
+    "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "exact_file_count": 8,
+    "total_size_bytes": 1824952788,
+    "roster_sha256": "fa8c66ea2acf93e845c5d1e99fde95aa0f5c0bd6ee3be81f322d7a7c6f40a84c",
+    "snapshot_attestation_sha256": "915dd28049385d457d8c5a78356af051ce2016b97b869d67001027fdd036d1fd",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "role": "repository_metadata",
+        "size_bytes": 1477,
+        "sha256": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6",
+        "blob_id": "c7d9f3332a950355d5a77d85000f05e6f45435ea"
+      },
+      {
+        "path": "README.md",
+        "role": "model_card",
+        "size_bytes": 25224,
+        "sha256": "9cb2b4f6c708599b7ef13ab397afd6bce34ddbc95201810cc2c826c964f1dceb",
+        "blob_id": "e5b8ac8b1d4fe74a360491bc01d160727a33c73d"
+      },
+      {
+        "path": "config.json",
+        "role": "model_configuration",
+        "size_bytes": 570,
+        "sha256": "d4c11e84a59c8af4d88446bba53b718f7aef740daa070ded08fd6a9a3aca4fc6",
+        "blob_id": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f"
+      },
+      {
+        "path": "model.safetensors",
+        "role": "model_weights_safetensors",
+        "size_bytes": 911373632,
+        "sha256": "e7ae132489f63d5d86009a8178a75c7d5d195410d067fca01a3160623e370fae",
+        "blob_id": "e7ae132489f63d5d86009a8178a75c7d5d195410d067fca01a3160623e370fae"
+      },
+      {
+        "path": "pytorch_model.bin",
+        "role": "model_weights_pytorch",
+        "size_bytes": 911449213,
+        "sha256": "8b8f211c55958bf39c52d8a5db2b208481beddc09673d614d2d9059a882d3e11",
+        "blob_id": "8b8f211c55958bf39c52d8a5db2b208481beddc09673d614d2d9059a882d3e11"
+      },
+      {
+        "path": "special_tokens_map.json",
+        "role": "tokenizer_special_tokens",
+        "size_bytes": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "blob_id": "0204ed10c186a4c7c68f55dff8f26087a45898d6"
+      },
+      {
+        "path": "tokenizer.json",
+        "role": "tokenizer_definition",
+        "size_bytes": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "blob_id": "f74dfbfab8f97770a87769c739fb080c21c8bacc"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "role": "tokenizer_configuration",
+        "size_bytes": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+        "blob_id": "f1860edb10f80bcaf7b023fce47c68a23b724c23"
+      }
+    ]
+  },
+  "official_verification": {
+    "verifier": "huggingface_hub_cli",
+    "producer_version": "1.15.0",
+    "independent_consumer_versions_observed": [
+      "1.14.0",
+      "1.15.0"
+    ],
+    "checked_file_count": 8,
+    "fail_on_missing_files": true,
+    "fail_on_extra_files": true,
+    "receipt_sha256": "f11c93a54d4bcd13265b0a913b869ce03e62d1612e554a27f4467ee4896cc393"
+  },
+  "implementation": {
+    "producer_source_sha256": "76b66ee09f29a841f81df6423aaea383ec67ddfd80ed842e9919caf7406d8fc2",
+    "consumer_source_sha256": "fbbe690220ebb80070c5db0e8a46922744cd1e2e98afef59be7458d742411f24"
+  },
+  "operation_boundary": {
+    "model_loaded": false,
+    "weights_deserialized": false,
+    "tokenizer_instantiated": false,
+    "inference_executed": false,
+    "g4_records_accessed_or_generated": false,
+    "g4_execution_authorized": false
+  },
+  "retained_findings": [
+    "The exact eight-file Hub roster was present with no missing or extra files.",
+    "Both LFS weight blobs matched their SHA-256 content addresses.",
+    "All eight resolved cache blobs were independently stream-hashed and remained stable during both producer and consumer inspection.",
+    "The first cross-environment consumer replay failed closed because producer and consumer hf CLI versions differed; semantic receipt comparison was repaired while both versions remain reported."
+  ],
+  "supported_claim": "The exact cached EleutherAI/pythia-410m-deduped revision is bound to a complete eight-file byte manifest that passed official Hub verification plus producer and independent-consumer streaming rehash.",
+  "claims_not_supported": [
+    "The snapshot has any particular behavioral, safety, or capability property.",
+    "A neural shortcut or pocket of computational reducibility exists.",
+    "A resonance episode exists.",
+    "G4 execution is authorized.",
+    "The result transfers, scales, or follows an allometric law."
+  ],
+  "next_stage": "merge_clean_sources_then_preregister_new_g4_execution_binding"
+}

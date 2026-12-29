@@ -1,0 +1,24 @@
+{
+  "entry_id": "synthetic-pocket-001",
+  "trial_id": "synthetic-shortcut-trial-001",
+  "system_id": "synthetic-layer-trajectory-001",
+  "frame_id": "full-state-projection-v0.1",
+  "query_id": "predict-next-layer-region-v0.1",
+  "region_spec": {
+    "layer_start": 4,
+    "layer_end": 12,
+    "sample_ids": [
+      "fixture-a",
+      "fixture-b"
+    ]
+  },
+  "horizon": 8,
+  "tolerance": 0.05,
+  "error_metric": "normalized_l2",
+  "cost_unit": "normalized_compute_units",
+  "shortcut_gain_log": 1.2,
+  "coverage": 0.9,
+  "claim_status": "supported_reducibility",
+  "validity_scope": "Synthetic contract fixture over two declared samples and layers 4 through 12 only.",
+  "evidence_artifact": "fixture://synthetic-shortcut-trial-001"
+}

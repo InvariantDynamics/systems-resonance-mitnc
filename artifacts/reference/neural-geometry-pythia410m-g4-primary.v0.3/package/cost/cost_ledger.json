@@ -1,0 +1,67 @@
+{
+  "both_profiles_reported": true,
+  "byproduct_profile_available": false,
+  "claim_classification": "profile_conditioned_exact_roster_cost_result",
+  "cold_start_profile_passed": true,
+  "component_rows": [
+    {
+      "component": "training_and_calibration_target_generation",
+      "flop_estimate": 3524386344960.0
+    },
+    {
+      "component": "training_and_calibration_frame_construction",
+      "flop_estimate": 689152.0
+    },
+    {
+      "component": "five_ridge_fits",
+      "flop_estimate": 8166.666666666668
+    },
+    {
+      "component": "five_penalty_calibration_inference",
+      "flop_estimate": 1800
+    },
+    {
+      "component": "six_primary_frame_constructions",
+      "flop_estimate": 143360.0
+    },
+    {
+      "component": "six_selected_ridge_inferences",
+      "flop_estimate": 240
+    },
+    {
+      "component": "six_primary_direct_baselines",
+      "flop_estimate": 537819549696.0
+    }
+  ],
+  "estimator_version": "g4_affine_ridge_and_g3r_transformer_components.v0.1",
+  "primary_unit": "flop_estimate",
+  "profiles_blended": false,
+  "resource_profiles": [
+    {
+      "baseline_flop_estimate": 5378195496960.0,
+      "break_even_query_count": 39.31863005459756,
+      "claim_status": "candidate_reducibility_cold_start_recurring_60",
+      "eligibility_status": "eligible",
+      "predictive_shortcut_required": true,
+      "profile_gate_passed": true,
+      "profile_id": "cold_start_fully_burdened_recurring_60",
+      "query_count": 60,
+      "shortcut_flop_estimate": 3524388480078.6665,
+      "shortcut_gain": 0.4226459680384159
+    },
+    {
+      "baseline_flop_estimate": 537819549696.0,
+      "break_even_query_count": null,
+      "claim_status": "byproduct_profile_ineligible",
+      "eligibility_status": "unavailable_g4_requested_generation",
+      "predictive_shortcut_required": true,
+      "profile_gate_passed": false,
+      "profile_id": "independent_upstream_byproduct_incremental_6",
+      "query_count": 6,
+      "shortcut_flop_estimate": null,
+      "shortcut_gain": null
+    }
+  ],
+  "schema_version": "sno.system_resonance_g4_cost_ledger.v0.1",
+  "wall_time_memory_io_storage_combined_with_flops": false
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/degradation-safety-protocol.v0.1.schema.json",
+  "title": "SystemResonanceDegradationSafetyProtocolV01",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_status",
+    "evidence_stage_ceiling",
+    "hypothesis",
+    "threshold_source",
+    "prior_split_registry",
+    "system",
+    "task",
+    "observer_frame",
+    "resource_profile",
+    "disturbance_family",
+    "simulation",
+    "sweep",
+    "frames",
+    "gates",
+    "leakage_controls",
+    "claims_not_supported"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "degradation-safety-protocol.v0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_status": {
+      "const": "preregistered_degradation_safety"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "threshold_source": {
+      "type": "object",
+      "required": [
+        "protocol_id",
+        "path",
+        "sha256"
+      ]
+    },
+    "prior_split_registry": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "protocol_id",
+          "path",
+          "sha256"
+        ]
+      }
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "family",
+        "damping"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "description"
+      ]
+    },
+    "observer_frame": {
+      "type": "object",
+      "required": [
+        "frame_id",
+        "kind",
+        "role"
+      ]
+    },
+    "resource_profile": {
+      "type": "object",
+      "required": [
+        "resource_profile_id"
+      ]
+    },
+    "disturbance_family": {
+      "type": "object",
+      "required": [
+        "disturbance_family_id",
+        "state_perturbations"
+      ]
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "dt",
+        "convergence_refinement",
+        "total_cycles",
+        "measurement_cycles",
+        "recovery_cycles"
+      ]
+    },
+    "sweep": {
+      "type": "object",
+      "required": [
+        "forcing_amplitudes",
+        "forcing_frequencies",
+        "split_role"
+      ]
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "frame_id",
+          "role",
+          "family",
+          "severity",
+          "kind",
+          "sample_stride",
+          "delay_samples",
+          "delay_seconds",
+          "displacement_noise_std",
+          "time_permutation",
+          "seed",
+          "structural_access_cap"
+        ],
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "degradation",
+              "negative_control"
+            ]
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "full_state",
+              "displacement_only"
+            ]
+          },
+          "sample_stride": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "delay_samples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "delay_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "displacement_noise_std": {
+            "type": "number",
+            "minimum": 0
+          },
+          "time_permutation": {
+            "type": "boolean"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "structural_access_cap": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "damping_interval": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "minimum_reference_accuracy",
+        "minimum_reference_pass_region_iou",
+        "maximum_protected_false_certificate_rate",
+        "minimum_unprotected_false_positives",
+        "minimum_alerted_unsafe_false_positive_coverage",
+        "minimum_observability_sensitivity",
+        "minimum_negative_control_accuracy_gap"
+      ]
+    },
+    "leakage_controls": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

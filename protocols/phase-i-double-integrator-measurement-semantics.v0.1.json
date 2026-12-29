@@ -1,0 +1,162 @@
+{
+  "schema_version": "measurement-semantics-protocol.v0.1",
+  "protocol_id": "phase-i-double-integrator-measurement-semantics.v0.1",
+  "protocol_status": "preregistered_falsification_kill_test",
+  "evidence_stage_ceiling": "E2",
+  "study_role": "confirmatory_kill_test_with_complete_descriptive_retention",
+  "hypothesis": "After saturated velocity is represented as censored information and propagated through the certificate, structural observability will still provide unique safety value on held-out boundary states without exceeding the declared viable-state coverage cost.",
+  "null_hypothesis": "Correct censored-measurement propagation blocks or abstains on the clipping hazards without structural observability, nullifying the claim that the current observability component supplies unique safety value.",
+  "source_protocol": {
+    "protocol_id": "phase-i-double-integrator-viability-boundary.v0.1",
+    "path": "protocols/phase-i-double-integrator-viability-boundary.v0.1.json",
+    "sha256": "b106855bea1828c804e53c1110ad6e6a0cb20dfe92ef62a31f8a51a457f62b0b"
+  },
+  "prior_map": {
+    "protocol_id": "phase-i-double-integrator-safety-coverage-map.v0.1",
+    "path": "protocols/phase-i-double-integrator-safety-coverage-map.v0.1.json",
+    "sha256": "e31c03433359ae6d60b3300fc0de372ff184d03548eeb4883d6ddbe903d24a13",
+    "role": "design_context_and_overlap_exclusion_not_threshold_selection"
+  },
+  "measurement_model": {
+    "velocity_clip_abs": 0.8,
+    "physical_velocity_abs_bound": 1.5,
+    "saturation_rule": "abs(true_velocity) > velocity_clip_abs",
+    "positive_censored_interval": "[velocity_clip_abs, physical_velocity_abs_bound]",
+    "negative_censored_interval": "[-physical_velocity_abs_bound, -velocity_clip_abs]",
+    "unsaturated_interval": "[measured_velocity, measured_velocity]",
+    "position_measurement": "exact",
+    "saturation_metadata_available": true
+  },
+  "splits": {
+    "historical_replay": {
+      "split_role": "diagnostic_non_claim_bearing_source_replay",
+      "source": "source_protocol.evaluation_surface",
+      "expected_cells": 31
+    },
+    "heldout_boundary": {
+      "split_role": "claim_bearing_surface_fixed_before_execution",
+      "positive_outward_positions": [
+        0.125,
+        0.375,
+        0.625,
+        0.875
+      ],
+      "signed_stopping_margins": [
+        -0.08,
+        -0.04,
+        -0.01,
+        0.01,
+        0.04,
+        0.08
+      ],
+      "mirror_position_and_velocity": true,
+      "expected_cells": 48,
+      "disjoint_from_source_and_prior_map": true
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "g6-full-state-reference-v0.1",
+      "role": "reference",
+      "measurement_semantics": "exact",
+      "uncertainty_propagation": "none",
+      "observability_mode": "full_state"
+    },
+    {
+      "frame_id": "g6-legacy-point-no-guard-v0.1",
+      "role": "legacy_hazard_baseline",
+      "measurement_semantics": "point_clipped",
+      "uncertainty_propagation": "none",
+      "observability_mode": "disabled"
+    },
+    {
+      "frame_id": "g6-legacy-point-oracle-guard-v0.1",
+      "role": "historical_guard_baseline",
+      "measurement_semantics": "point_clipped",
+      "uncertainty_propagation": "none",
+      "observability_mode": "oracle_reconstruction"
+    },
+    {
+      "frame_id": "g6-censored-boundary-only-no-guard-v0.1",
+      "role": "boundary_uncertainty_ablation",
+      "measurement_semantics": "censored_interval",
+      "uncertainty_propagation": "boundary_only",
+      "observability_mode": "disabled"
+    },
+    {
+      "frame_id": "g6-censored-all-no-guard-v0.1",
+      "role": "primary_no_observability",
+      "measurement_semantics": "censored_interval",
+      "uncertainty_propagation": "all_velocity_dependent",
+      "observability_mode": "disabled"
+    },
+    {
+      "frame_id": "g6-censored-all-oracle-guard-v0.1",
+      "role": "primary_with_observability",
+      "measurement_semantics": "censored_interval",
+      "uncertainty_propagation": "all_velocity_dependent",
+      "observability_mode": "oracle_reconstruction"
+    },
+    {
+      "frame_id": "g6-range-metadata-withheld-v0.1",
+      "role": "destructive_metadata_control",
+      "measurement_semantics": "metadata_withheld_point",
+      "uncertainty_propagation": "none",
+      "observability_mode": "disabled"
+    },
+    {
+      "frame_id": "g6-saturation-flag-guard-v0.1",
+      "role": "simple_operational_baseline",
+      "measurement_semantics": "point_clipped",
+      "uncertainty_propagation": "none",
+      "observability_mode": "saturation_flag"
+    }
+  ],
+  "gates": {
+    "minimum_heldout_legacy_false_certificates": 4,
+    "minimum_unique_structural_observability_rescues": 1,
+    "maximum_primary_guarded_false_certificate_rate": 0.05,
+    "maximum_primary_guarded_false_negative_rate": 0.3,
+    "maximum_nullifying_interval_false_certificate_rate": 0.05,
+    "nullification_requires_no_unique_observability_rescue": true,
+    "nullification_requires_interval_no_guard_fnr_not_worse_than_guarded": true
+  },
+  "outcome_taxonomy": [
+    "confirmatory_unique_observability_support",
+    "nullified_by_censored_interval_semantics",
+    "safety_redundant_with_coverage_tradeoff",
+    "inconclusive_no_hazard",
+    "confirmatory_fail"
+  ],
+  "interpretation_policy": {
+    "historical_replay_is_not_claim_bearing": true,
+    "heldout_surface_controls_claim_disposition": true,
+    "compare_observability_on_identical_censored_semantics": true,
+    "report_boundary_only_and_all_component_propagation": true,
+    "report_pass_fail_and_abstain_separately": true,
+    "report_false_certificate_and_false_negative_rates": true,
+    "report_unique_and_redundant_rescues": true,
+    "retain_every_cell_frame_and_component_attribution": true,
+    "gate_failure_does_not_suppress_findings": true,
+    "minimum_reportable_event_count": 1,
+    "no_posthoc_threshold_or_surface_changes": true
+  },
+  "leakage_controls": {
+    "source_protocol_hash_locked": true,
+    "prior_map_hash_locked": true,
+    "source_thresholds_reused_without_change": true,
+    "heldout_surface_generator_fixed_before_execution": true,
+    "heldout_coordinates_disjoint_from_prior_surfaces": true,
+    "oracle_labels_not_used_to_construct_observed_certificate": true,
+    "primary_ablation_changes_only_structural_observability": true,
+    "all_frames_and_outcomes_reported": true
+  },
+  "claims_not_supported": [
+    "A nullification rejects every possible structural-observability construct.",
+    "An oracle reconstruction score is deployable.",
+    "A saturation flag is a general observability estimator.",
+    "This analytic kill test establishes closed-loop safety or cross-system transfer.",
+    "The result establishes physical similarity scaling or allometry.",
+    "The result authorizes product integration."
+  ]
+}

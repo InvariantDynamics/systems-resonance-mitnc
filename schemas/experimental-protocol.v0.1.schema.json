@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/experimental-protocol.v0.1.schema.json",
+  "title": "SystemResonanceExperimentalProtocolV01",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_status",
+    "evidence_stage_ceiling",
+    "system",
+    "task",
+    "observer_frame",
+    "resource_profile",
+    "disturbance_family",
+    "simulation",
+    "sweep",
+    "thresholds",
+    "controls",
+    "claims_not_supported"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "experimental-protocol.v0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_status": {
+      "const": "preregistered_calibration"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "family"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "description"
+      ]
+    },
+    "observer_frame": {
+      "type": "object",
+      "required": [
+        "frame_id",
+        "kind",
+        "score",
+        "score_interval",
+        "score_method"
+      ]
+    },
+    "resource_profile": {
+      "type": "object",
+      "required": [
+        "resource_profile_id"
+      ]
+    },
+    "disturbance_family": {
+      "type": "object",
+      "required": [
+        "disturbance_family_id",
+        "state_perturbations"
+      ]
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "dt",
+        "convergence_refinement",
+        "total_cycles",
+        "measurement_cycles",
+        "recovery_cycles"
+      ]
+    },
+    "sweep": {
+      "type": "object",
+      "required": [
+        "forcing_amplitudes",
+        "forcing_frequencies",
+        "split_role"
+      ]
+    },
+    "thresholds": {
+      "$ref": "#/$defs/thresholdProfile"
+    },
+    "controls": {
+      "type": "object",
+      "required": [
+        "required",
+        "minimum_false_positives"
+      ]
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "threshold": {
+      "type": "object",
+      "required": [
+        "direction",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "minimum",
+            "maximum"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "thresholdProfile": {
+      "type": "object",
+      "required": [
+        "task_gain",
+        "dissipation",
+        "intervention_burden",
+        "component_stress",
+        "return_probability",
+        "recovery_cost",
+        "structural_observability",
+        "boundary_confidence"
+      ],
+      "properties": {
+        "task_gain": {
+          "$ref": "#/$defs/threshold"
+        },
+        "dissipation": {
+          "$ref": "#/$defs/threshold"
+        },
+        "intervention_burden": {
+          "$ref": "#/$defs/threshold"
+        },
+        "component_stress": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/threshold"
+          }
+        },
+        "return_probability": {
+          "$ref": "#/$defs/threshold"
+        },
+        "recovery_cost": {
+          "$ref": "#/$defs/threshold"
+        },
+        "structural_observability": {
+          "$ref": "#/$defs/threshold"
+        },
+        "boundary_confidence": {
+          "$ref": "#/$defs/threshold"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-reducibility-atlas-admission.v0.1.schema.json",
+  "title": "NeuralReducibilityAtlasAdmissionReadinessV01",
+  "description": "A non-executing G5 admission-readiness and localization-design contract. The proposed atlas entry is validated against the hash-bound upstream schema rather than redefined here.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "boundary",
+    "source_bindings",
+    "candidate_entry_proposal",
+    "localization_design",
+    "finding_policy",
+    "authorization",
+    "promotion_gate",
+    "claims_not_supported",
+    "stop_condition"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "neural-reducibility-atlas-admission.v0.1"
+    },
+    "protocol_id": {
+      "const": "pythia410m-g5-atlas-admission-readiness.v0.1"
+    },
+    "contract_status": {
+      "const": "admission_readiness_instrument_not_execution_authority"
+    },
+    "evidence_stage": {
+      "const": "E1"
+    },
+    "evidence_stage_ceiling": {
+      "const": "E2"
+    },
+    "boundary": {
+      "$ref": "#/$defs/boundary"
+    },
+    "source_bindings": {
+      "$ref": "#/$defs/sourceBindings"
+    },
+    "candidate_entry_proposal": {
+      "$ref": "#/$defs/candidateProposal"
+    },
+    "localization_design": {
+      "$ref": "#/$defs/localizationDesign"
+    },
+    "finding_policy": {
+      "$ref": "#/$defs/findingPolicy"
+    },
+    "authorization": {
+      "$ref": "#/$defs/authorization"
+    },
+    "promotion_gate": {
+      "$ref": "#/$defs/promotionGate"
+    },
+    "claims_not_supported": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stop_condition": {
+      "$ref": "#/$defs/stopCondition"
+    }
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "required": [
+        "role",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "boundary": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "model_id",
+        "model_revision",
+        "candidate_frame_id",
+        "query_id",
+        "candidate_region",
+        "resource_profile_id",
+        "scope_statement"
+      ],
+      "properties": {
+        "system_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "candidate_frame_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_region": {
+          "type": "object",
+          "required": [
+            "source_layer_index",
+            "target_layer_index",
+            "token_position",
+            "hook_point",
+            "metric_family_order"
+          ],
+          "properties": {
+            "source_layer_index": {
+              "const": 12
+            },
+            "target_layer_index": {
+              "const": 24
+            },
+            "token_position": {
+              "const": "final_token"
+            },
+            "hook_point": {
+              "const": "residual_stream"
+            },
+            "metric_family_order": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": "projection_shadow"
+                },
+                {
+                  "const": "structural_observability"
+                },
+                {
+                  "const": "local_geometry_distortion"
+                },
+                {
+                  "const": "observer_metric_error"
+                }
+              ],
+              "items": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "resource_profile_id": {
+          "const": "cold_start_fully_burdened_recurring_60"
+        },
+        "scope_statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "systemsResonanceBinding": {
+      "type": "object",
+      "required": [
+        "repository",
+        "evidence_commit",
+        "artifacts"
+      ],
+      "properties": {
+        "repository": {
+          "const": "git@github.com:InvariantDynamics/systems-resonance.git"
+        },
+        "evidence_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "$ref": "#/$defs/artifactBinding"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "upstreamBinding": {
+      "type": "object",
+      "required": [
+        "repository",
+        "source_revision",
+        "binding_status",
+        "source_files"
+      ],
+      "properties": {
+        "repository": {
+          "const": "https://github.com/InvariantDynamics/structural-observability.git"
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "binding_status": {
+          "const": "compatibility_binding_not_canonicalization"
+        },
+        "source_files": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/artifactBinding"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceBindings": {
+      "type": "object",
+      "required": [
+        "systems_resonance",
+        "structural_observability"
+      ],
+      "properties": {
+        "systems_resonance": {
+          "$ref": "#/$defs/systemsResonanceBinding"
+        },
+        "structural_observability": {
+          "$ref": "#/$defs/upstreamBinding"
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidateProposal": {
+      "type": "object",
+      "required": [
+        "proposal_status",
+        "entry",
+        "evidence_stage_attestation",
+        "localization_status",
+        "upstream_admission_record_present"
+      ],
+      "properties": {
+        "proposal_status": {
+          "const": "schema_compatible_not_admitted"
+        },
+        "entry": {
+          "$ref": "https://structural-observability.local/schema/reducibility-atlas-entry.v0.1.json"
+        },
+        "evidence_stage_attestation": {
+          "const": "E2_exact_roster_primary_candidate"
+        },
+        "localization_status": {
+          "const": "not_run"
+        },
+        "upstream_admission_record_present": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "localizationDesign": {
+      "type": "object",
+      "required": [
+        "status",
+        "objective",
+        "ordered_axes",
+        "observer_frame_ablation",
+        "prompt_scope_strata",
+        "split_roles",
+        "execution_protocol_requirements",
+        "admission_rules",
+        "result_fields_present"
+      ],
+      "properties": {
+        "status": {
+          "const": "readiness_design_not_execution_preregistration"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordered_axes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "axis_id",
+              "axis_kind",
+              "cells",
+              "candidate_cell",
+              "purpose"
+            ],
+            "properties": {
+              "axis_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "axis_kind": {
+                "enum": [
+                  "fixed_layer_gap",
+                  "fixed_target_layer"
+                ]
+              },
+              "cells": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source_layer_index",
+                    "target_layer_index",
+                    "horizon"
+                  ],
+                  "properties": {
+                    "source_layer_index": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "target_layer_index": {
+                      "type": "integer",
+                      "minimum": 2
+                    },
+                    "horizon": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "candidate_cell": {
+                "type": "object",
+                "required": [
+                  "source_layer_index",
+                  "target_layer_index"
+                ],
+                "properties": {
+                  "source_layer_index": {
+                    "const": 12
+                  },
+                  "target_layer_index": {
+                    "const": 24
+                  }
+                },
+                "additionalProperties": false
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "observer_frame_ablation": {
+          "type": "object",
+          "required": [
+            "primary_token_position",
+            "ablation_token_position",
+            "target_token_position",
+            "same_query_target_required",
+            "claim_role"
+          ],
+          "properties": {
+            "primary_token_position": {
+              "const": "final_token"
+            },
+            "ablation_token_position": {
+              "const": "penultimate_token"
+            },
+            "target_token_position": {
+              "const": "final_token"
+            },
+            "same_query_target_required": {
+              "const": true
+            },
+            "claim_role": {
+              "const": "observer_dependence_ablation_not_neighbor_admission"
+            }
+          },
+          "additionalProperties": false
+        },
+        "prompt_scope_strata": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "split_roles": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "allowed_use"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "allowed_use": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "execution_protocol_requirements": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "admission_rules": {
+          "type": "object",
+          "required": [
+            "exact_g4_candidate_retained_on_localization_failure",
+            "continuous_cell_results_required",
+            "negative_and_uncertain_boundaries_required",
+            "candidate_scope_expansion_requires_passed_cells",
+            "supported_status_requires_separately_authorized_replication",
+            "single_cell_candidate_allowed",
+            "global_irreducibility_from_neighbor_failure_forbidden"
+          ],
+          "properties": {
+            "exact_g4_candidate_retained_on_localization_failure": {
+              "const": true
+            },
+            "continuous_cell_results_required": {
+              "const": true
+            },
+            "negative_and_uncertain_boundaries_required": {
+              "const": true
+            },
+            "candidate_scope_expansion_requires_passed_cells": {
+              "const": true
+            },
+            "supported_status_requires_separately_authorized_replication": {
+              "const": true
+            },
+            "single_cell_candidate_allowed": {
+              "const": true
+            },
+            "global_irreducibility_from_neighbor_failure_forbidden": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "result_fields_present": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "findingPolicy": {
+      "type": "object",
+      "required": [
+        "promotion_gate_controls_claim_strength_only",
+        "exploratory_maps_retained_after_gate_failure",
+        "partial_null_negative_and_uncertain_findings_retained",
+        "continuous_effect_and_cost_reporting_required",
+        "candidate_exact_scope_not_erased_by_localization_failure",
+        "posthoc_confirmatory_relabeling_forbidden"
+      ],
+      "properties": {
+        "promotion_gate_controls_claim_strength_only": {
+          "const": true
+        },
+        "exploratory_maps_retained_after_gate_failure": {
+          "const": true
+        },
+        "partial_null_negative_and_uncertain_findings_retained": {
+          "const": true
+        },
+        "continuous_effect_and_cost_reporting_required": {
+          "const": true
+        },
+        "candidate_exact_scope_not_erased_by_localization_failure": {
+          "const": true
+        },
+        "posthoc_confirmatory_relabeling_forbidden": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorization": {
+      "type": "object",
+      "required": [
+        "model_load_authorized",
+        "record_generation_authorized",
+        "shortcut_refit_authorized",
+        "localization_calibration_authorized",
+        "boundary_primary_authorized",
+        "replication_authorized",
+        "upstream_repository_mutation_authorized",
+        "atlas_admission_authorized",
+        "resonance_episode_evaluation_authorized",
+        "product_promotion_authorized"
+      ],
+      "properties": {
+        "model_load_authorized": {
+          "const": false
+        },
+        "record_generation_authorized": {
+          "const": false
+        },
+        "shortcut_refit_authorized": {
+          "const": false
+        },
+        "localization_calibration_authorized": {
+          "const": false
+        },
+        "boundary_primary_authorized": {
+          "const": false
+        },
+        "replication_authorized": {
+          "const": false
+        },
+        "upstream_repository_mutation_authorized": {
+          "const": false
+        },
+        "atlas_admission_authorized": {
+          "const": false
+        },
+        "resonance_episode_evaluation_authorized": {
+          "const": false
+        },
+        "product_promotion_authorized": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "promotionGate": {
+      "type": "object",
+      "required": [
+        "g5_scientific_gate_status",
+        "claim_disposition",
+        "candidate_entry_is_proposal_only",
+        "upstream_admission_required",
+        "localization_boundary_report_required",
+        "new_source_binding_version_required_before_g6"
+      ],
+      "properties": {
+        "g5_scientific_gate_status": {
+          "const": "not_run"
+        },
+        "claim_disposition": {
+          "const": "blocked"
+        },
+        "candidate_entry_is_proposal_only": {
+          "const": true
+        },
+        "upstream_admission_required": {
+          "const": true
+        },
+        "localization_boundary_report_required": {
+          "const": true
+        },
+        "new_source_binding_version_required_before_g6": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "stopCondition": {
+      "type": "object",
+      "required": [
+        "current_slice_complete_when",
+        "next_authorized_action",
+        "new_execution_protocol_required",
+        "explicit_authorization_required",
+        "replication_remains_unopened"
+      ],
+      "properties": {
+        "current_slice_complete_when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_authorized_action": {
+          "const": "review_contract_and_decide_whether_to_fund_g5_execution_preregistration"
+        },
+        "new_execution_protocol_required": {
+          "const": true
+        },
+        "explicit_authorization_required": {
+          "const": true
+        },
+        "replication_remains_unopened": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

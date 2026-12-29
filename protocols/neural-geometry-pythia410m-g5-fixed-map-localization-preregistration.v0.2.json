@@ -1,0 +1,306 @@
+{
+  "schema_version": "neural-reducibility-localization-preregistration.v0.2",
+  "protocol_id": "pythia410m-g5-fixed-map-localization-preregistration.v0.2",
+  "contract_status": "design_frozen_execution_blocked_pending_producer_and_authorization",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "research_question": "Without refitting or renormalizing the G4 affine shortcut, where does its exact finite-roster predictive and cost advantage persist across layer position, horizon, and one observer-frame ablation on the pinned Pythia 410M system?",
+  "prerequisite_bindings": {
+    "g5_readiness": {
+      "path": "protocols/neural-geometry-pythia410m-g5-atlas-admission-readiness.v0.1.json",
+      "sha256": "fe0e64af73fa2c55e4915412c1498b025e092be9423c4b52894d363fd3d9ccef"
+    },
+    "g4_primary_result": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/results/primary_result.json",
+      "sha256": "7fdcd701bc83ccbdaa73beab6a84fd10f7d8f053356ea183e22f304abd45b54d"
+    },
+    "g4_assignment_lock": {
+      "path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.3/package/split/assignment_lock.json",
+      "sha256": "5b4b2043293fd6667edeaf29a1b51a04af89ccf5f45e33bec7336fc3d65e981e"
+    },
+    "producer": {
+      "repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+      "source_revision": "e37499fc3d490efa1ce3774588645db0bd837679",
+      "required_reference": "origin/main",
+      "artifacts": [
+        {
+          "role": "g4_runner",
+          "path": "src/neural_geometry/system_resonance_g4_execution.py",
+          "sha256": "3d5e69269cab16de407e86da8ca1c94a7d8c1eb14d01620d78c00909f4e9d54f"
+        },
+        {
+          "role": "generic_metric_source",
+          "path": "src/neural_geometry/system_resonance_g3r.py",
+          "sha256": "cba1e4f4f15fef512b110e509e0fb780cac050243580c95f743cd7ad1318e70e"
+        },
+        {
+          "role": "prompt_loader",
+          "path": "src/neural_geometry/prompt_sets.py",
+          "sha256": "afa9deb89c78290ca4a53d41a08a1dfd2c57922bc1909afed760c96b13c6d7d7"
+        }
+      ]
+    },
+    "model_snapshot": {
+      "model_id": "EleutherAI/pythia-410m-deduped",
+      "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+      "attestation_package_id": "model-snapshot-attestation-fb5f29c5-04de-412a-a12a-87b37c02e6fb",
+      "attestation_manifest_sha256": "050468e3d0b578546ab4b6d76ea4592a6b99391f8e57c3f1e643386d50ff8fcc",
+      "new_g5_runner_conformance_required": true
+    }
+  },
+  "frozen_shortcut": {
+    "source_trial_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.3",
+    "candidate_cell": {
+      "source_layer_index": 12,
+      "target_layer_index": 24,
+      "source_token_position": "final_token",
+      "target_token_position": "final_token"
+    },
+    "metric_family_order": [
+      "projection_shadow",
+      "structural_observability",
+      "local_geometry_distortion",
+      "observer_metric_error"
+    ],
+    "selected_penalty": 1.0,
+    "coefficient_matrix_sha256": "4f68bf4fb78e4d7af60ef934192895f14400b1cea11a34a1221e6aa25d8c6514",
+    "normalization_sha256": "33b5fa26ee9b3fc901217906c882eb1e0c913a3f7ea2abceb8938bd2bbff0c1a",
+    "transfer_mode": "frozen_g4_map_without_refit",
+    "refit_or_reselection_permitted": false,
+    "normalizer_refit_permitted": false,
+    "algorithm": "Apply the unchanged G4 input location and scale to each source-cell metric vector, append the unchanged intercept term, multiply by the unchanged selected 5-by-4 coefficient matrix, and invert the unchanged G4 target normalization. Do not fit, select, calibrate, or normalize from G5 targets."
+  },
+  "measurement_design": {
+    "candidate_anchor": {
+      "source": "retained_g4_result_not_regenerated",
+      "source_layer_index": 12,
+      "target_layer_index": 24
+    },
+    "final_token_neighbor_cells": [
+      {
+        "cell_id": "fixed-gap-12__layer04-to16",
+        "axis_id": "layer_position_fixed_gap_12",
+        "source_layer_index": 4,
+        "target_layer_index": 16,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 12
+      },
+      {
+        "cell_id": "fixed-gap-12__layer06-to18",
+        "axis_id": "layer_position_fixed_gap_12",
+        "source_layer_index": 6,
+        "target_layer_index": 18,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 12
+      },
+      {
+        "cell_id": "fixed-gap-12__layer08-to20",
+        "axis_id": "layer_position_fixed_gap_12",
+        "source_layer_index": 8,
+        "target_layer_index": 20,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 12
+      },
+      {
+        "cell_id": "fixed-gap-12__layer10-to22",
+        "axis_id": "layer_position_fixed_gap_12",
+        "source_layer_index": 10,
+        "target_layer_index": 22,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 12
+      },
+      {
+        "cell_id": "fixed-target-24__layer08-to24",
+        "axis_id": "horizon_fixed_target_layer_24",
+        "source_layer_index": 8,
+        "target_layer_index": 24,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 16
+      },
+      {
+        "cell_id": "fixed-target-24__layer10-to24",
+        "axis_id": "horizon_fixed_target_layer_24",
+        "source_layer_index": 10,
+        "target_layer_index": 24,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 14
+      },
+      {
+        "cell_id": "fixed-target-24__layer14-to24",
+        "axis_id": "horizon_fixed_target_layer_24",
+        "source_layer_index": 14,
+        "target_layer_index": 24,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 10
+      },
+      {
+        "cell_id": "fixed-target-24__layer16-to24",
+        "axis_id": "horizon_fixed_target_layer_24",
+        "source_layer_index": 16,
+        "target_layer_index": 24,
+        "source_token_position": "final_token",
+        "target_token_position": "final_token",
+        "horizon": 8
+      }
+    ],
+    "observer_ablation_cell": {
+      "cell_id": "observer-ablation__layer12-penultimate-to24-final",
+      "axis_id": "observer_frame_ablation",
+      "source_layer_index": 12,
+      "target_layer_index": 24,
+      "source_token_position": "penultimate_token",
+      "target_token_position": "final_token",
+      "horizon": 12,
+      "atlas_scope_expansion_eligible": false
+    },
+    "measurement_cell_count": 9,
+    "prompt_roster": {
+      "source": "g4_v0.3_opened_groups_only_new_cell_observations",
+      "opened_group_count": 30,
+      "inherited_role_counts": {
+        "shortcut_training": 15,
+        "shortcut_calibration": 9,
+        "primary_evaluation": 6
+      },
+      "opened_assignments_sha256": "41abf993ce200289e89e9ad09477d69e5542101dc360852bde3417b50dc6cf30",
+      "sealed_replication_group_count": 4,
+      "sealed_replication_assignments_sha256": "f47f8e35dd5ef24e060e835c3778c0ff798e8cd705213576c9bced6788e8d3d3",
+      "replication_opened": false,
+      "claim_scope": "Spatial and observer transfer over the exact inherited finite prompt roster only. The G4 primary groups remain the claim-bearing role; their neighboring-cell targets have not been measured. This is not a fresh prompt-distribution test."
+    },
+    "prompt_strata": {
+      "required_overlapping_tags": [
+        "base_task_prompt_set",
+        "shuffled_label_control",
+        "multitemplate_variant",
+        "identity_or_line_order_control"
+      ],
+      "complete_unstratified_group_table_required": true,
+      "zero_count_strata_retained": true,
+      "stratum_gate_required": false
+    },
+    "observation_count": 270,
+    "raw_state_persistence": false,
+    "new_prompt_generalization_claim": false
+  },
+  "evaluation_policy": {
+    "claim_bearing_role": "inherited_g4_primary_evaluation",
+    "claim_bearing_group_count_per_cell": 6,
+    "normalized_error_metric": "g4_training_iqr_normalized_rmse.v0.1",
+    "macro_error_tolerance": 0.5,
+    "minimum_groups_within_tolerance": 5,
+    "direct_replay_fidelity_tolerance": 0.0001,
+    "required_controls": [
+      "same_cell_source_persistence",
+      "frozen_g4_training_mean",
+      "deterministic_target_permutation_seed_73021",
+      "frozen_g4_flat_feature_ablation"
+    ],
+    "cell_classification": {
+      "candidate_fixed_map_neighbor": "Direct replay is valid, macro error is at or below 0.5, at least five of six inherited primary groups are within 0.5, the fixed map beats all frozen controls, and the cell-specific recurring-60 cost gain is positive.",
+      "predictive_only_neighbor": "The predictive gate passes but the cell-specific recurring-60 cost gate does not.",
+      "partial_or_heterogeneous_neighbor": "At least one group or component is informative but the complete cell gate does not pass.",
+      "control_equivalent_neighbor": "The fixed map does not beat every frozen control.",
+      "no_observed_fixed_map_neighbor": "The complete finite-roster result is valid and negative under the frozen map.",
+      "execution_invalid": "Replay, provenance, completeness, finiteness, source binding, or package validation fails; no scientific cell classification is issued."
+    },
+    "multiple_cell_rule": {
+      "all_cells_must_pass": false,
+      "each_cell_classified_independently": true,
+      "scope_expands_only_to_individually_passing_final_token_cells": true,
+      "observer_ablation_never_expands_atlas_scope": true,
+      "familywise_null_required": false
+    },
+    "sampling_inference": "none_exact_finite_roster_claim_only"
+  },
+  "cost_policy": {
+    "primary_unit": "flop_estimate",
+    "profile_id": "cell_specific_fully_burdened_recurring_60",
+    "query_count": 60,
+    "cell_specific_replay_block_count_required": true,
+    "terminal_layer_norm_counted_only_for_target_24": true,
+    "shortcut_fixed_cost_includes_original_g4_training_and_selection": true,
+    "g5_localization_measurement_cost_reported_but_not_charged_to_recurring_shortcut": true,
+    "wall_time_memory_io_energy_financial_reported_separately": true,
+    "profile_blending_forbidden": true,
+    "interpretation": "Each final-token cell receives its own baseline and shortcut FLOP calculation based on its actual source-to-target interval. The test does not infer an empirical scaling or allometric law from the layer grid."
+  },
+  "producer_capability_audit": {
+    "audited_revision": "e37499fc3d490efa1ce3774588645db0bd837679",
+    "capabilities": {
+      "all_hidden_layers_available_in_forward_pass": "present_not_persisted",
+      "frozen_prompt_loader_and_metric_vector": "present",
+      "generic_layer_pair_record_generation": "missing",
+      "generic_direct_replay_with_terminal_norm_rule": "missing",
+      "penultimate_source_token_frame": "missing",
+      "cell_specific_cost_accounting": "missing",
+      "g5_atomic_package_and_independent_replay": "missing"
+    },
+    "execution_ready": false,
+    "producer_change_required": true,
+    "required_before_execution": [
+      "Implement a G5 runner in Neural Geometry that accepts only the exact frozen cell roster and 30 opened prompt groups while rejecting all four G4 replication groups.",
+      "Implement generic direct replay for every source-target interval, including the explicit terminal-layer-normalization rule, and prove replay fidelity on synthetic conformance fixtures.",
+      "Implement final-token and penultimate-token source-frame selection against an unchanged final-token target without persisting prompts, logits, or raw hidden states.",
+      "Implement cell-specific FLOP accounting plus separate wall-time, peak-memory, I/O, storage, energy-if-measured, and financial-if-measured fields without unit blending.",
+      "Implement atomic one-shot package publication, failure and attempt receipts, exact-file manifests, and an independent Systems Resonance replay validator before any authorization can be added."
+    ]
+  },
+  "finding_policy": {
+    "exact_g4_candidate_retained_regardless_of_g5_outcome": true,
+    "every_cell_and_group_result_retained": true,
+    "continuous_component_and_cost_results_retained": true,
+    "prompt_strata_and_unstratified_table_retained": true,
+    "partial_null_negative_and_control_equivalent_results_retained": true,
+    "single_passing_neighbor_may_remain_a_bounded_candidate": true,
+    "all_cells_need_not_pass_for_findings_to_be_reportable": true,
+    "neighbor_failure_not_global_irreducibility": true,
+    "observer_ablation_reported_without_atlas_scope_expansion": true,
+    "posthoc_refit_threshold_change_or_confirmatory_relabeling_forbidden": true
+  },
+  "authorization": {
+    "model_load_authorized": false,
+    "record_generation_authorized": false,
+    "shortcut_refit_authorized": false,
+    "localization_measurement_authorized": false,
+    "boundary_primary_authorized": false,
+    "replication_authorized": false,
+    "upstream_repository_mutation_authorized": false,
+    "atlas_admission_authorized": false,
+    "resonance_episode_evaluation_authorized": false,
+    "product_promotion_authorized": false
+  },
+  "promotion_gate": {
+    "g5_scientific_gate_status": "not_run",
+    "claim_disposition": "blocked",
+    "execution_ready": false,
+    "current_candidate_retained": true,
+    "replication_opened": false,
+    "producer_runner_and_conformance_required": true,
+    "new_source_bound_execution_protocol_required": true,
+    "explicit_one_shot_authorization_required": true
+  },
+  "claims_not_supported": [
+    "No G5 localization measurement has been executed.",
+    "The G4 map transfers to any neighboring layer cell or observer frame.",
+    "The inherited 30-group roster constitutes a fresh prompt-distribution generalization test.",
+    "The four untouched G4 replication groups have been opened, generated, or inferred.",
+    "Any failed neighboring cell erases the exact G4 candidate or proves global computational irreducibility.",
+    "The layer-position or horizon grid establishes parameter-count scaling, empirical size scaling, or allometry.",
+    "A schema-valid preregistration is an upstream atlas admission, a resonance episode, a mechanism, or product-readiness evidence."
+  ],
+  "stop_condition": {
+    "current_slice_complete_when": "The fixed-map question, exact cells, inherited opened roster, sealed replication roster, cell gate, cost policy, producer gaps, finding policy, and fail-closed validator are reviewable without model access.",
+    "next_authorized_action": "implement_and_review_a_g5_producer_runner_without_loading_the_model",
+    "new_execution_protocol_version_required": true,
+    "explicit_one_shot_authorization_required": true,
+    "replication_remains_unopened": true
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-shortcut-trial-preregistration.v0.1.schema.json",
+  "title": "NeuralShortcutTrialPreregistrationV01",
+  "description": "Closed E1 preregistration for a bounded affine-ridge G4 shortcut trial. Validation does not authorize model loading, data generation, training, evaluation, reducibility, or resonance claims.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "claim_classification",
+    "source_bindings",
+    "system_boundary",
+    "dataset_roster",
+    "split_contract",
+    "observer_and_target",
+    "shortcut_family",
+    "normalization_and_selection",
+    "baselines_and_controls",
+    "evaluation_contract",
+    "cost_contract",
+    "execution_boundary",
+    "operations_contract",
+    "finding_policy",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "neural-shortcut-trial-preregistration.v0.1"},
+    "protocol_id": {"const": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1"},
+    "contract_status": {"const": "preregistered_execution_blocked"},
+    "evidence_stage": {"const": "E1"},
+    "evidence_stage_ceiling": {"const": "E2"},
+    "claim_classification": {"const": "prospective_shortcut_trial_preregistration_not_reducibility_evidence"},
+    "source_bindings": {"$ref": "#/$defs/sourceBindings"},
+    "system_boundary": {"$ref": "#/$defs/systemBoundary"},
+    "dataset_roster": {"$ref": "#/$defs/datasetRoster"},
+    "split_contract": {"$ref": "#/$defs/splitContract"},
+    "observer_and_target": {"$ref": "#/$defs/observerAndTarget"},
+    "shortcut_family": {"$ref": "#/$defs/shortcutFamily"},
+    "normalization_and_selection": {"$ref": "#/$defs/normalizationAndSelection"},
+    "baselines_and_controls": {"$ref": "#/$defs/baselinesAndControls"},
+    "evaluation_contract": {"$ref": "#/$defs/evaluationContract"},
+    "cost_contract": {"$ref": "#/$defs/costContract"},
+    "execution_boundary": {"$ref": "#/$defs/executionBoundary"},
+    "operations_contract": {"$ref": "#/$defs/operationsContract"},
+    "finding_policy": {"$ref": "#/$defs/findingPolicy"},
+    "claims_not_supported": {"$ref": "#/$defs/nonemptyStringArray"},
+    "stop_conditions": {"$ref": "#/$defs/nonemptyStringArray"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "nullableNonempty": {"type": ["string", "null"], "minLength": 1},
+    "nonemptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty"}
+    },
+    "binding": {
+      "type": "object",
+      "required": ["path", "sha256", "id"],
+      "properties": {
+        "path": {"$ref": "#/$defs/nonempty"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "id": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "sourceBindings": {
+      "type": "object",
+      "required": ["g2_query_contract", "g3r_protocol", "g3r_reference_receipt"],
+      "properties": {
+        "g2_query_contract": {"$ref": "#/$defs/binding"},
+        "g3r_protocol": {"$ref": "#/$defs/binding"},
+        "g3r_reference_receipt": {"$ref": "#/$defs/binding"}
+      },
+      "additionalProperties": false
+    },
+    "systemBoundary": {
+      "type": "object",
+      "required": [
+        "producer_repository", "model_key", "model_id", "model_revision",
+        "source_layer_index", "target_layer_index", "token_position", "hook_point",
+        "aggregation", "query_scope", "population_scope"
+      ],
+      "properties": {
+        "producer_repository": {"const": "git@github.com:InvariantDynamics/neural-geometry.git"},
+        "model_key": {"const": "pythia410m"},
+        "model_id": {"const": "EleutherAI/pythia-410m-deduped"},
+        "model_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "source_layer_index": {"const": 12},
+        "target_layer_index": {"const": 24},
+        "token_position": {"const": "final_token"},
+        "hook_point": {"const": "residual_stream"},
+        "aggregation": {"const": "mean_final_token_state"},
+        "query_scope": {"$ref": "#/$defs/nonempty"},
+        "population_scope": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "datasetRoster": {
+      "type": "object",
+      "required": [
+        "producer_relative_glob", "selection_rule", "group_id_template",
+        "excluded_prompt_set_ids", "exclusion_reason", "canonical_row_fields",
+        "canonicalization", "frozen_group_count", "frozen_roster_sha256",
+        "data_generation_status"
+      ],
+      "properties": {
+        "producer_relative_glob": {"const": "protocols/prompt_sets/*.json"},
+        "selection_rule": {"$ref": "#/$defs/nonempty"},
+        "group_id_template": {"const": "g4_prospective__{prompt_set_id}"},
+        "excluded_prompt_set_ids": {
+          "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "items": {"enum": ["weekdays_v0", "weekdays_shuffled_labels_v0"]}
+        },
+        "exclusion_reason": {"const": "permanently_consumed_by_g3r_schema_and_replay_dry_run"},
+        "canonical_row_fields": {"$ref": "#/$defs/nonemptyStringArray"},
+        "canonicalization": {"$ref": "#/$defs/nonempty"},
+        "frozen_group_count": {"const": 34},
+        "frozen_roster_sha256": {"$ref": "#/$defs/sha256"},
+        "data_generation_status": {"const": "not_started"}
+      },
+      "additionalProperties": false
+    },
+    "splitRange": {
+      "type": "object",
+      "required": ["role", "lower_inclusive", "upper_exclusive", "allowed_use"],
+      "properties": {
+        "role": {"enum": ["shortcut_training", "shortcut_calibration", "primary_evaluation", "replication"]},
+        "lower_inclusive": {"type": "integer", "minimum": 0, "maximum": 99},
+        "upper_exclusive": {"type": "integer", "minimum": 1, "maximum": 100},
+        "allowed_use": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "roleCounts": {
+      "type": "object",
+      "required": ["shortcut_training", "shortcut_calibration", "primary_evaluation", "replication"],
+      "properties": {
+        "shortcut_training": {"const": 15},
+        "shortcut_calibration": {"const": 9},
+        "primary_evaluation": {"const": 6},
+        "replication": {"const": 4}
+      },
+      "additionalProperties": false
+    },
+    "splitContract": {
+      "type": "object",
+      "required": [
+        "assignment_unit", "algorithm", "split_salt", "ranges", "expected_role_counts",
+        "canonical_assignment_row_fields", "frozen_assignment_sha256", "primary_group_ids",
+        "replication_group_ids", "assignment_locked_before_model_load",
+        "historical_payload_excluded", "g3r_groups_excluded_from_every_role",
+        "primary_and_replication_unopened"
+      ],
+      "properties": {
+        "assignment_unit": {"const": "prompt_set_group"},
+        "algorithm": {"const": "sha256(split_salt + ':' + group_id) modulo 100"},
+        "split_salt": {"const": "systems-resonance-pythia410m-g2-v0.1"},
+        "ranges": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/splitRange"}},
+        "expected_role_counts": {"$ref": "#/$defs/roleCounts"},
+        "canonical_assignment_row_fields": {"$ref": "#/$defs/nonemptyStringArray"},
+        "frozen_assignment_sha256": {"$ref": "#/$defs/sha256"},
+        "primary_group_ids": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"type": "string", "pattern": "^g4_prospective__"}},
+        "replication_group_ids": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string", "pattern": "^g4_prospective__"}},
+        "assignment_locked_before_model_load": {"const": true},
+        "historical_payload_excluded": {"const": true},
+        "g3r_groups_excluded_from_every_role": {"const": true},
+        "primary_and_replication_unopened": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "observerAndTarget": {
+      "type": "object",
+      "required": [
+        "input", "target", "metric_adapter_schema_version", "metric_namespace",
+        "metric_family_order", "input_dimension", "target_dimension", "coarse_observable_only",
+        "hidden_state_reconstruction_claim", "formal_v1_or_domain_validity_claim",
+        "target_layer_or_future_statistics_in_input_forbidden"
+      ],
+      "properties": {
+        "input": {"$ref": "#/$defs/nonempty"},
+        "target": {"$ref": "#/$defs/nonempty"},
+        "metric_adapter_schema_version": {"const": "sno.metric_adapter_contract.v0"},
+        "metric_namespace": {"const": "canonical_sno_metrics_v0"},
+        "metric_family_order": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}},
+        "input_dimension": {"const": 4},
+        "target_dimension": {"const": 4},
+        "coarse_observable_only": {"const": true},
+        "hidden_state_reconstruction_claim": {"const": false},
+        "formal_v1_or_domain_validity_claim": {"const": false},
+        "target_layer_or_future_statistics_in_input_forbidden": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "shortcutFamily": {
+      "type": "object",
+      "required": [
+        "family_id", "family_kind", "design_dimension_with_intercept", "output_dimension",
+        "equation", "penalty_grid", "solver", "intercept_penalized", "finite_values_required",
+        "numerical_failure_disposition", "neural_network_or_mfkan_authorized"
+      ],
+      "properties": {
+        "family_id": {"const": "multi-output-affine-ridge-4x4.v0.1"},
+        "family_kind": {"const": "multi_output_affine_ridge"},
+        "design_dimension_with_intercept": {"const": 5},
+        "output_dimension": {"const": 4},
+        "equation": {"$ref": "#/$defs/nonempty"},
+        "penalty_grid": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "solver": {"const": "numpy.linalg.solve"},
+        "intercept_penalized": {"const": false},
+        "finite_values_required": {"const": true},
+        "numerical_failure_disposition": {"const": "execution_invalid_preserve_failure_receipt"},
+        "neural_network_or_mfkan_authorized": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "normalizationAndSelection": {
+      "type": "object",
+      "required": [
+        "input_normalization", "target_normalization", "normalization_fit_role", "selection_role",
+        "selection_metric", "selection_rule", "primary_or_replication_selection_forbidden",
+        "post_evaluation_refit_forbidden"
+      ],
+      "properties": {
+        "input_normalization": {"$ref": "#/$defs/nonempty"},
+        "target_normalization": {"$ref": "#/$defs/nonempty"},
+        "normalization_fit_role": {"const": "shortcut_training"},
+        "selection_role": {"const": "shortcut_calibration"},
+        "selection_metric": {"const": "macro_training_iqr_normalized_rmse"},
+        "selection_rule": {"$ref": "#/$defs/nonempty"},
+        "primary_or_replication_selection_forbidden": {"const": true},
+        "post_evaluation_refit_forbidden": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "directReplayControl": {
+      "type": "object",
+      "required": ["id", "role", "required_max_absolute_replay_error", "must_pass_before_shortcut_interpretation"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty"},
+        "role": {"const": "claim_baseline"},
+        "required_max_absolute_replay_error": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.0001},
+        "must_pass_before_shortcut_interpretation": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "simpleControl": {
+      "type": "object",
+      "required": ["id", "role", "required_disposition"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty"},
+        "role": {"$ref": "#/$defs/nonempty"},
+        "required_disposition": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "permutationControl": {
+      "type": "object",
+      "required": ["id", "role", "seed", "permutation_scope", "required_disposition"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty"},
+        "role": {"const": "destructive_capacity_matched_null"},
+        "seed": {"const": 73021},
+        "permutation_scope": {"$ref": "#/$defs/nonempty"},
+        "required_disposition": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "ablationControl": {
+      "type": "object",
+      "required": ["id", "role", "features", "required_disposition"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty"},
+        "role": {"const": "interpretive_ablation"},
+        "features": {"$ref": "#/$defs/nonemptyStringArray"},
+        "required_disposition": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "baselinesAndControls": {
+      "type": "object",
+      "required": ["direct_replay", "training_mean", "layer12_persistence", "target_permutation", "flat_feature_ablation"],
+      "properties": {
+        "direct_replay": {"$ref": "#/$defs/directReplayControl"},
+        "training_mean": {"$ref": "#/$defs/simpleControl"},
+        "layer12_persistence": {"$ref": "#/$defs/simpleControl"},
+        "target_permutation": {"$ref": "#/$defs/permutationControl"},
+        "flat_feature_ablation": {"$ref": "#/$defs/ablationControl"}
+      },
+      "additionalProperties": false
+    },
+    "evaluationContract": {
+      "type": "object",
+      "required": [
+        "primary_error_metric", "group_error_definition", "primary_tolerance", "coverage_floor",
+        "primary_group_count", "minimum_primary_groups_within_tolerance",
+        "continuous_group_and_component_errors_required", "every_group_reported",
+        "p_value_or_population_inference_authorized", "predictive_shortcut_gate",
+        "amortizable_shortcut_gate", "primary_candidate_reducibility_gate",
+        "learned_affine_attribution_gate", "geometry_specific_interpretation_gate",
+        "replication_open_condition"
+      ],
+      "properties": {
+        "primary_error_metric": {"const": "macro_training_iqr_normalized_rmse.v0.1"},
+        "group_error_definition": {"$ref": "#/$defs/nonempty"},
+        "primary_tolerance": {"const": 0.5},
+        "coverage_floor": {"const": 0.8},
+        "primary_group_count": {"const": 6},
+        "minimum_primary_groups_within_tolerance": {"const": 5},
+        "continuous_group_and_component_errors_required": {"const": true},
+        "every_group_reported": {"const": true},
+        "p_value_or_population_inference_authorized": {"const": false},
+        "predictive_shortcut_gate": {"$ref": "#/$defs/nonempty"},
+        "amortizable_shortcut_gate": {"$ref": "#/$defs/nonempty"},
+        "primary_candidate_reducibility_gate": {"$ref": "#/$defs/nonemptyStringArray"},
+        "learned_affine_attribution_gate": {"$ref": "#/$defs/nonempty"},
+        "geometry_specific_interpretation_gate": {"$ref": "#/$defs/nonempty"},
+        "replication_open_condition": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "costDimensions": {
+      "type": "object",
+      "required": ["training_groups", "calibration_groups", "primary_groups", "design_dimension", "output_dimension", "penalty_count"],
+      "properties": {
+        "training_groups": {"const": 15},
+        "calibration_groups": {"const": 9},
+        "primary_groups": {"const": 6},
+        "design_dimension": {"const": 5},
+        "output_dimension": {"const": 4},
+        "penalty_count": {"const": 5}
+      },
+      "additionalProperties": false
+    },
+    "wallTimeDiagnostic": {
+      "type": "object",
+      "required": ["claim_bearing", "same_device_and_precision_required", "warmup_repetitions", "measured_repetitions", "aggregate"],
+      "properties": {
+        "claim_bearing": {"const": false},
+        "same_device_and_precision_required": {"const": true},
+        "warmup_repetitions": {"const": 5},
+        "measured_repetitions": {"const": 31},
+        "aggregate": {"const": "median"}
+      },
+      "additionalProperties": false
+    },
+    "costContract": {
+      "type": "object",
+      "required": [
+        "primary_unit", "estimator_version", "shortcut_gain", "primary_amortization_query_count",
+        "baseline_primary_components", "shortcut_fixed_components", "shortcut_primary_variable_components",
+        "dimensions", "ridge_fit_flop_formula_per_penalty", "calibration_inference_flop_formula",
+        "primary_inference_flop_formula", "training_and_calibration_target_generation_must_be_counted",
+        "primary_cost_gate_feasibility", "minimum_training_target_generation_to_primary_baseline_ratio",
+        "required_redesign_before_execution",
+        "break_even_query_count_required", "amortization_sensitivity_multipliers",
+        "sensitivity_is_non_promotional", "cross_unit_scalar_combination_forbidden", "wall_time_diagnostic"
+      ],
+      "properties": {
+        "primary_unit": {"const": "flop_estimate"},
+        "estimator_version": {"$ref": "#/$defs/nonempty"},
+        "shortcut_gain": {"$ref": "#/$defs/nonempty"},
+        "primary_amortization_query_count": {"const": 6},
+        "baseline_primary_components": {"$ref": "#/$defs/nonemptyStringArray"},
+        "shortcut_fixed_components": {"$ref": "#/$defs/nonemptyStringArray"},
+        "shortcut_primary_variable_components": {"$ref": "#/$defs/nonemptyStringArray"},
+        "dimensions": {"$ref": "#/$defs/costDimensions"},
+        "ridge_fit_flop_formula_per_penalty": {"$ref": "#/$defs/nonempty"},
+        "calibration_inference_flop_formula": {"$ref": "#/$defs/nonempty"},
+        "primary_inference_flop_formula": {"$ref": "#/$defs/nonempty"},
+        "training_and_calibration_target_generation_must_be_counted": {"const": true},
+        "primary_cost_gate_feasibility": {"const": "structurally_unreachable_under_v0.1_fully_burdened_six_query_accounting"},
+        "minimum_training_target_generation_to_primary_baseline_ratio": {"const": 4.0},
+        "required_redesign_before_execution": {"$ref": "#/$defs/nonempty"},
+        "break_even_query_count_required": {"const": true},
+        "amortization_sensitivity_multipliers": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "sensitivity_is_non_promotional": {"const": true},
+        "cross_unit_scalar_combination_forbidden": {"const": true},
+        "wall_time_diagnostic": {"$ref": "#/$defs/wallTimeDiagnostic"}
+      },
+      "additionalProperties": false
+    },
+    "executionBoundary": {
+      "type": "object",
+      "required": [
+        "execution_authorized", "model_load_authorized", "split_generation_authorized",
+        "shortcut_training_authorized", "primary_evaluation_authorized", "replication_authorized",
+        "required_clean_merged_producer_commit", "required_clean_merged_consumer_commit",
+        "required_model_snapshot_attestation_path", "required_model_snapshot_attestation_sha256",
+        "required_g4_runner_validation_receipt", "explicit_one_shot_primary_authorization",
+        "readiness_blockers"
+      ],
+      "properties": {
+        "execution_authorized": {"const": false},
+        "model_load_authorized": {"const": false},
+        "split_generation_authorized": {"const": false},
+        "shortcut_training_authorized": {"const": false},
+        "primary_evaluation_authorized": {"const": false},
+        "replication_authorized": {"const": false},
+        "required_clean_merged_producer_commit": {"$ref": "#/$defs/nullableNonempty"},
+        "required_clean_merged_consumer_commit": {"$ref": "#/$defs/nullableNonempty"},
+        "required_model_snapshot_attestation_path": {"$ref": "#/$defs/nullableNonempty"},
+        "required_model_snapshot_attestation_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "required_g4_runner_validation_receipt": {"$ref": "#/$defs/nullableNonempty"},
+        "explicit_one_shot_primary_authorization": {"const": false},
+        "readiness_blockers": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}}
+      },
+      "additionalProperties": false
+    },
+    "operationsContract": {
+      "type": "object",
+      "required": [
+        "device", "offline_execution_required", "outside_git_output_required",
+        "atomic_publish_and_no_overwrite_required", "raw_prompts_logits_or_hidden_states_in_telemetry_forbidden",
+        "max_peak_rss_bytes", "max_package_bytes", "max_phase_seconds", "resource_limit_disposition"
+      ],
+      "properties": {
+        "device": {"const": "cpu"},
+        "offline_execution_required": {"const": true},
+        "outside_git_output_required": {"const": true},
+        "atomic_publish_and_no_overwrite_required": {"const": true},
+        "raw_prompts_logits_or_hidden_states_in_telemetry_forbidden": {"const": true},
+        "max_peak_rss_bytes": {"type": "integer", "minimum": 1},
+        "max_package_bytes": {"type": "integer", "minimum": 1},
+        "max_phase_seconds": {"type": "integer", "minimum": 1},
+        "resource_limit_disposition": {"const": "operational_stop_preserve_failure_receipt_not_scientific_falsifier"}
+      },
+      "additionalProperties": false
+    },
+    "findingPolicy": {
+      "type": "object",
+      "required": [
+        "outcome_taxonomy", "preserve_every_valid_outcome",
+        "confirmatory_gate_controls_claim_strength_not_finding_retention",
+        "component_control_and_sensitivity_findings_remain_reportable",
+        "flat_ablation_failure_blocks_geometry_interpretation_only",
+        "persistence_equivalence_blocks_learned_map_attribution_only",
+        "predictive_and_break_even_findings_survive_primary_cost_failure",
+        "failed_trial_not_global_irreducibility",
+        "post_hoc_threshold_query_split_or_cost_change_requires_new_protocol"
+      ],
+      "properties": {
+        "outcome_taxonomy": {"$ref": "#/$defs/nonemptyStringArray"},
+        "preserve_every_valid_outcome": {"const": true},
+        "confirmatory_gate_controls_claim_strength_not_finding_retention": {"const": true},
+        "component_control_and_sensitivity_findings_remain_reportable": {"const": true},
+        "flat_ablation_failure_blocks_geometry_interpretation_only": {"const": true},
+        "persistence_equivalence_blocks_learned_map_attribution_only": {"const": true},
+        "predictive_and_break_even_findings_survive_primary_cost_failure": {"const": true},
+        "failed_trial_not_global_irreducibility": {"const": true},
+        "post_hoc_threshold_query_split_or_cost_change_requires_new_protocol": {"const": true}
+      },
+      "additionalProperties": false
+    }
+  }
+}

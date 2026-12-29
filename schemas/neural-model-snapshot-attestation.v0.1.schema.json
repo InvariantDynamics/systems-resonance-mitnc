@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invariantdynamics.com/schemas/neural-model-snapshot-attestation.v0.1.schema.json",
+  "title": "Neural model snapshot byte-attestation contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "claim_classification",
+    "protocol_bindings",
+    "snapshot_identity",
+    "attestation_boundary",
+    "official_verification_contract",
+    "integrity_contract",
+    "implementation_contract",
+    "package_contract",
+    "execution_readiness",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "neural-model-snapshot-attestation.v0.1"},
+    "contract_id": {"const": "pythia410m-g4-model-snapshot-attestation.v0.1"},
+    "contract_status": {"const": "preregistered_read_only_attestation"},
+    "evidence_stage": {"const": "E1"},
+    "evidence_stage_ceiling": {"const": "E1"},
+    "claim_classification": {"type": "string", "minLength": 1},
+    "protocol_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_trial", "cost_policy", "runner_conformance"],
+      "properties": {
+        "base_trial": {"$ref": "#/$defs/binding"},
+        "cost_policy": {"$ref": "#/$defs/binding"},
+        "runner_conformance": {"$ref": "#/$defs/binding"}
+      }
+    },
+    "snapshot_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "repo_type", "repo_id", "revision", "cache_repo_directory", "exact_files"],
+      "properties": {
+        "provider": {"const": "huggingface_hub"},
+        "repo_type": {"const": "model"},
+        "repo_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "cache_repo_directory": {"type": "string", "minLength": 1},
+        "exact_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "role"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "role": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "attestation_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cached_snapshot_byte_reads_authorized",
+        "network_metadata_verification_authorized",
+        "model_load_authorized",
+        "weight_deserialization_authorized",
+        "tokenizer_instantiation_authorized",
+        "inference_authorized",
+        "g4_record_generation_authorized",
+        "shortcut_training_authorized",
+        "primary_or_replication_access_authorized"
+      ],
+      "properties": {
+        "cached_snapshot_byte_reads_authorized": {"const": true},
+        "network_metadata_verification_authorized": {"const": true},
+        "model_load_authorized": {"const": false},
+        "weight_deserialization_authorized": {"const": false},
+        "tokenizer_instantiation_authorized": {"const": false},
+        "inference_authorized": {"const": false},
+        "g4_record_generation_authorized": {"const": false},
+        "shortcut_training_authorized": {"const": false},
+        "primary_or_replication_access_authorized": {"const": false}
+      }
+    },
+    "official_verification_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verifier", "command", "output_format", "fail_on_missing_files", "fail_on_extra_files", "expected_checked_file_count", "rerun_by_independent_consumer"],
+      "properties": {
+        "verifier": {"const": "huggingface_hub_cli"},
+        "command": {"const": "hf cache verify"},
+        "output_format": {"const": "json"},
+        "fail_on_missing_files": {"const": true},
+        "fail_on_extra_files": {"const": true},
+        "expected_checked_file_count": {"const": 8},
+        "rerun_by_independent_consumer": {"const": true}
+      }
+    },
+    "integrity_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash_algorithm", "snapshot_file_set_must_be_exact", "snapshot_entries_must_be_cache_symlinks", "symlink_targets_must_resolve_beneath_blobs_directory", "every_resolved_blob_must_be_a_regular_file", "every_file_is_stream_hashed", "before_and_after_file_identity_must_match", "sixty_four_hex_blob_ids_must_equal_content_sha256", "package_file_set_must_be_exact", "package_symlinks_forbidden", "manifest_written_last", "atomic_publish_required"],
+      "properties": {
+        "hash_algorithm": {"const": "sha256"},
+        "snapshot_file_set_must_be_exact": {"const": true},
+        "snapshot_entries_must_be_cache_symlinks": {"const": true},
+        "symlink_targets_must_resolve_beneath_blobs_directory": {"const": true},
+        "every_resolved_blob_must_be_a_regular_file": {"const": true},
+        "every_file_is_stream_hashed": {"const": true},
+        "before_and_after_file_identity_must_match": {"const": true},
+        "sixty_four_hex_blob_ids_must_equal_content_sha256": {"const": true},
+        "package_file_set_must_be_exact": {"const": true},
+        "package_symlinks_forbidden": {"const": true},
+        "manifest_written_last": {"const": true},
+        "atomic_publish_required": {"const": true}
+      }
+    },
+    "implementation_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer_path", "consumer_path"],
+      "properties": {
+        "producer_path": {"const": "src/neural_geometry/system_resonance_model_snapshot_attestation.py"},
+        "consumer_path": {"const": "src/system_resonance/neural_model_snapshot_attestation.py"}
+      }
+    },
+    "package_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifacts", "manifest_path", "required_check_ids"],
+      "properties": {
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["snapshot_attestation", "official_verification", "checks", "telemetry"],
+          "properties": {
+            "snapshot_attestation": {"const": "snapshot/attestation.json"},
+            "official_verification": {"const": "verification/huggingface_cache_verify.json"},
+            "checks": {"const": "conformance/checks.json"},
+            "telemetry": {"const": "operations/telemetry.json"}
+          }
+        },
+        "manifest_path": {"const": "package_manifest.json"},
+        "required_check_ids": {
+          "type": "array",
+          "minItems": 11,
+          "maxItems": 11,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "execution_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_snapshot_byte_attestation_authorized", "g4_execution_authorized", "remaining_blockers_after_valid_attestation"],
+      "properties": {
+        "model_snapshot_byte_attestation_authorized": {"const": true},
+        "g4_execution_authorized": {"const": false},
+        "remaining_blockers_after_valid_attestation": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "claims_not_supported": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "stop_conditions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_id", "path", "sha256"],
+      "properties": {
+        "protocol_id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

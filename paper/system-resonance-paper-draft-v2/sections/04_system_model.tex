@@ -1,0 +1,297 @@
+\section{System, Task, Observer Frame, and Structural Pressure}
+\label{sec:system-model}
+
+\subsection{System and admissible motion}
+
+Let a system be represented by
+\begin{equation}
+\mathcal{S}
+=
+\bigl(
+\X,\,
+\A,\,
+F,\,
+B,\,
+G,\,
+\mathcal{U},\,
+\mathcal{W}
+\bigr),
+\end{equation}
+where \(\X\) is an accessible state space, \(\A(t)\subseteq\X\) is the
+admissible region at time \(t\), \(F\) is the endogenous dynamical law, \(B\)
+maps admissible interventions \(u\in\mathcal{U}\) into the dynamics, \(G\)
+maps disturbances \(w\in\mathcal{W}\), and the system evolves, when a
+continuous representation is appropriate, according to
+\begin{equation}
+\dot{x}(t)
+=
+F\bigl(x(t),t;\theta\bigr)
++
+B\bigl(x(t),t\bigr)u(t)
++
+G\bigl(x(t),t\bigr)w(t).
+\label{eq:dynamics}
+\end{equation}
+The unknown or partially known parameter \(\theta\) may encode couplings,
+topology, response regimes, or other structural quantities. Equation
+\eqref{eq:dynamics} is a convenience, not an ontological requirement. A
+software system may be better represented as a stochastic hybrid system, a
+graph rewrite process, a discrete-event system, or a composition of queues and
+controllers. An organization may require event histories and relational state
+rather than a smooth manifold. The theory applies only after the chosen
+representation has been justified for the task.
+
+Admissibility is defined through constraints
+\begin{equation}
+\A(t)
+=
+\left\{
+x\in\X
+\;:\;
+c_j(x,t)\leq 0,\quad j=1,\ldots,m
+\right\}.
+\label{eq:admissible}
+\end{equation}
+The constraint family may include safety, service, capacity, financial,
+privacy, human-sustainability, and policy conditions. Constraints can be hard
+or probabilistic. When a condition is soft, its violation cost and confidence
+must be declared rather than hidden inside a generic penalty.
+
+\subsection{Task and resource profile}
+
+Resonance is not meaningful without a task. Define
+\begin{equation}
+\Task
+=
+\bigl(
+q,\,
+U_{\Task},\,
+H,\,
+\epsilon,\,
+\mathcal{L}
+\bigr),
+\end{equation}
+where \(q\) is a declared query or outcome map, \(U_{\Task}\) assigns
+task-relative utility, \(H\) is an evaluation horizon, \(\epsilon\) is an
+acceptable error profile, and \(\mathcal{L}\) specifies material loss and
+exclusions. The task declaration should state whose utility is represented and
+which burdens are not allowed to disappear from the accounting. If throughput
+improves by exporting exhaustion to an on-call team, for example, the
+measurement is incomplete unless human burden is explicitly outside the
+declared system boundary. Excluding it may be analytically useful, but it must
+not be presented as a whole-system result.
+
+Let the available resource profile be
+\begin{equation}
+\rho
+=
+\bigl(
+C_{\mathrm{compute}},
+C_{\mathrm{time}},
+C_{\mathrm{sample}},
+C_{\mathrm{intervention}},
+C_{\mathrm{human}},
+C_{\mathrm{risk}}
+\bigr).
+\end{equation}
+Task adequacy, intrinsic burden, and local reducibility are indexed to
+\(\rho\). A transition that is reducible with unlimited simulation may be
+irreducible for a real-time controller. A diagnostic that is observable with
+full activation access may be unavailable to a production observer restricted
+to logs and traces.
+
+\subsection{Observer frame}
+
+An observer does not receive \(x\) directly. Let the observer frame be
+\begin{equation}
+f
+=
+\bigl(
+\pi_f,\,
+\mu_f,\,
+\gamma_f,\,
+\iota_f
+\bigr),
+\label{eq:observer-frame}
+\end{equation}
+where \(\pi_f\) is the projection or access map, \(\mu_f\) is the measurement
+model, \(\gamma_f\) is the granularity and aggregation policy, and \(\iota_f\)
+is the interpretive model class. Observations are
+\begin{equation}
+y_f(t)
+=
+\mu_f\!\left(
+\pi_f\bigl(x_{[t-h,t]}\bigr)
+\right)
++
+\eta_f(t),
+\label{eq:observation}
+\end{equation}
+for history window \(h\) and observation error \(\eta_f\). The frame may join
+source-repository state, deployment events, runtime telemetry, topology,
+infrastructure configuration, or human annotations. Each source enlarges the
+accessible projection but also introduces latency, missingness, measurement
+error, and interpretive assumptions.
+
+Let \(Z\) be a structural target such as dependency topology, coupling class,
+boundary location, failure propagation path, or latent representational
+organization. Structural observability is expressed abstractly as
+\begin{equation}
+\SO_{\mathrm{struct}}
+\bigl(
+Z;\,
+f,\Task,\rho
+\bigr)
+\in[0,1],
+\end{equation}
+where the numerical form is instrument-specific. The scalar notation is not a
+claim that all forms of structural access are commensurate. In practice the
+score should be accompanied by a profile of target coverage, uncertainty,
+resolution, and known blind regions.
+
+\subsection{Structural-pressure signature}
+
+The motivating conversation treated \(K\) as pressure over a system's state
+space. A single scalar \(K(x,t)\) would be mathematically convenient, because
+its gradient could define a preferred direction. It would also be scientifically
+premature in most of the intended domains. Operational load, computational
+cost, coordination burden, information loss, policy risk, and economic
+constraint do not share natural units. Their interactions may be nonlinear,
+history-dependent, discontinuous, and nonconservative.
+
+We therefore begin with an observer-relative signature:
+\begin{definition}[Structural-pressure signature]
+For observer frame \(f\), task \(\Task\), and resource profile \(\rho\), the
+structural-pressure signature is
+\begin{equation}
+\vect{K}_{f,\Task,\rho}(x,t)
+=
+\begin{bmatrix}
+k_{\mathrm{operational}}(x,t)\\
+k_{\mathrm{computational}}(x,t)\\
+k_{\mathrm{informational}}(x,t)\\
+k_{\mathrm{coordination}}(x,t)\\
+k_{\mathrm{economic}}(x,t)\\
+k_{\mathrm{policy}}(x,t)
+\end{bmatrix},
+\label{eq:k-signature}
+\end{equation}
+with components defined only where the observer has a measurement model,
+units, uncertainty estimate, and declared aggregation rule.
+\end{definition}
+
+The components in Equation~\eqref{eq:k-signature} are illustrative. A
+mechanical experiment may replace them with displacement, velocity, stored
+energy, damping, and stress. A service graph may use queue depth, saturation,
+retry work, dependency criticality, change load, and intervention hours. A
+neural experiment may use representation distortion, activation saturation,
+task loss, intervention norm, and observer uncertainty. The signature is
+indexed to the frame because different observers can expose different
+pressures.
+
+Table~\ref{tab:k-instantiations} gives two running instantiations. They share a
+contract---declared coordinates, units, observer access, and uncertainty---but
+not a common physical field.
+
+\begin{singlespace}
+\small
+\begin{table}[htbp]
+\centering
+\caption{Illustrative structural-pressure instantiations.}
+\label{tab:k-instantiations}
+\begin{tabularx}{\textwidth}{
+  >{\raggedright\arraybackslash}p{0.18\textwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.28\textwidth}}
+\toprule
+\textbf{Domain} & \textbf{Observer-relative coordinates} &
+\textbf{Interpretive boundary}\\
+\midrule
+Damped Duffing oscillator &
+Displacement \(x\), velocity \(\dot{x}\), damping loss
+\(c\dot{x}^{2}\), forcing effort \(u^{2}\), stress margin, and estimated
+distance to an unsafe basin. &
+Coordinates have physical units and may support an energy or modal analysis
+only under the declared mechanical model.\\
+\addlinespace
+Three-service queue &
+Per-service queue depth, service rate, tail latency, retry work, saturation,
+error-budget consumption, change state, and on-call intervention minutes. &
+Coordinates mix machine, service, and human units; topology changes may be
+discrete. No scalar potential is implied.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{singlespace}
+
+A scalarization is permitted when required for a specific decision:
+\begin{equation}
+\Phi_{f,\Task,\rho,\vect{\alpha}}(x,t)
+=
+\vect{\alpha}(x,t)^{\top}
+M_f(x,t)
+\vect{K}_{f,\Task,\rho}(x,t),
+\label{eq:scalarization}
+\end{equation}
+where \(M_f\) normalizes or couples components and
+\(\vect{\alpha}\) states the task-relative weights. Any gradient
+\(\nabla\Phi\) is therefore conditional on the coordinate chart, metric,
+normalization, and scalarization. It is not ``the gradient of the system'' in a
+frame-independent sense.
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{
+\small\textbf{Coordinate constraint.} A reported
+\(\nabla\Phi_{f,\Task,\rho,\vect{\alpha}}\) is interpretable only with its
+chart, metric, units, normalization, observer frame, and scalarization policy.
+Without those declarations, the expression does not identify a measurable
+system gradient.
+}}
+\end{center}
+
+When differentiability is unavailable, pressure can instead be represented by
+finite differences, local constraint slack, graph cuts, event-conditioned
+transition costs, or order relations over candidate moves. This is not a
+minor technical exception. Many software and organizational boundaries are
+categorical. A deployment approval either exists or does not; a service
+dependency can be introduced by one commit; an ownership transfer can alter
+the feasible decision set discontinuously.
+
+\subsection{Natural motion, desired motion, and safe motion}
+
+Let \(d_f(x,t)\) denote the observer's estimate of locally supported or
+endogenous motion. In the smooth case this might be estimated from \(F\), a
+local vector field, or a pressure scalarization. Let \(v_{\Task}(x,t)\) denote
+task-desired motion and let \(T_x\A\) denote the tangent cone of admissible
+motion. These objects need not agree:
+\begin{equation}
+d_f(x,t)
+\;\neq\;
+v_{\Task}(x,t)
+\;\neq\;
+\operatorname{Proj}_{T_x\A}v_{\Task}(x,t).
+\end{equation}
+Endogenous motion can be unsafe. Desired motion can be infeasible. Safe motion
+can require short-term movement away from the steepest improvement in the task
+objective. Resonance therefore cannot be defined as simply following the
+pressure gradient. The relevant question is whether a viable trajectory
+produces useful amplification with bounded burden and stress over the declared
+horizon.
+
+\subsection{Uncertainty and identification}
+
+The observer maintains a posterior or uncertainty set over \(\theta\),
+\(\vect{K}\), dynamics, and boundaries:
+\begin{equation}
+p_t\bigl(
+\theta,\vect{K},\A
+\given
+y_{f,[0,t]},u_{[0,t]}
+\bigr).
+\end{equation}
+Every derived friction or resonance quantity should carry uncertainty from
+this estimate. A point estimate can support exploration, but it cannot support
+an intervention claim when uncertainty crosses the task's risk tolerance.
+Where a full probabilistic model is not credible, interval, ensemble, or
+conformal bounds may be used. The essential requirement is that ignorance
+remain visible.

@@ -1,0 +1,196 @@
+{
+  "adversarial_self_tests": [
+    {
+      "status": "pass",
+      "test_id": "non_finite_input_rejected"
+    },
+    {
+      "status": "pass",
+      "test_id": "wrong_input_dimension_rejected"
+    },
+    {
+      "status": "pass",
+      "test_id": "wrong_role_count_rejected"
+    },
+    {
+      "status": "pass",
+      "test_id": "post_selection_evaluation_refit_rejected_by_absence"
+    }
+  ],
+  "all_required_checks_passed": true,
+  "checks": [
+    {
+      "check_id": "protocol-bindings",
+      "evidence": {
+        "base_trial": {
+          "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.1.json",
+          "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1",
+          "sha256": "2837030ea13db855a9e855334738ca5e26b64f68f96a05a246cc0b4d103d8990"
+        },
+        "cost_policy": {
+          "path": "protocols/neural-geometry-pythia410m-affine-ridge-shortcut-trial.v0.2.json",
+          "protocol_id": "pythia410m-g4-affine-ridge-shortcut-trial.v0.2",
+          "sha256": "6ce7b7560065b71aaf1e59c7b9f947eb633ba1ec51a9a2c0f7978f687348aa45"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "synthetic-only-boundary",
+      "evidence": {
+        "g4_records_read": false,
+        "model_loaded": false
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "exact-complete-package",
+      "evidence": [
+        "synthetic/fixture.json",
+        "results/runner_result.json",
+        "cost/cost_ledger.json",
+        "conformance/checks.json",
+        "operations/telemetry.json"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "deterministic-fixture",
+      "evidence": "c1b0c665af98b8c1e6017274bba63f10303279e78cca33df240356bf8bdccc17",
+      "status": "pass"
+    },
+    {
+      "check_id": "split-counts-and-namespaces",
+      "evidence": {
+        "synthetic_conformance_calibration": 9,
+        "synthetic_conformance_evaluation_not_g4_primary": 6,
+        "synthetic_conformance_training": 15
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "finite-and-dimensional-inputs",
+      "evidence": {
+        "input_dimension": 4,
+        "output_dimension": 4
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "ridge-selection-and-no-refit",
+      "evidence": {
+        "all_penalties_reported": true,
+        "evaluation_role": "synthetic_conformance_evaluation_not_g4_primary",
+        "evaluation_used_for_selection": false,
+        "post_selection_refit_performed": false,
+        "selection_role": "synthetic_conformance_calibration"
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "direct-replay-fidelity",
+      "evidence": {
+        "max_absolute_error": 1.000000000139778e-06,
+        "passed": true,
+        "tolerance": 0.0001
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "all-controls-reported",
+      "evidence": [
+        "flat_feature_ablation",
+        "layer12_persistence",
+        "target_permutation",
+        "training_mean"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "affine-recovery-expectation",
+      "evidence": {
+        "g4_scientific_gate_evaluated": false,
+        "geometry_specific_interpretation_expectation_passed": true,
+        "groups_within_tolerance": 6,
+        "learned_affine_attribution_expectation_passed": true,
+        "outcome": "synthetic_affine_recovery_path_passed",
+        "predictive_path_expectation_passed": true,
+        "required_groups_within_tolerance": 5
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "dual-profile-cost-emission",
+      "evidence": [
+        {
+          "claim_status": "not_evaluated_conformance_only",
+          "eligibility_status": "not_applicable_cold_start",
+          "profile_id": "cold_start_fully_burdened_recurring_60",
+          "query_count": 60,
+          "shortcut_gain": null,
+          "source_acquisition_allocation_fraction": 1.0,
+          "source_acquisition_flop_estimate": null,
+          "total_flop_estimate": null
+        },
+        {
+          "claim_status": "not_evaluated_conformance_only",
+          "eligibility_status": "unavailable_not_adjudicated",
+          "profile_id": "independent_upstream_byproduct_incremental_6",
+          "query_count": 6,
+          "shortcut_gain": null,
+          "source_acquisition_allocation_fraction": 0.0,
+          "source_acquisition_flop_estimate": null,
+          "total_flop_estimate": null
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "adversarial-self-tests",
+      "evidence": [
+        {
+          "status": "pass",
+          "test_id": "non_finite_input_rejected"
+        },
+        {
+          "status": "pass",
+          "test_id": "wrong_input_dimension_rejected"
+        },
+        {
+          "status": "pass",
+          "test_id": "wrong_role_count_rejected"
+        },
+        {
+          "status": "pass",
+          "test_id": "post_selection_evaluation_refit_rejected_by_absence"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "telemetry-redaction",
+      "evidence": {
+        "raw_neural_data": false
+      },
+      "status": "pass"
+    }
+  ],
+  "claim_classification": "runner_conformance_checks_only_not_scientific_evidence",
+  "g4_execution_authorized": false,
+  "required_check_ids": [
+    "protocol-bindings",
+    "synthetic-only-boundary",
+    "exact-complete-package",
+    "deterministic-fixture",
+    "split-counts-and-namespaces",
+    "finite-and-dimensional-inputs",
+    "ridge-selection-and-no-refit",
+    "direct-replay-fidelity",
+    "all-controls-reported",
+    "affine-recovery-expectation",
+    "dual-profile-cost-emission",
+    "adversarial-self-tests",
+    "telemetry-redaction"
+  ],
+  "schema_version": "sno.system_resonance_g4_runner_conformance_checks.v0.1"
+}

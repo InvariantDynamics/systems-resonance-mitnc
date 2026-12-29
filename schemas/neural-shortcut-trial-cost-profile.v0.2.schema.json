@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/neural-shortcut-trial-cost-profile.v0.2.schema.json",
+  "title": "NeuralShortcutTrialCostProfileV02",
+  "description": "Closed E1 correction that freezes profile-conditional G4 cost accounting without authorizing execution or scientific claims.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "contract_status",
+    "evidence_stage",
+    "evidence_stage_ceiling",
+    "claim_classification",
+    "base_protocol_binding",
+    "cost_planning_binding",
+    "amendment_scope",
+    "resource_profiles",
+    "recurring_workload_contract",
+    "byproduct_eligibility_contract",
+    "profile_specific_gates",
+    "cost_vector_policy",
+    "execution_boundary",
+    "finding_policy",
+    "claims_not_supported",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "neural-shortcut-trial-cost-profile.v0.2"},
+    "protocol_id": {"const": "pythia410m-g4-affine-ridge-shortcut-trial.v0.2"},
+    "contract_status": {"const": "preregistered_execution_blocked"},
+    "evidence_stage": {"const": "E1"},
+    "evidence_stage_ceiling": {"const": "E2"},
+    "claim_classification": {"const": "versioned_cost_profile_correction_not_shortcut_or_reducibility_evidence"},
+    "base_protocol_binding": {"$ref": "#/$defs/baseBinding"},
+    "cost_planning_binding": {"$ref": "#/$defs/planningBinding"},
+    "amendment_scope": {"$ref": "#/$defs/amendmentScope"},
+    "resource_profiles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/resourceProfile"}
+    },
+    "recurring_workload_contract": {"$ref": "#/$defs/recurringWorkload"},
+    "byproduct_eligibility_contract": {"$ref": "#/$defs/byproductEligibility"},
+    "profile_specific_gates": {"$ref": "#/$defs/profileGates"},
+    "cost_vector_policy": {"$ref": "#/$defs/costVectorPolicy"},
+    "execution_boundary": {"$ref": "#/$defs/executionBoundary"},
+    "finding_policy": {"$ref": "#/$defs/findingPolicy"},
+    "claims_not_supported": {"$ref": "#/$defs/nonemptyStringArray"},
+    "stop_conditions": {"$ref": "#/$defs/nonemptyStringArray"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonemptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty"}
+    },
+    "baseBinding": {
+      "type": "object",
+      "required": ["path", "sha256", "protocol_id", "schema_version"],
+      "properties": {
+        "path": {"$ref": "#/$defs/nonempty"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_id": {"const": "pythia410m-g4-affine-ridge-shortcut-trial.v0.1"},
+        "schema_version": {"const": "neural-shortcut-trial-preregistration.v0.1"}
+      },
+      "additionalProperties": false
+    },
+    "planningBinding": {
+      "type": "object",
+      "required": ["path", "sha256", "reference_id", "source_cost_ledger_sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/nonempty"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "reference_id": {"const": "neural-geometry-pythia410m-g4-cost-planning.v0.1"},
+        "source_cost_ledger_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "amendmentScope": {
+      "type": "object",
+      "required": [
+        "reason",
+        "superseded_base_fields",
+        "unchanged_base_surfaces",
+        "base_v0_1_preserved_as_immutable_predecessor",
+        "shortcut_outcomes_observed_before_revision",
+        "model_or_activation_data_read_for_revision"
+      ],
+      "properties": {
+        "reason": {"$ref": "#/$defs/nonempty"},
+        "superseded_base_fields": {"$ref": "#/$defs/nonemptyStringArray"},
+        "unchanged_base_surfaces": {"$ref": "#/$defs/nonemptyStringArray"},
+        "base_v0_1_preserved_as_immutable_predecessor": {"const": true},
+        "shortcut_outcomes_observed_before_revision": {"const": false},
+        "model_or_activation_data_read_for_revision": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "resourceProfile": {
+      "type": "object",
+      "required": [
+        "profile_id",
+        "allocation_basis",
+        "query_count",
+        "claim_role",
+        "included_components",
+        "excluded_components",
+        "eligibility_required",
+        "gain_formula",
+        "pass_condition",
+        "failure_disposition"
+      ],
+      "properties": {
+        "profile_id": {
+          "enum": [
+            "cold_start_fully_burdened_recurring_60",
+            "independent_upstream_byproduct_incremental_6"
+          ]
+        },
+        "allocation_basis": {"$ref": "#/$defs/nonempty"},
+        "query_count": {"enum": [6, 60]},
+        "claim_role": {
+          "enum": [
+            "profile_qualified_candidate_reducibility_gate",
+            "conditional_profile_qualified_candidate_reducibility_gate"
+          ]
+        },
+        "included_components": {"$ref": "#/$defs/nonemptyStringArray"},
+        "excluded_components": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "eligibility_required": {"type": "boolean"},
+        "gain_formula": {"$ref": "#/$defs/nonempty"},
+        "pass_condition": {"$ref": "#/$defs/nonempty"},
+        "failure_disposition": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "recurringWorkload": {
+      "type": "object",
+      "required": [
+        "workload_id",
+        "primary_evaluation_group_count",
+        "batch_count",
+        "query_count",
+        "query_instances_must_be_distinct",
+        "identical_response_cache_reuse_forbidden",
+        "shape_basis",
+        "selection_rule",
+        "selected_before_model_load_or_data_generation",
+        "error_and_coverage_evidence_remains_exact_six_group_primary",
+        "performance_extrapolation_to_60_queries_forbidden",
+        "scaling_or_allometry_claim_forbidden"
+      ],
+      "properties": {
+        "workload_id": {"const": "ten-distinct-batches-matched-to-frozen-six-group-primary-shapes.v0.1"},
+        "primary_evaluation_group_count": {"const": 6},
+        "batch_count": {"const": 10},
+        "query_count": {"const": 60},
+        "query_instances_must_be_distinct": {"const": true},
+        "identical_response_cache_reuse_forbidden": {"const": true},
+        "shape_basis": {"$ref": "#/$defs/nonempty"},
+        "selection_rule": {"$ref": "#/$defs/nonempty"},
+        "selected_before_model_load_or_data_generation": {"const": true},
+        "error_and_coverage_evidence_remains_exact_six_group_primary": {"const": true},
+        "performance_extrapolation_to_60_queries_forbidden": {"const": true},
+        "scaling_or_allometry_claim_forbidden": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "byproductEligibility": {
+      "type": "object",
+      "required": [
+        "eligible_training_and_calibration_group_count",
+        "all_groups_must_be_eligible",
+        "required_evidence",
+        "marginal_source_acquisition_allocation_fraction",
+        "cold_start_reference_allocation_fraction",
+        "groupwise_partial_eligibility_authorized",
+        "g4_requested_generation_or_regeneration_disqualifies_profile",
+        "eligibility_failure_disposition",
+        "eligibility_decision_must_precede_shortcut_training"
+      ],
+      "properties": {
+        "eligible_training_and_calibration_group_count": {"const": 24},
+        "all_groups_must_be_eligible": {"const": true},
+        "required_evidence": {"type": "array", "minItems": 7, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}},
+        "marginal_source_acquisition_allocation_fraction": {"const": 0.0},
+        "cold_start_reference_allocation_fraction": {"const": 1.0},
+        "groupwise_partial_eligibility_authorized": {"const": false},
+        "g4_requested_generation_or_regeneration_disqualifies_profile": {"const": true},
+        "eligibility_failure_disposition": {"const": "profile_unavailable_fail_closed_not_zero_cost"},
+        "eligibility_decision_must_precede_shortcut_training": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "profileGates": {
+      "type": "object",
+      "required": [
+        "predictive_shortcut_gate",
+        "cold_start_recurring_candidate_gate",
+        "byproduct_incremental_candidate_gate",
+        "learned_affine_attribution_gate",
+        "geometry_specific_interpretation_gate",
+        "candidate_language_must_name_resource_profile",
+        "unqualified_reducibility_claim_forbidden"
+      ],
+      "properties": {
+        "predictive_shortcut_gate": {"$ref": "#/$defs/nonempty"},
+        "cold_start_recurring_candidate_gate": {"$ref": "#/$defs/nonempty"},
+        "byproduct_incremental_candidate_gate": {"$ref": "#/$defs/nonempty"},
+        "learned_affine_attribution_gate": {"$ref": "#/$defs/nonempty"},
+        "geometry_specific_interpretation_gate": {"$ref": "#/$defs/nonempty"},
+        "candidate_language_must_name_resource_profile": {"const": true},
+        "unqualified_reducibility_claim_forbidden": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "costVectorPolicy": {
+      "type": "object",
+      "required": [
+        "primary_unit",
+        "both_profiles_must_be_reported",
+        "cold_start_profile_cannot_be_suppressed_when_byproduct_profile_is_eligible",
+        "profile_costs_cannot_be_scalar_averaged_or_blended",
+        "break_even_query_count_required_for_both_profiles",
+        "component_costs_and_uncertainty_required",
+        "non_finite_or_missing_component_fails_affected_profile_closed",
+        "wall_time_memory_io_and_storage_remain_separate_non_claim_diagnostics",
+        "profile_or_horizon_changes_after_outcome_inspection_forbidden"
+      ],
+      "properties": {
+        "primary_unit": {"const": "flop_estimate"},
+        "both_profiles_must_be_reported": {"const": true},
+        "cold_start_profile_cannot_be_suppressed_when_byproduct_profile_is_eligible": {"const": true},
+        "profile_costs_cannot_be_scalar_averaged_or_blended": {"const": true},
+        "break_even_query_count_required_for_both_profiles": {"const": true},
+        "component_costs_and_uncertainty_required": {"const": true},
+        "non_finite_or_missing_component_fails_affected_profile_closed": {"const": true},
+        "wall_time_memory_io_and_storage_remain_separate_non_claim_diagnostics": {"const": true},
+        "profile_or_horizon_changes_after_outcome_inspection_forbidden": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "executionBoundary": {
+      "type": "object",
+      "required": [
+        "execution_authorized",
+        "model_load_authorized",
+        "data_generation_authorized",
+        "shortcut_training_authorized",
+        "primary_evaluation_authorized",
+        "replication_authorized",
+        "resolved_design_blocker",
+        "remaining_readiness_blockers",
+        "next_execution_protocol_version_required"
+      ],
+      "properties": {
+        "execution_authorized": {"const": false},
+        "model_load_authorized": {"const": false},
+        "data_generation_authorized": {"const": false},
+        "shortcut_training_authorized": {"const": false},
+        "primary_evaluation_authorized": {"const": false},
+        "replication_authorized": {"const": false},
+        "resolved_design_blocker": {"$ref": "#/$defs/nonempty"},
+        "remaining_readiness_blockers": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}},
+        "next_execution_protocol_version_required": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "findingPolicy": {
+      "type": "object",
+      "required": [
+        "outcome_taxonomy",
+        "preserve_every_valid_profile_and_component_outcome",
+        "one_profile_failure_cannot_erase_another_profile_finding",
+        "byproduct_success_cannot_hide_cold_start_cost",
+        "predictive_and_break_even_findings_survive_cost_gate_failure",
+        "profile_conditioning_is_part_of_the_claim_scope",
+        "failed_affine_trial_not_global_irreducibility",
+        "post_hoc_profile_horizon_allocation_or_threshold_changes_require_new_version"
+      ],
+      "properties": {
+        "outcome_taxonomy": {"type": "array", "minItems": 14, "uniqueItems": true, "items": {"$ref": "#/$defs/nonempty"}},
+        "preserve_every_valid_profile_and_component_outcome": {"const": true},
+        "one_profile_failure_cannot_erase_another_profile_finding": {"const": true},
+        "byproduct_success_cannot_hide_cold_start_cost": {"const": true},
+        "predictive_and_break_even_findings_survive_cost_gate_failure": {"const": true},
+        "profile_conditioning_is_part_of_the_claim_scope": {"const": true},
+        "failed_affine_trial_not_global_irreducibility": {"const": true},
+        "post_hoc_profile_horizon_allocation_or_threshold_changes_require_new_version": {"const": true}
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resonance.systems/schemas/resonance-episode.v0.1.schema.json",
+  "title": "ResonanceEpisodeV01",
+  "description": "A bounded System Resonance episode coupled to a hash-bound positive ReducibilityAtlasEntry. This is an adapter contract, not a fork of the upstream reducibility schema.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "episode_id",
+    "claim_classification",
+    "reducibility_atlas_reference",
+    "ordered_axis",
+    "certificate",
+    "validity_scope",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "resonance-episode.v0.1"
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_classification": {
+      "const": "resonance_episode_candidate_not_general_system_resonance"
+    },
+    "reducibility_atlas_reference": {
+      "$ref": "#/$defs/reducibilityAtlasReference"
+    },
+    "ordered_axis": {
+      "$ref": "#/$defs/orderedAxis"
+    },
+    "certificate": {
+      "$ref": "resonance-certificate.v0.1.schema.json"
+    },
+    "validity_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reducibilityAtlasReference": {
+      "type": "object",
+      "required": [
+        "binding_id",
+        "source_repository",
+        "source_revision",
+        "source_schema_id",
+        "source_schema_sha256",
+        "atlas_entry_sha256",
+        "entry_id",
+        "trial_id",
+        "system_id",
+        "frame_id",
+        "query_id",
+        "region_spec",
+        "horizon",
+        "tolerance",
+        "error_metric",
+        "cost_unit",
+        "shortcut_gain_log",
+        "coverage",
+        "claim_status",
+        "validity_scope",
+        "evidence_artifact",
+        "source_evidence_stage"
+      ],
+      "properties": {
+        "binding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+        },
+        "source_schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_schema_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "atlas_entry_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "entry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trial_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region_spec": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "horizon": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "error_metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortcut_gain_log": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "claim_status": {
+          "enum": [
+            "candidate_reducibility",
+            "supported_reducibility"
+          ]
+        },
+        "validity_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_evidence_stage": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "orderedAxis": {
+      "type": "object",
+      "required": [
+        "kind",
+        "unit",
+        "start",
+        "end",
+        "observation_count"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "actual_time",
+            "layer_index",
+            "token_index",
+            "checkpoint",
+            "training_step",
+            "intervention_step",
+            "graph_region_sequence"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "observation_count": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "protocol_id",
+        "producer",
+        "source_record_ids",
+        "artifact_hashes"
+      ],
+      "properties": {
+        "protocol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "artifact_hashes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

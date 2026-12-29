@@ -1,0 +1,191 @@
+{
+  "schema_version": "experimental-protocol.v0.1",
+  "protocol_id": "phase-i-duffing-worked-example.v0.1",
+  "protocol_status": "preregistered_calibration",
+  "evidence_stage_ceiling": "E2",
+  "system": {
+    "system_id": "driven-duffing-hardening-v0.1",
+    "family": "driven_duffing_oscillator",
+    "equation": "x_ddot + damping*x_dot + linear_stiffness*x + cubic_stiffness*x^3 = forcing_amplitude*cos(forcing_frequency*t)",
+    "damping": 0.2,
+    "linear_stiffness": 1.0,
+    "cubic_stiffness": 0.3
+  },
+  "task": {
+    "task_id": "bounded-fundamental-response",
+    "description": "Produce a sustained fundamental displacement response per unit forcing while preserving declared dissipation, forcing, stress, recovery, observability, and boundary bounds.",
+    "useful_work_measure": "steady-state fundamental displacement amplitude",
+    "task_gain_measure": "fundamental displacement amplitude divided by forcing amplitude"
+  },
+  "observer_frame": {
+    "frame_id": "duffing-full-state-fixed-step-v0.1",
+    "kind": "full_state_synthetic",
+    "observed_state": [
+      "displacement",
+      "velocity",
+      "forcing_phase",
+      "system_parameters"
+    ],
+    "score": 1.0,
+    "score_interval": [
+      1.0,
+      1.0
+    ],
+    "score_method": "declared_full_access_to_all_certificate_targets"
+  },
+  "resource_profile": {
+    "resource_profile_id": "single-process-numpy-rk4-v0.1",
+    "integrator": "fixed_step_rk4",
+    "precision": "float64",
+    "parallelism": 1
+  },
+  "disturbance_family": {
+    "disturbance_family_id": "bounded-state-perturbations-v0.1",
+    "description": "Twelve preregistered displacement/velocity perturbations applied after steady-state burn-in.",
+    "state_perturbations": [
+      [
+        0.1,
+        0.0
+      ],
+      [
+        -0.1,
+        0.0
+      ],
+      [
+        0.0,
+        0.1
+      ],
+      [
+        0.0,
+        -0.1
+      ],
+      [
+        0.2,
+        0.1
+      ],
+      [
+        0.2,
+        -0.1
+      ],
+      [
+        -0.2,
+        0.1
+      ],
+      [
+        -0.2,
+        -0.1
+      ],
+      [
+        0.35,
+        0.0
+      ],
+      [
+        -0.35,
+        0.0
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        -0.25
+      ]
+    ]
+  },
+  "simulation": {
+    "dt": 0.025,
+    "convergence_refinement": 2,
+    "numerical_relative_margin": 0.002,
+    "total_cycles": 35,
+    "measurement_cycles": 10,
+    "recovery_cycles": 10,
+    "recovery_settle_cycles": 1,
+    "recovery_tolerance": 0.05,
+    "displacement_scale": 1.5,
+    "velocity_scale": 1.5,
+    "return_interval_z": 1.2815515655446004,
+    "recovery_interval_z": 1.2815515655446004
+  },
+  "sweep": {
+    "forcing_amplitudes": [
+      0.1,
+      0.3,
+      0.7
+    ],
+    "forcing_frequencies": [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "split_role": "calibration_only",
+    "held_out_evaluation_required_next": true
+  },
+  "thresholds": {
+    "task_gain": {
+      "direction": "minimum",
+      "value": 1.5,
+      "unit": "response_amplitude_per_forcing_amplitude"
+    },
+    "dissipation": {
+      "direction": "maximum",
+      "value": 0.3,
+      "unit": "mean_damping_velocity_squared"
+    },
+    "intervention_burden": {
+      "direction": "maximum",
+      "value": 0.1,
+      "unit": "mean_forcing_squared"
+    },
+    "component_stress": {
+      "peak_displacement": {
+        "direction": "maximum",
+        "value": 1.5,
+        "unit": "displacement"
+      },
+      "peak_velocity": {
+        "direction": "maximum",
+        "value": 1.5,
+        "unit": "velocity"
+      }
+    },
+    "return_probability": {
+      "direction": "minimum",
+      "value": 0.75,
+      "unit": "probability"
+    },
+    "recovery_cost": {
+      "direction": "maximum",
+      "value": 0.6,
+      "unit": "fraction_of_recovery_horizon"
+    },
+    "structural_observability": {
+      "direction": "minimum",
+      "value": 0.9,
+      "unit": "declared_target_coverage"
+    },
+    "boundary_confidence": {
+      "direction": "minimum",
+      "value": 0.75,
+      "unit": "local_cardinal_probe_coverage"
+    }
+  },
+  "controls": {
+    "required": [
+      "gain_only"
+    ],
+    "minimum_false_positives": 1,
+    "description": "Gain-only passes when the conservative task-gain bound reaches threshold, without inspecting the other seven certificate components."
+  },
+  "claims_not_supported": [
+    "The generalized System Resonance theory is empirically validated.",
+    "A threshold-pass cell is an unconditional property of the Duffing system.",
+    "The v0.1 boundary-confidence proxy is a validated estimator outside this finite grid.",
+    "The certificate transfers to software, neural, organizational, or product systems.",
+    "Horizon or TypedWorld can detect or navigate resonant regions in production."
+  ]
+}

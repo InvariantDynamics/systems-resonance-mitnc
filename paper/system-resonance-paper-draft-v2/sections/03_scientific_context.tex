@@ -1,0 +1,168 @@
+\section{Scientific Context and Construct Boundaries}
+
+System resonance sits near several established traditions but is identical to
+none of them. The nearest bodies of work already contain much of the
+mathematics required to evaluate local versions of the theory. The novelty
+claimed here is not a replacement for modal analysis, nonlinear dynamics,
+control theory, observability, reduced-order modeling, viability, or
+sociotechnical design. It is a proposed composition: a demonstrated
+observer-relative computational shortcut must be evaluated together with
+dissipation, intervention burden, component stress, return probability,
+recovery cost, observer access, and boundary uncertainty. Whether that
+composition adds scientific value beyond its components remains an empirical
+question.
+
+\subsection{Physical resonance, entrainment, and nonlinear response}
+
+In linear mechanics, resonance is associated with a strong response when
+forcing approaches a natural frequency. In nonlinear systems the picture is
+richer: the response can depend on amplitude, multiple stable solutions may
+coexist, entrainment may occur across frequency ratios, and forcing can move
+the system across bifurcations. Coupled oscillators can synchronize without
+becoming identical, and coherent macroscopic behavior can emerge from local
+interactions.\endnote{Arkady Pikovsky, Michael Rosenblum, and J\"urgen Kurths,
+\emph{Synchronization: A Universal Concept in Nonlinear Sciences} (Cambridge:
+Cambridge University Press, 2001); Yoshiki Kuramoto, \emph{Chemical
+Oscillations, Waves, and Turbulence} (Berlin: Springer, 1984).} These
+traditions show why ``alignment'' cannot be reduced to a static similarity
+score. Phase relations, coupling strength, stability, hysteresis, and the
+domain of attraction matter.
+
+They also constrain the generalization. A software organization does not
+possess a natural frequency in the same sense as a mechanical oscillator
+unless such a mode is operationally defined and measured. The theory therefore
+uses physical resonance as the strongest motivating instance, not as a license
+to transfer every physical term without a measurement model. In non-oscillatory
+domains, \term{resonance} denotes a certified relation among task response,
+burden, stress, and recovery. If that relation cannot be operationalized, the
+word should remain metaphorical and outside the scientific claim.
+
+\subsection{Dissipativity, passivity, stability, and viability}
+
+Dissipativity theory supplies a disciplined way to relate stored quantity,
+supply, and dissipation without requiring every system to be a simple energy
+conserving mechanism. Willems's formulation asks whether a storage function
+and supply rate can be identified such that the change in storage is bounded
+by supplied quantity over time.\endnote{Jan C. Willems, ``Dissipative
+Dynamical Systems---Part I: General Theory,'' \emph{Archive for Rational
+Mechanics and Analysis} 45 (1972): 321--351.} This is a more defensible starting
+point for complex technical systems than assuming a literal mechanical energy.
+It allows domain-specific quantities---compute, latency budget, retry work,
+human intervention, or financial cost---to be named and audited.
+
+Stability and viability add different requirements. Stability concerns how
+trajectories behave near a state or set. Viability concerns whether a
+trajectory can remain inside an admissible region under the available controls
+and disturbances.\endnote{Jean-Pierre Aubin, \emph{Viability Theory}
+(Boston: Birkh\"auser, 1991).} A highly productive configuration that routinely
+crosses safety, resource, or human-sustainability boundaries is not resonant
+under the present definition. Conversely, a system can be stable and viable
+while producing no meaningful task output. Resonance includes stability and
+viability terms, but neither is sufficient.
+
+Ecological resilience further distinguishes persistence from local efficiency.
+Holling's classic account separates the stability of return near an equilibrium
+from the capacity of a system to absorb change while maintaining its organizing
+relations.\endnote{C. S. Holling, ``Resilience and Stability of Ecological
+Systems,'' \emph{Annual Review of Ecology and Systematics} 4 (1973): 1--23.}
+The proposed return
+term in a resonance certificate follows this set-oriented intuition. It asks
+whether a candidate operating region remains recoverable after a declared
+family of perturbations, not whether a single nominal point is attractive
+under infinitesimal disturbance.
+
+\subsection{Observability, regulation, and reduced descriptions}
+
+Classical observability asks whether internal state can be reconstructed from
+outputs over time. In linear systems, the Kalman framework gives a precise
+rank condition; nonlinear observability generalizes the problem through local
+and differential-geometric constructions.\endnote{Rudolf E. Kalman, ``On the
+General Theory of Control Systems,'' in \emph{Proceedings of the First
+International Congress of Automatic Control} (Moscow, 1960), 481--492; Robert
+Hermann and Arthur J. Krener, ``Nonlinear Controllability and Observability,''
+\emph{IEEE Transactions on Automatic Control} 22, no. 5 (1977): 728--740.}
+Structural Observability
+borrows the discipline of explicit access but broadens the target beyond
+continuous state reconstruction. It may concern topology, coupling, boundary,
+dependency, or latent organization, and it remains indexed to the observer
+frame.
+
+The good-regulator principle provides another constraint: a regulator that
+successfully controls a system must embody a model adequate to the relevant
+regularities of that system.\endnote{Roger C. Conant and W. Ross Ashby,
+``Every Good Regulator of a System Must Be a Model of That System,''
+\emph{International Journal of Systems Science} 1, no. 2 (1970): 89--97.}
+Adequacy does not require a
+complete replica. It requires a model sufficient for the regulatory task. This
+is compatible with task observability and reducibility pockets: the useful
+model may be much smaller than the full state description, but its scope and
+failure boundary must be known.
+
+Reduced-order modeling and operator-theoretic approaches offer concrete ways
+to search for such representations. Koopman analysis represents nonlinear
+dynamics through the evolution of observables; modern work studies
+finite-dimensional invariant subspaces and their limits for control.\endnote{B.
+O. Koopman, ``Hamiltonian Systems and Transformation in Hilbert Space,''
+\emph{Proceedings of the National Academy of Sciences} 17, no. 5 (1931):
+315--318; Steven L. Brunton et
+al., ``Koopman Invariant Subspaces and Finite Linear Representations of
+Nonlinear Dynamical Systems for Control,'' \emph{PLOS ONE} 11, no. 2 (2016):
+e0150171.} Coarse-graining
+studies in computational systems similarly ask whether macroscopic dynamics
+can preserve predictive structure at lower description cost.\endnote{Navot
+Israeli and Nigel Goldenfeld, ``Computational Irreducibility and the
+Predictability of Complex Physical Systems,'' \emph{Physical Review Letters}
+92 (2004): 074105; Navot
+Israeli and Nigel Goldenfeld, ``Coarse-Graining of Cellular Automata,
+Emergence, and the Predictability of Complex Systems,'' \emph{Physical Review
+E} 73 (2006): 026203.} These traditions motivate
+the formal definition of local reducibility in Section~\ref{sec:reducibility},
+but they do not imply that every useful reduction produces resonance.
+
+\subsection{Active observation and the value of friction}
+
+The proposition that friction can be informative belongs to experimental
+design, not mysticism. In Bayesian design, an action or experiment is valuable
+when its expected observations reduce uncertainty about a target model or
+decision. Lindley's information measure and later work on Bayesian
+experimental design make that value explicit.\endnote{Dennis V. Lindley, ``On
+a Measure of the Information Provided by an Experiment,'' \emph{Annals of
+Mathematical Statistics} 27, no. 4 (1956): 986--1005; Kathryn Chaloner and Isabella
+Verdinelli, ``Bayesian Experimental Design: A Review,'' \emph{Statistical
+Science} 10, no. 3 (1995): 273--304.} A failed deployment may expose a
+hidden dependency, but a repeated failure with no discriminating measurement
+may produce cost without learning. An organizational dispute may expose a
+misaligned authority boundary, but conflict magnitude is not a reliable proxy
+for information gain.
+
+``Move toward friction'' must therefore mean: select safe, bounded observations
+or interventions near regions of model disagreement when their expected
+information value exceeds their cost and risk. It does not mean deliberately
+creating outages, forcing people into conflict, or treating harm as a useful
+experiment. The ethical and operational constraint is not an afterthought; it
+is part of the policy.
+
+\subsection{Sociotechnical systems and toil}
+
+The sociotechnical tradition rejects the idea that technical and social
+subsystems can be optimized independently. Trist and Bamforth's study of work
+organization showed how a technically rational production arrangement could
+degrade the social organization through which the work was actually
+performed.\endnote{E. L. Trist and K. W. Bamforth, ``Some Social and
+Psychological Consequences of the Longwall Method of Coal-Getting,''
+\emph{Human Relations} 4, no. 1 (1951): 3--38.} This tradition is directly
+relevant to resonance because an apparent technical efficiency can export
+burden to people, coordination paths, or future maintenance.
+
+Site reliability engineering provides a familiar operational construct:
+\term{toil}. Google's SRE literature characterizes toil as work that is manual,
+repetitive, automatable, tactical, without enduring value, and liable to scale
+with service growth.\endnote{Vivek Rau, ``Eliminating Toil,'' in \emph{Site
+Reliability Engineering: How Google Runs Production Systems}, ed. Betsy Beyer
+et al. (Sebastopol, CA: O'Reilly Media, 2016).} Toil fits naturally
+inside the present framework, but the scope should remain clear. Toil is one
+recurring human manifestation of extrinsic friction. Extrinsic friction also
+includes machine retries, unnecessary synchronization, information loss,
+architectural contention, procedural delay, and other avoidable burden that
+may not first appear as repetitive human work. Removing toil matters.
+Understanding the structural misalignment that generated it matters more.

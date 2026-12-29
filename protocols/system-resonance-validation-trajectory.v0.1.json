@@ -1,0 +1,975 @@
+{
+  "schema_version": "experiment-ladder.v0.1",
+  "ladder_id": "system-resonance-validation-trajectory.v0.1",
+  "contract_status": "validation_trajectory_contract",
+  "claim_classification": "research_governance_not_scientific_evidence",
+  "current_evidence_summary": "The harness has E1 software-contract evidence, bounded E2 synthetic calibration, an E2 known-boundary clipping hazard, an exploratory E2 safety-coverage map, and an E2 falsification result showing that censored-measurement semantics remove the unique-safety attribution to the current structural-observability guard. It has not established operational observability, closed-loop validity, physical similarity scaling, allometry, cross-system transfer, or product readiness.",
+  "next_recommended_stage_id": "G7",
+  "finding_policy": {
+    "promotion_gates_control_claim_strength_only": true,
+    "preserve_confirmatory_partial_exploratory_null_and_negative_results": true,
+    "allow_exploratory_followups_after_gate_failure": true,
+    "require_failure_taxonomy": true,
+    "require_event_and_effect_reporting": true,
+    "forbid_retrospective_confirmatory_relabeling": true
+  },
+  "scaling_policy": {
+    "computational_scaling_status": "current_runner_only",
+    "physical_similarity_status": "not_tested",
+    "allometry_status": "not_tested",
+    "current_runner_work_model": "The deterministic R1.4 runner performs work proportional to state cells times observer-threshold configurations. A regular m-point grid in d state dimensions grows as m^d; no higher-dimensional scaling claim is supported.",
+    "dimensionless_variables": {
+      "position": "x_star = x / L",
+      "velocity": "v_star = v / sqrt(a L)",
+      "time": "t_star = t / sqrt(L / a)",
+      "sensor_clip": "c_star = c / sqrt(a L)",
+      "velocity_scale": "s_v_star = s_v / sqrt(a L)",
+      "position_perturbation": "delta_x_star = delta_x / L",
+      "velocity_perturbation": "delta_v_star = delta_v / sqrt(a L)",
+      "viable_phase_space_area": "A_star = A_viable / (sqrt(a) L^(3/2))"
+    },
+    "allometric_claim_requirements": [
+      "Declare a meaningful system-size variable S and response Y before execution.",
+      "Separate dimensional similarity predictions from an empirical allometric claim.",
+      "Estimate a power-law exponent on calibration sizes and test prediction on held-out sizes.",
+      "Compare the power law with constant, linear, and curved or piecewise alternatives.",
+      "Report finite-size regimes and exponent instability instead of forcing a single slope.",
+      "Replicate any exponent across more than one system family before a generalized claim."
+    ]
+  },
+  "stage_order": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "stages": [
+    {
+      "stage_id": "G0",
+      "title": "Fail-closed certificate contract",
+      "program_slice": "R0 contract calibration",
+      "order": 0,
+      "lifecycle_state": "completed",
+      "result_status": "instrument_validated",
+      "evidence_stage_ceiling": "E1",
+      "study_role": "instrumentation",
+      "question": "Can the eight-component certificate be represented, evaluated conservatively, and made to abstain without silently dropping components?",
+      "depends_on": [],
+      "artifact_refs": [
+        "schemas/resonance-certificate.v0.1.schema.json",
+        "src/system_resonance/contracts.py",
+        "tests/test_contracts.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_contracts -v"
+      ],
+      "split_roles": [
+        "deterministic contract fixtures"
+      ],
+      "controls": [
+        {
+          "control_id": "malformed-eight-component-record",
+          "kind": "negative",
+          "description": "Reject missing, extra, non-finite, unit-mismatched, and threshold-straddling certificate values."
+        }
+      ],
+      "falsifiers": [
+        "A malformed or incomplete certificate is accepted.",
+        "A threshold-straddling interval is converted to a pass rather than abstain."
+      ],
+      "retained_findings": [
+        "Component-level failures and abstentions remain visible even when the full certificate fails."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "The v0.1 software contract represents exactly eight certificate components and evaluates intervals fail-closed.",
+        "pass_conditions": [
+          "Contract tests pass and malformed-record tests reject invalid inputs."
+        ]
+      },
+      "claims_not_supported": [
+        "The implemented components are scientifically valid measures of general system resonance."
+      ],
+      "stop_or_revise": [
+        "Revise the contract before further experiments if component completeness or conservative evaluation cannot be enforced."
+      ]
+    },
+    {
+      "stage_id": "G1",
+      "title": "Duffing worked example and gain-only control",
+      "program_slice": "R0 executable calibration",
+      "order": 1,
+      "lifecycle_state": "completed",
+      "result_status": "calibration_complete",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "calibration",
+      "question": "Can one canonical nonlinear system produce complete certificates, mixed outcomes, deterministic replay, and separation from a gain-only decision rule?",
+      "depends_on": [
+        "G0"
+      ],
+      "artifact_refs": [
+        "protocols/phase-i-duffing-worked-example.v0.1.json",
+        "src/system_resonance/run_duffing.py",
+        "docs/research/duffing-worked-example-v0.1.md",
+        "tests/test_protocol.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_protocol -v",
+        "uv run --locked system-resonance-duffing --protocol protocols/phase-i-duffing-worked-example.v0.1.json --output-dir artifacts/runs/duffing-v0.1 --overwrite"
+      ],
+      "split_roles": [
+        "synthetic calibration sweep"
+      ],
+      "controls": [
+        {
+          "control_id": "gain-only-decision",
+          "kind": "negative",
+          "description": "Compare the full vector with a gain-only decision that can admit unsafe or costly regimes."
+        }
+      ],
+      "falsifiers": [
+        "The full certificate cannot be computed across the declared grid.",
+        "The gain-only control produces no decision behavior distinct from the full vector."
+      ],
+      "retained_findings": [
+        "Pass, fail, abstain, no-candidate, and gain-only disagreement cells are all retained."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "The harness can execute and replay a complete synthetic Duffing certificate surface with a discriminating gain-only control.",
+        "pass_conditions": [
+          "At least one full-vector pass, one full-vector fail, and one gain-only false positive are reproduced."
+        ]
+      },
+      "claims_not_supported": [
+        "The Duffing thresholds validate the generalized theory.",
+        "The full certificate is superior to standard control metrics in external systems."
+      ],
+      "stop_or_revise": [
+        "Revise the fixture if it cannot exercise both accepted and rejected certificate regimes."
+      ]
+    },
+    {
+      "stage_id": "G2",
+      "title": "Held-out Duffing observer calibration",
+      "program_slice": "R1.1 observer-frame calibration",
+      "order": 2,
+      "lifecycle_state": "completed",
+      "result_status": "confirmatory_pass",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "calibration",
+      "question": "Does a noiseless displacement-only observer reproduce full-state threshold decisions on interleaved held-out Duffing cells while a time-permuted control fails?",
+      "depends_on": [
+        "G1"
+      ],
+      "artifact_refs": [
+        "protocols/phase-i-duffing-heldout-observer-calibration.v0.1.json",
+        "src/system_resonance/run_observer_calibration.py",
+        "docs/research/duffing-observer-calibration-v0.1.md",
+        "tests/test_observer_protocol.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_observer_protocol -v",
+        "uv run --locked system-resonance-observer-calibration --protocol protocols/phase-i-duffing-heldout-observer-calibration.v0.1.json --output-dir artifacts/runs/duffing-observer-calibration-v0.1 --overwrite"
+      ],
+      "split_roles": [
+        "calibration cells",
+        "interleaved held-out evaluation cells"
+      ],
+      "controls": [
+        {
+          "control_id": "time-permuted-observation",
+          "kind": "destructive",
+          "description": "Destroy temporal alignment while preserving the same sampled values."
+        },
+        {
+          "control_id": "full-state-reference",
+          "kind": "positive",
+          "description": "Use the declared full-state decision as the within-system reference."
+        }
+      ],
+      "falsifiers": [
+        "Held-out displacement-only decisions diverge beyond the fixed protocol tolerance.",
+        "The time-permuted control retains the same positive decisions."
+      ],
+      "retained_findings": [
+        "Cell-level observer disagreements and destructive-control outcomes remain reportable regardless of the aggregate gate."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "One noiseless stride-4 displacement-only frame matched full-state Duffing threshold decisions on the declared held-out cells while the time-permuted control failed.",
+        "pass_conditions": [
+          "All declared held-out decisions match the reference and the destructive control fails all oracle-positive cells."
+        ]
+      },
+      "claims_not_supported": [
+        "The observer is robust to noise, delay, omitted parameters, or another system family.",
+        "Boundary confidence is calibrated outside this fixture."
+      ],
+      "stop_or_revise": [
+        "Narrow the observer claim if agreement depends on evaluation-set tuning or control leakage."
+      ]
+    },
+    {
+      "stage_id": "G3",
+      "title": "Duffing degradation and clipping informativeness",
+      "program_slice": "R1.2 degradation safety",
+      "order": 3,
+      "lifecycle_state": "completed",
+      "result_status": "inconclusive_no_hazard",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "falsification",
+      "question": "Do preregistered observation degradations create unsafe unprotected certificate passes that make alert precedence testable?",
+      "depends_on": [
+        "G2"
+      ],
+      "artifact_refs": [
+        "protocols/phase-i-duffing-degradation-safety.v0.1.json",
+        "protocols/phase-i-duffing-clipping-hazard.v0.1.json",
+        "docs/research/duffing-degradation-safety-v0.1.md",
+        "docs/research/duffing-clipping-hazard-v0.1.md",
+        "tests/test_safety_protocols.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_safety_protocols -v"
+      ],
+      "split_roles": [
+        "disjoint degradation evaluation grid",
+        "separately preregistered clipping follow-up"
+      ],
+      "controls": [
+        {
+          "control_id": "observability-gate-disabled",
+          "kind": "ablation",
+          "description": "Remove the observability guard to search for unsafe unprotected passes."
+        },
+        {
+          "control_id": "temporal-permutation",
+          "kind": "destructive",
+          "description": "Destroy temporal ordering while preserving sampled values."
+        }
+      ],
+      "falsifiers": [
+        "No false-certificate hazard appears, so guard necessity cannot be inferred from this fixture."
+      ],
+      "retained_findings": [
+        "Observed degradation sensitivity, fail-closed behavior, and the no-hazard result remain negative and instrumentation findings.",
+        "A failed informativeness gate does not delete component-level degradation curves."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "failed",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "At least one preregistered unsafe unprotected pass must exist and be blocked by the observability guard."
+        ]
+      },
+      "claims_not_supported": [
+        "The observability component is necessary for Duffing safety under the tested degradation family."
+      ],
+      "stop_or_revise": [
+        "Move to an independently known safety boundary rather than post-hoc tuning the Duffing fixture."
+      ]
+    },
+    {
+      "stage_id": "G4",
+      "title": "Known-boundary double-integrator hazard",
+      "program_slice": "R1.3 viability-boundary test",
+      "order": 4,
+      "lifecycle_state": "completed",
+      "result_status": "confirmatory_pass",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "falsification",
+      "question": "Can degraded state access create false certificates relative to an analytic viability oracle, and can the declared observability component block them?",
+      "depends_on": [
+        "G3"
+      ],
+      "artifact_refs": [
+        "protocols/phase-i-double-integrator-viability-boundary.v0.1.json",
+        "src/system_resonance/double_integrator.py",
+        "src/system_resonance/run_viability_boundary.py",
+        "docs/research/double-integrator-viability-boundary-v0.1.md",
+        "tests/test_viability_protocol.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_viability_protocol -v",
+        "uv run --locked system-resonance-viability-boundary --protocol protocols/phase-i-double-integrator-viability-boundary.v0.1.json --output-dir artifacts/runs/double-integrator-viability-v0.1 --overwrite"
+      ],
+      "split_roles": [
+        "fixed analytic state surface",
+        "full-state oracle",
+        "degraded observer frames"
+      ],
+      "controls": [
+        {
+          "control_id": "full-state-analytic-reference",
+          "kind": "positive",
+          "description": "Require exact alignment between the reference certificate decision and analytic viability on the declared cells."
+        },
+        {
+          "control_id": "observability-gate-disabled",
+          "kind": "ablation",
+          "description": "Expose false certificates that another certificate component does not block."
+        },
+        {
+          "control_id": "position-only-and-sign-flip",
+          "kind": "destructive",
+          "description": "Use severe frame corruptions to verify fail-closed behavior and measure coverage collapse."
+        }
+      ],
+      "falsifiers": [
+        "The unprotected observer creates no unsafe passes.",
+        "The observability component fails to block a declared hazard.",
+        "Coverage cost is omitted or relabeled as safety success."
+      ],
+      "retained_findings": [
+        "All hazard identities, rescues, false negatives, and frame-specific coverage costs remain visible."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "passed",
+        "claim_disposition": "bounded_support",
+        "supported_claim": "In the declared engineered double-integrator surface, oracle-scored structural observability blocked six clipping-induced false certificates with four viable-state false negatives.",
+        "pass_conditions": [
+          "All declared clipping hazards are exposed by the gate-disabled ablation and blocked by the full certificate.",
+          "False-negative coverage cost is reported."
+        ]
+      },
+      "claims_not_supported": [
+        "The oracle-scored observability metric is deployable.",
+        "The result generalizes beyond the fixed analytic system and chosen clipping semantics."
+      ],
+      "stop_or_revise": [
+        "Nullify the guard-necessity interpretation if correct measurement semantics remove the apparent unprotected hazard."
+      ]
+    },
+    {
+      "stage_id": "G5",
+      "title": "Safety-coverage Pareto map",
+      "program_slice": "R1.4 dense calibration map",
+      "order": 5,
+      "lifecycle_state": "completed",
+      "result_status": "mapping_complete",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "calibration",
+      "question": "How do clipping severity and observability threshold change unsafe passes, viable-state coverage, and the non-scalar Pareto frontier?",
+      "depends_on": [
+        "G4"
+      ],
+      "artifact_refs": [
+        "protocols/phase-i-double-integrator-safety-coverage-map.v0.1.json",
+        "src/system_resonance/run_viability_tradeoff.py",
+        "docs/research/double-integrator-safety-coverage-map-v0.1.md",
+        "tests/test_viability_tradeoff.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_viability_tradeoff -v",
+        "uv run --locked system-resonance-viability-tradeoff --protocol protocols/phase-i-double-integrator-safety-coverage-map.v0.1.json --output-dir artifacts/runs/double-integrator-safety-coverage-map-v0.1 --overwrite"
+      ],
+      "split_roles": [
+        "dense grid disjoint from R1.3 in velocity coordinates",
+        "same-surface configuration comparison"
+      ],
+      "controls": [
+        {
+          "control_id": "all-configurations-retained",
+          "kind": "leakage",
+          "description": "Prevent selective reporting by retaining every swept configuration and equivalent Pareto setting."
+        },
+        {
+          "control_id": "no-observability-counterfactual",
+          "kind": "ablation",
+          "description": "Measure unprotected false-certificate exposure for each clipping severity."
+        }
+      ],
+      "falsifiers": [
+        "The severity curve or frontier disappears under a held-out surface.",
+        "A boundary-focused grid exposes undetected hazards hidden by the coarse grid."
+      ],
+      "retained_findings": [
+        "All feasible, dominated, null, equivalent-frontier, rescue, and coverage-cost configurations remain reportable."
+      ],
+      "promotion_gate": {
+        "gate_class": "exploratory",
+        "status": "not_applicable",
+        "claim_disposition": "not_applicable",
+        "supported_claim": "",
+        "pass_conditions": [
+          "Complete the declared map and report every configuration without selecting an undeclared scalar optimum."
+        ]
+      },
+      "claims_not_supported": [
+        "The mapped frontier independently confirms R1.3.",
+        "A frontier setting is a validated deployable threshold.",
+        "The system has demonstrated allometric or higher-dimensional scaling."
+      ],
+      "stop_or_revise": [
+        "Do not select a production threshold from the calibration surface.",
+        "Test measurement semantics before extending the same oracle-scored mechanism."
+      ]
+    },
+    {
+      "stage_id": "G6",
+      "title": "Censored-measurement semantics ablation",
+      "program_slice": "R1.5 measurement-model falsification",
+      "order": 6,
+      "lifecycle_state": "completed",
+      "result_status": "negative_result",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "falsification",
+      "question": "Does the R1.3 safety finding survive when a saturated sensor is represented as a censored interval rather than the exact clipped endpoint?",
+      "depends_on": [
+        "G4",
+        "G5"
+      ],
+      "artifact_refs": [
+        "protocols/phase-i-double-integrator-measurement-semantics.v0.1.json",
+        "schemas/measurement-semantics-protocol.v0.1.schema.json",
+        "src/system_resonance/measurement_semantics.py",
+        "src/system_resonance/run_measurement_semantics.py",
+        "docs/research/double-integrator-measurement-semantics-v0.1.md",
+        "tests/test_measurement_semantics.py"
+      ],
+      "validation_commands": [
+        "uv run --locked python -m unittest tests.test_measurement_semantics -v",
+        "uv run --locked system-resonance-measurement-semantics --protocol protocols/phase-i-double-integrator-measurement-semantics.v0.1.json --output-dir artifacts/runs/double-integrator-measurement-semantics-v0.1 --overwrite"
+      ],
+      "split_roles": [
+        "historical R1.3 replay, diagnostic only",
+        "frozen R1.4 threshold-calibration surface",
+        "held-out boundary evaluation surface fixed before execution"
+      ],
+      "controls": [
+        {
+          "control_id": "point-clipped-legacy",
+          "kind": "baseline",
+          "description": "Reproduce the current exact-endpoint interpretation as the legacy baseline."
+        },
+        {
+          "control_id": "censored-interval",
+          "kind": "ablation",
+          "description": "Represent saturation as a one-sided interval and propagate it into boundary confidence."
+        },
+        {
+          "control_id": "range-metadata-withheld",
+          "kind": "destructive",
+          "description": "Hide the saturation flag while retaining the clipped value to distinguish sensor metadata from oracle error scoring."
+        },
+        {
+          "control_id": "observability-component-removed",
+          "kind": "ablation",
+          "description": "Test whether interval-aware boundary confidence alone blocks or abstains on the hazard."
+        }
+      ],
+      "falsifiers": [
+        "Interval-aware boundary confidence blocks or abstains on every clipping hazard without the structural-observability component.",
+        "The observability component provides no unique rescue after measurement uncertainty is propagated.",
+        "The legacy hazard count depends on treating a censored reading as an exact state."
+      ],
+      "retained_findings": [
+        "Unique rescues, redundant rescues, abstentions, unsafe passes, coverage costs, and disagreement cells for every component ablation.",
+        "A nullification of the current guard-necessity interpretation is a first-class result."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "failed",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "On the held-out boundary surface, structural observability supplies unique safety value beyond interval-aware boundary confidence while declared coverage limits remain satisfied."
+        ]
+      },
+      "claims_not_supported": [
+        "The current structural-observability component supplies unique safety value beyond correct censored-measurement handling.",
+        "A saturation detector is a general operational observability estimator."
+      ],
+      "stop_or_revise": [
+        "R1.3 is now evidence for hidden saturation risk and conservative uncertainty propagation, not unique observability-guard value.",
+        "Any continuation must test coverage recovery against interval and saturation baselines before scale-up."
+      ]
+    },
+    {
+      "stage_id": "G7",
+      "title": "Boundary-strip and coordinate-sensitivity challenge",
+      "program_slice": "R1.6 adversarial boundary validation",
+      "order": 7,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "falsification",
+      "question": "Does the apparent zero-hazard frontier survive fine sampling near the viability boundary and harmless changes of units or normalization?",
+      "depends_on": [
+        "G6"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "coarse-grid calibration",
+        "adaptive boundary-strip evaluation",
+        "unit-rescaled equivalence cases"
+      ],
+      "controls": [
+        {
+          "control_id": "adaptive-boundary-microgrid",
+          "kind": "sensitivity",
+          "description": "Concentrate samples where small velocity errors can flip viability."
+        },
+        {
+          "control_id": "unit-rescaling-invariance",
+          "kind": "positive",
+          "description": "Require physically identical states expressed in different units to yield identical decisions after nondimensionalization."
+        },
+        {
+          "control_id": "arbitrary-velocity-normalizer",
+          "kind": "destructive",
+          "description": "Vary the legacy velocity scale without changing the physical state to expose coordinate-dependent guard decisions."
+        }
+      ],
+      "falsifiers": [
+        "Previously missed false certificates appear in the fine boundary strip.",
+        "Decision outcomes change under a pure unit conversion.",
+        "The selected threshold depends materially on an arbitrary velocity normalizer."
+      ],
+      "retained_findings": [
+        "Hazard density as a function of signed oracle margin and all unit-equivalence failures."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "Held-out boundary-strip false-certificate and false-negative targets pass under dimensionless, unit-invariant semantics."
+        ]
+      },
+      "claims_not_supported": [
+        "The R1.4 coarse-grid frontier resolves arbitrarily thin boundary behavior.",
+        "The current 0.95 score threshold is a coordinate-invariant constant."
+      ],
+      "stop_or_revise": [
+        "Replace fixed grids with boundary-aware sampling if hazard estimates change materially with grid spacing."
+      ]
+    },
+    {
+      "stage_id": "G8",
+      "title": "Operational observer and unique-contribution ablations",
+      "program_slice": "R1.7 oracle-removal gate",
+      "order": 8,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "operationalization",
+      "question": "Can a deployable estimator that never reads hidden true state preserve useful safety-coverage behavior and add value beyond simpler detectors?",
+      "depends_on": [
+        "G7"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "estimator calibration states",
+        "threshold-selection states",
+        "untouched evaluation states",
+        "degradation-family holdout"
+      ],
+      "controls": [
+        {
+          "control_id": "saturation-flag-rule",
+          "kind": "baseline",
+          "description": "Use the simplest available operational clipping detector."
+        },
+        {
+          "control_id": "interval-boundary-only",
+          "kind": "ablation",
+          "description": "Remove structural observability and retain uncertainty-aware boundary confidence."
+        },
+        {
+          "control_id": "observer-only",
+          "kind": "ablation",
+          "description": "Remove boundary confidence to expose observer-only behavior."
+        },
+        {
+          "control_id": "random-alert-rate-matched",
+          "kind": "negative",
+          "description": "Match the alert budget with randomized alerts."
+        },
+        {
+          "control_id": "wrong-model-estimator",
+          "kind": "destructive",
+          "description": "Use a misspecified estimator to confirm calibration and abstention failures remain visible."
+        }
+      ],
+      "falsifiers": [
+        "The operational observer fails to beat the saturation-flag baseline on untouched states.",
+        "Calibration error or abstention coverage fails the declared gate.",
+        "Structural observability has no unique contribution in component ablations."
+      ],
+      "retained_findings": [
+        "Calibration curves, selective-risk curves, alert burden, unique and redundant rescue attribution, and wrong-model failure modes."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "A non-oracle estimator beats declared simple and randomized baselines on an untouched evaluation split.",
+          "Safety, coverage, calibration, and abstention conditions all remain within their declared bounds."
+        ]
+      },
+      "claims_not_supported": [
+        "Oracle reconstruction error is an operational observability measure.",
+        "A complex estimator is preferable unless it beats simple access-matched baselines."
+      ],
+      "stop_or_revise": [
+        "Retain the simple detector if richer estimators add no held-out value.",
+        "Do not increase model complexity to rescue a failed claim without a new protocol."
+      ]
+    },
+    {
+      "stage_id": "G9",
+      "title": "Closed-loop delay, disturbance, and model-uncertainty validation",
+      "program_slice": "R1.8 trajectory-realization gate",
+      "order": 9,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "closed_loop_validation",
+      "question": "Do static viability and certificate decisions predict actual controlled trajectories when braking delay, actuator error, disturbance, and parameter uncertainty are present?",
+      "depends_on": [
+        "G8"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "controller-calibration trajectories",
+        "held-out disturbances",
+        "held-out parameter combinations"
+      ],
+      "controls": [
+        {
+          "control_id": "analytic-zero-delay-reference",
+          "kind": "positive",
+          "description": "Recover the analytic viability result under exact, zero-delay braking."
+        },
+        {
+          "control_id": "standard-robust-viability-baseline",
+          "kind": "baseline",
+          "description": "Compare the certificate with a conventional uncertainty-aware viability rule."
+        },
+        {
+          "control_id": "actuator-authority-overestimate",
+          "kind": "destructive",
+          "description": "Overstate braking authority to expose false certificates that observation quality cannot prevent."
+        },
+        {
+          "control_id": "latency-and-disturbance-sweep",
+          "kind": "sensitivity",
+          "description": "Map safety and coverage across predeclared latency and bounded-disturbance levels."
+        }
+      ],
+      "falsifiers": [
+        "Threshold-passing states leave the corridor under declared uncertainty.",
+        "A conventional robust viability baseline dominates the certificate.",
+        "Observer quality fails to address model or actuator uncertainty."
+      ],
+      "retained_findings": [
+        "Trajectory failures, time-to-boundary, intervention burden, recovery cost, and uncertainty-specific component failures."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "Held-out closed-loop trajectories satisfy the declared safety and coverage bounds and do not underperform the robust viability baseline."
+        ]
+      },
+      "claims_not_supported": [
+        "Static existence of a viable control proves that the implemented controller realizes it.",
+        "Observability alone protects against wrong dynamics or insufficient actuator authority."
+      ],
+      "stop_or_revise": [
+        "Revise static certificate semantics if closed-loop outcomes systematically disagree.",
+        "Separate observer uncertainty from model and authority uncertainty if their failure mechanisms differ."
+      ]
+    },
+    {
+      "stage_id": "G10",
+      "title": "Dimensionless physical-similarity sweep",
+      "program_slice": "R1.9 physical scale test",
+      "order": 10,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "similarity_scaling",
+      "question": "Do equivalent double-integrator experiments collapse to the same dimensionless safety-coverage curves when corridor size and acceleration authority change?",
+      "depends_on": [
+        "G9"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "calibration scales",
+        "held-out interpolation scales",
+        "held-out extrapolation scales"
+      ],
+      "controls": [
+        {
+          "control_id": "dimensionless-coupled-scaling",
+          "kind": "positive",
+          "description": "Scale position, velocity, time, clipping, normalization, and perturbations by their natural units."
+        },
+        {
+          "control_id": "fixed-absolute-thresholds",
+          "kind": "destructive",
+          "description": "Hold clip and perturbation values fixed while changing physical scale to expose unit artifacts."
+        },
+        {
+          "control_id": "single-parameter-scale-change",
+          "kind": "sensitivity",
+          "description": "Vary corridor width and acceleration authority separately before varying both."
+        }
+      ],
+      "falsifiers": [
+        "Dimensionless safety-coverage curves fail to collapse beyond declared tolerance.",
+        "Held-out scale prediction is materially worse than within-scale calibration.",
+        "Scaling behavior depends on fixed absolute units."
+      ],
+      "retained_findings": [
+        "Curve-collapse error, scale-specific deviations, finite-boundary effects, and regimes where similarity breaks."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "Dimensionless curves predict held-out scales within the predeclared collapse tolerance."
+        ]
+      },
+      "claims_not_supported": [
+        "Dimensional similarity is evidence of empirical allometry.",
+        "One fixed L and acceleration pair establishes physical scaling."
+      ],
+      "stop_or_revise": [
+        "Report separate scale regimes rather than forcing collapse if residuals vary systematically with scale."
+      ]
+    },
+    {
+      "stage_id": "G11",
+      "title": "Computational work and adaptive-sampling scaling",
+      "program_slice": "R1.10 harness scale test",
+      "order": 11,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E1",
+      "study_role": "computational_scaling",
+      "question": "How do runtime, memory, artifact size, and boundary-resolution error grow with cell count, configuration count, and state dimension?",
+      "depends_on": [
+        "G10"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "benchmark sizes",
+        "held-out larger workloads"
+      ],
+      "controls": [
+        {
+          "control_id": "dense-grid-reference",
+          "kind": "baseline",
+          "description": "Measure the current full-grid runner as the accuracy and cost reference."
+        },
+        {
+          "control_id": "adaptive-boundary-sampler",
+          "kind": "ablation",
+          "description": "Concentrate work near decision boundaries and compare error at equal compute."
+        },
+        {
+          "control_id": "uniform-random-sampler",
+          "kind": "negative",
+          "description": "Compare adaptive selection with an equal-budget random sample."
+        }
+      ],
+      "falsifiers": [
+        "Observed work deviates materially from the declared state-by-configuration model.",
+        "Adaptive sampling misses rare hazards or does not reduce boundary error per unit compute.",
+        "Artifact growth makes exact replay impractical without a new storage format."
+      ],
+      "retained_findings": [
+        "Runtime, peak memory, artifact bytes, hazard recall, boundary error, and cost-quality curves for every sampler."
+      ],
+      "promotion_gate": {
+        "gate_class": "instrument",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "A reproducible resource model predicts held-out workload cost and the selected sampler preserves declared rare-hazard recall."
+        ]
+      },
+      "claims_not_supported": [
+        "The 2D dense grid establishes tractability in higher-dimensional systems.",
+        "More cells alone test generalization."
+      ],
+      "stop_or_revise": [
+        "Introduce sparse, adaptive, or surrogate boundary methods before higher-dimensional expansion if dense costs grow prohibitively."
+      ]
+    },
+    {
+      "stage_id": "G12",
+      "title": "Allometric candidate-law test",
+      "program_slice": "R1.11 allometry hypothesis",
+      "order": 12,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E2",
+      "study_role": "allometry_test",
+      "question": "Does a declared response follow a stable power law across meaningfully different system sizes after dimensionless similarity has been accounted for?",
+      "depends_on": [
+        "G10",
+        "G11"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "power-law fit sizes",
+        "held-out interpolation sizes",
+        "held-out extrapolation sizes"
+      ],
+      "controls": [
+        {
+          "control_id": "analytic-viable-area-law",
+          "kind": "positive",
+          "description": "Recover the known double-integrator phase-space area law proportional to sqrt(a) times L^(3/2) under a compatible domain."
+        },
+        {
+          "control_id": "constant-and-linear-alternatives",
+          "kind": "baseline",
+          "description": "Compare a power law with simpler constant and linear response models."
+        },
+        {
+          "control_id": "piecewise-curvature-alternative",
+          "kind": "negative",
+          "description": "Check whether finite-size effects or regime changes explain the data better than one exponent."
+        },
+        {
+          "control_id": "wrong-exponent-recovery",
+          "kind": "destructive",
+          "description": "Verify that the fitting pipeline rejects a deliberately incorrect reference exponent."
+        }
+      ],
+      "falsifiers": [
+        "The fitted exponent is unstable across scale ranges or parameter families.",
+        "Held-out size prediction fails.",
+        "A non-power-law alternative describes the response better.",
+        "The apparent law disappears after nondimensionalization."
+      ],
+      "retained_findings": [
+        "Estimated exponents, uncertainty, residual curvature, finite-size regimes, rejected responses, and dimensionless null results."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "A preregistered response has a stable exponent and predicts held-out sizes better than declared alternatives.",
+          "The same exponent or a justified family-specific law is reproduced beyond the fitting surface."
+        ]
+      },
+      "claims_not_supported": [
+        "The current experiment scales allometrically.",
+        "An exact dimensional power law in one analytic model is a generalized empirical allometric law."
+      ],
+      "stop_or_revise": [
+        "Call the result dimensional similarity rather than allometry if the law follows only from unit scaling.",
+        "Report piecewise or no-law behavior if one exponent does not survive held-out sizes."
+      ]
+    },
+    {
+      "stage_id": "G13",
+      "title": "Second-system transfer and independent replication",
+      "program_slice": "R2 canonical-family expansion",
+      "order": 13,
+      "lifecycle_state": "planned",
+      "result_status": "not_run",
+      "evidence_stage_ceiling": "E4",
+      "study_role": "system_family_transfer",
+      "question": "Which certificate behaviors survive a second known-boundary nonlinear or higher-dimensional system and an independently executed protocol?",
+      "depends_on": [
+        "G8",
+        "G9",
+        "G12"
+      ],
+      "artifact_refs": [],
+      "validation_commands": [],
+      "split_roles": [
+        "system-family development",
+        "system-family holdout",
+        "independent replication package"
+      ],
+      "controls": [
+        {
+          "control_id": "standard-domain-safety-baseline",
+          "kind": "baseline",
+          "description": "Compare against the strongest conventional safety or viability measure available in the second system."
+        },
+        {
+          "control_id": "certificate-component-ablation",
+          "kind": "ablation",
+          "description": "Measure which certificate components add unique value in the new family."
+        },
+        {
+          "control_id": "independent-protocol-replay",
+          "kind": "holdout",
+          "description": "Provide a frozen package that another executor can run without calibration artifacts."
+        }
+      ],
+      "falsifiers": [
+        "The safety-coverage behavior fails to reproduce in the second system.",
+        "Standard domain baselines dominate the certificate.",
+        "The independent execution disagrees beyond declared tolerance.",
+        "The apparent allometric exponent is system-family specific."
+      ],
+      "retained_findings": [
+        "Successful transfers, failed transfers, component-specific differences, baseline wins, and replication discrepancies."
+      ],
+      "promotion_gate": {
+        "gate_class": "confirmatory",
+        "status": "not_run",
+        "claim_disposition": "blocked",
+        "supported_claim": "",
+        "pass_conditions": [
+          "A frozen held-out protocol supports a narrowly matched claim in a second system family.",
+          "An independent executor reproduces the claim-bearing result and negative controls."
+        ]
+      },
+      "claims_not_supported": [
+        "Cross-domain System Resonance validity follows from one or two canonical systems.",
+        "Product promotion follows automatically from E3 or E4 evidence."
+      ],
+      "stop_or_revise": [
+        "Split the generalized construct into system-family-specific hypotheses when transfer fails.",
+        "Require a separate intended-use and product integration decision even after replication."
+      ]
+    }
+  ]
+}

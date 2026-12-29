@@ -1,0 +1,14 @@
+{
+  "byproduct_profile_available": false,
+  "claim_boundary": "exact frozen Pythia 410M roster and resource profile only; no transfer, scaling, allometry, mechanism, global reducibility, or resonance claim",
+  "cold_start_profile_passed": true,
+  "evidence_stage": "E2",
+  "finding": "candidate_reducibility_cold_start_recurring_60",
+  "one_shot_run_id": "pythia410m-g4-primary-20260801-v0.3",
+  "package_id": "g4-execution-0455947a-cab7-4372-a5d6-0d9b61d5164d",
+  "predictive_shortcut_passed": true,
+  "replication_opened": false,
+  "schema_version": "system-resonance-neural-g4-execution-validation.v0.1",
+  "scientific_gate_passed": true,
+  "valid": true
+}

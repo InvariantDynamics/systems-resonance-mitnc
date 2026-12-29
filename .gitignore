@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Run outputs are reproducible and may become large. Reviewed reference
+# artifacts can be copied to artifacts/reference/ explicitly.
+artifacts/runs/
+
+# Temporary PDF rendering and extraction used for source inspection.
+tmp/

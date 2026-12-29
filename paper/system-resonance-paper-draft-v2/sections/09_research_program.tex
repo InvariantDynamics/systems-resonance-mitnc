@@ -1,0 +1,335 @@
+\section{A Falsifiable Research Program}
+\label{sec:research-program}
+
+The proposed theory is scientifically useful only if its components can fail
+independently. The completed work in Section~\ref{sec:evidence-update}
+demonstrates that requirement in practice: two gates failed for lack of an
+informative hazard, one component-specific claim was nullified, and the first
+positive neural result stopped at candidate reducibility. The remaining
+program is therefore reordered. A bounded shortcut must be established and
+admitted before a claim-bearing resonance certificate is evaluated. Cross-domain
+reuse should occur at the level of typed evidence, the eight-component
+certificate, and experimental logic, not through an assumption that all
+domains share the same state variables.
+
+\subsection{Predeclared hypotheses}
+
+\begin{hypothesis}[Friction-targeted information]
+Risk-bounded probes selected for expected information gain near regions of
+model disagreement will reduce structural-model uncertainty more per unit cost
+than uniform sampling, alert-magnitude sampling, and random boundary probing.
+\end{hypothesis}
+
+\begin{hypothesis}[Certificate and corrective effort]
+Within a fixed domain, task, and disturbance family, regions with stronger
+prospectively estimated resonance certificates will require less realized
+corrective intervention for equivalent useful output than matched regions with
+weaker certificates.
+\end{hypothesis}
+
+\begin{hypothesis}[Structural toil reduction]
+Interventions that remove an identified source of extrinsic friction will
+reduce recurring toil more durably than interventions that automate the same
+manual action without changing the generating structure, after controlling for
+service growth and workload.
+\end{hypothesis}
+
+\begin{hypothesis}[Reducibility--resonance dissociation]
+Local task reducibility and system resonance will be positively related in some
+operating regimes but empirically dissociable: examples will exist in which
+bounded-error compression is high and resonance is low, and examples in which
+a resonant mode is controllable despite low global reducibility.
+\end{hypothesis}
+
+\begin{hypothesis}[Restoration recurrence]
+Repeated remediation that restores a prior state without updating the
+structural model will exhibit greater recurrence under the same disturbance
+class than remediation followed by a validated structural intervention, when
+such an intervention exists.
+\end{hypothesis}
+
+\begin{hypothesis}[Neural alignment]
+For selected open neural systems and tasks, interventions aligned to a
+validated latent structural model will yield greater task response per unit
+intervention norm than access- and norm-matched baselines, while satisfying
+predeclared bounds on untargeted behavior, representation distortion, and
+off-distribution performance.
+\end{hypothesis}
+
+\begin{hypothesis}[External generality]
+A resonance certificate calibrated in one system family will not be treated as
+externally valid unless its component measurements retain calibration and
+predictive value across independent systems, observers, and investigators.
+\end{hypothesis}
+
+The seventh hypothesis is deliberately conservative. The expected outcome of
+early cross-domain experiments is partial failure of measurement transfer.
+That failure will identify which parts of the certificate are general and which
+are domain-specific.
+
+\subsection{Phase I: canonical dynamical systems}
+
+The first instrument-calibration phase has begun where ground truth is
+available. The Duffing and double-integrator studies are complete through the
+G6 measurement-semantics kill test, with their positive, mixed, negative, and
+nullified outcomes preserved in Section~\ref{sec:evidence-update}. They
+calibrate the measurement logic but do not qualify as System Resonance evidence
+because no computational shortcut was established first. Remaining candidate
+systems include:
+
+\begin{enumerate}
+  \item a damped, driven linear oscillator with known modal response;
+  \item a Duffing oscillator exhibiting nonlinear resonance, hysteresis, and
+  multiple attractors;
+  \item coupled Kuramoto oscillators with controlled coupling and noise; and
+  \item a constrained control system with a known viability kernel.
+\end{enumerate}
+
+For each system, the experiment should estimate the certificate from partial
+observations and compare it to quantities computed from full state. Observer
+frames can be degraded systematically through lower sampling rates, omitted
+state variables, noise, delay, and projection. The study should test whether
+the estimated resonant region remains calibrated, whether perceptual shadows
+produce false certificates, and whether active probes recover boundary
+information more efficiently than matched baselines.
+
+Phase I should make the intrinsic-friction identification problem explicit.
+Where the state space is sufficiently small, exhaustive dynamic programming or
+known optimal control supplies a reference minimum or Pareto frontier.
+Estimator baselines should then include: the best-observed empirical frontier
+as an upper bound; a model-based optimizer or counterfactual simulator as a
+model-conditional upper bound; a valid convex or occupation-measure relaxation
+as a lower bound; and an admissible heuristic or physically derived bound.
+Each method must report the interval induced by
+Equations~\eqref{eq:intrinsic-bounds} and
+\eqref{eq:extrinsic-bounds}. For vector burden, the study should compare
+estimated and reference nondominated sets rather than evaluate only a weighted
+sum.
+
+Negative controls include shuffled time series, phase-randomized observations,
+incorrect model families, random probe selection, and gain-only scoring.
+The gain-only control is essential: it should classify destructive or
+high-stress regimes as favorable more often than the full certificate. Failure
+to show this separation would weaken the need for the proposed composition.
+
+Primary metrics include region intersection-over-union against ground truth,
+boundary calibration, false-certificate rate, intervention energy, component
+stress, return probability error, expected information gained per probe, and
+held-out trajectory prediction. Intrinsic-friction estimation adds interval
+coverage, interval width, lower- and upper-bound gap, Pareto-frontier
+hypervolume error, nondominated-set coverage, dominance misclassification, and
+regret. Results should be reported across seeds and parameter regimes,
+including regimes in which no candidate region satisfies the certificate.
+
+\subsection{Phase II: controlled software systems}
+
+The second phase should use a reproducible service graph or digital testbed in
+which code, topology, deployment state, queues, resources, and failure
+injections are available. A suitable environment would contain multiple
+services, asynchronous and synchronous dependencies, autoscaling, retries,
+circuit breakers, and a deployment pipeline. The experiment would manipulate:
+
+\begin{itemize}
+  \item workload shape and burstiness;
+  \item service and queue capacity;
+  \item dependency topology and coupling;
+  \item rollout and rollback policy;
+  \item timeout, retry, and backpressure configuration;
+  \item injected code, configuration, and infrastructure faults; and
+  \item observer access to source, deployment, topology, and runtime state.
+\end{itemize}
+
+The task might require a defined transaction-validity rate and latency service
+objective under bounded compute and on-call intervention. Useful work,
+dissipation, and stress would be grounded in explicit measures: valid completed
+transactions; wasted retries and discarded work; compute and queue
+saturation; error-budget consumption; intervention minutes; and repeated
+manual actions. A toil proxy should be classified using the criteria in
+Equation~\eqref{eq:toil} and audited by human reviewers rather than inferred
+from time alone.
+
+Observer conditions should include runtime telemetry only; runtime plus
+topology; runtime, topology, and deployment history; and the full declared
+frame including code change. These conditions test the additive value of
+TypedWorld-like structural context. The evaluation must compare against strong
+operational baselines: conventional alert thresholds, static dependency maps,
+standard root-cause heuristics, runbook automation, and an oracle with full
+state where feasible.
+
+The intrinsic-friction baselines should include: a best-observed empirical
+Pareto frontier over executed policies; a queueing, network-flow, or capacity
+relaxation that supplies a valid lower bound for the declared subproblem; a
+model-predictive or simulator-based policy search that supplies a
+model-conditional upper bound; and a static heuristic based on current
+operational practice. Small service graphs should retain an exhaustive or
+full-state oracle so estimator coverage can be tested directly. Larger graphs,
+for which the true frontier is unavailable, should report bound width,
+stability under observer-frame ablation, and frontier sensitivity to omitted
+burdens rather than present the best observed policy as the minimum.
+
+Intervention comparisons should distinguish:
+
+\begin{enumerate}
+  \item symptom suppression, such as restart or scale-out;
+  \item restoration, such as rollback to a known version;
+  \item structural change, such as correcting retry coupling or queue
+  ownership; and
+  \item information-gathering action, such as a canary or bounded trace
+  expansion.
+\end{enumerate}
+
+Primary outcomes are recurrence under matched disturbance, corrective control
+burden, valid throughput, tail latency, saturation, wasted work, toil hours,
+time within admissible boundaries, rollback rate, and prediction calibration.
+Vector-burden evaluation should additionally report nondominated-set coverage,
+Pareto hypervolume, dominance reversals under held-out workloads, and
+lexicographic violations of declared hard priorities. Extrinsic-friction
+results must include estimator bounds or
+\(\Sigma_{\Fric_{\mathrm{ext}}}\), not point estimates alone.
+Temporal splits must ensure that future deployments do not leak into training.
+Topology holdouts should test whether the model learned structural relations
+rather than memorizing service identities. Entity holdouts should test new
+services and ownership boundaries.
+
+\subsection{Phase III: neural structural observability}
+
+The neural phase should be conducted on open models for which activations,
+weights, prompts, and evaluation harnesses can be reproduced. The experiment
+begins with tomology: determine whether a structural target is identifiable
+under a declared observer frame. Only then should tomography or intervention
+be evaluated. The target might be a task-relevant representational subspace,
+nonlinear trajectory family, or cross-layer relation.
+
+The resonance claim should be operationalized as a comparison among
+intervention families:
+
+\begin{enumerate}
+  \item a proposed geometry-aware or manifold-aware intervention;
+  \item norm-matched random directions;
+  \item activation-norm and layer-matched linear steering;
+  \item principal-component and supervised-probe baselines;
+  \item off-manifold or curvature-shuffled controls;
+  \item label-shuffled and prompt-shuffled controls; and
+  \item a no-intervention baseline.
+\end{enumerate}
+
+Useful response is task-specific and must include negative tasks. Intervention
+burden includes vector norm, affected layers, compute, and inference overhead.
+Stress proxies may include activation saturation, distribution shift, loss of
+calibration, degradation on untargeted capabilities, and sensitivity to
+prompt perturbation. Because these are proxies rather than component damage in
+a physical sense, the paper must retain the distinction.
+
+Evaluation splits should hold out prompts, task templates, semantic categories,
+model checkpoints, and where feasible model families. The observer used to
+discover the geometry must not receive evaluation labels unavailable to the
+baselines. Leakage checks should test whether task information enters through
+prompt construction, feature selection, or manual inspection. Mechanistic
+claims require targeted causal interventions and alternative-model tests;
+predictive improvement alone remains E3 at best.
+
+Structural Spectrography adds the temporal question. Does the recovered
+geometry remain stable across fine-tuning, context changes, and checkpoints?
+Can spectrographic change predict when a previously effective intervention
+will leave its validity region? A useful result may be negative: geometry-aware
+steering might work only in narrow task families or might fail to transfer
+across models. Such a result would refine the boundary of the theory rather
+than invalidate the broader observer-frame program.
+
+\subsection{Phase IV: sociotechnical observation}
+
+Organizations should not be treated as experimental objects in the same way as
+oscillators or service graphs. The initial program should be observational,
+participatory, and privacy-preserving. It should not manufacture conflict,
+withhold support, or use personnel decisions as uncontrolled interventions.
+
+A bounded study could examine naturally occurring engineering work across
+teams that already record incidents, handoffs, change failures, toil, and
+service ownership. Structural variables might include dependency and
+communication graphs, ownership clarity, review latency, escalation paths,
+and repeated manual work. Outcomes might include durable toil reduction,
+incident recurrence, unplanned work, on-call burden, and component or team
+turnover proxies. Qualitative interviews are necessary because low observed
+conflict can indicate either coherence or suppressed reporting.
+
+The causal burden is high. Team selection, leadership, service maturity,
+workload, and staffing are confounders. The paper should therefore begin with
+descriptive and predictive questions, use interrupted time-series or matched
+comparisons only where assumptions are defensible, and avoid claiming that a
+resonance metric measures human well-being. Any human-sustainability claim
+requires direct, consented measurement and independent ethical review.
+
+\subsection{Validation protocol}
+
+Across phases, every study should publish or preserve the following:
+
+\begin{enumerate}
+  \item a predeclared task, system boundary, observer frame, resource profile,
+  disturbance family, and certificate thresholds;
+  \item for any claim-bearing resonance study, a source-owned
+  \texttt{supported\_reducibility} atlas entry bound by repository revision,
+  schema hash, record hash, evidence artifact, and stage;
+  \item construct definitions and units for useful work, dissipation,
+  intervention burden, stress, recovery, and observability;
+  \item temporal, entity, topology, and environment splits appropriate to the
+  domain;
+  \item baselines, negative controls, ablations, and access parity;
+  \item a strong operational baseline policy \(\pi_0\), selected before
+  evaluation and matched on observer access, resources, and safety
+  constraints;
+  \item intrinsic-friction estimator class, lower and upper bounds, Pareto or
+  lexicographic comparison policy, uncertainty intervals, calibration plots,
+  and failure cases;
+  \item the evidence stage of each conclusion;
+  \item artifacts sufficient to reproduce data generation, fitting, and
+  evaluation; and
+  \item an explicit list of claims not supported by the experiment.
+\end{enumerate}
+
+The analysis should report the vector certificate before any composite score.
+It should test sensitivity to thresholds and weights. Results should not be
+selected only from regimes in which resonance is known to exist. A credible
+instrument must be able to return ``no certified resonant region under this
+frame and budget.''
+
+\subsection{Immediate bounded gate}
+
+The next measurement is not replication, scaling, or a resonance certificate.
+It is the already frozen G5 fixed-map localization study. Before execution, the
+Neural Geometry producer must expose a separately reviewed scientific
+entrypoint that can load the attested model, generate exactly the nine declared
+cells over the 30 already opened groups, and atomically publish the package.
+The source commits, transitive helper hashes, model snapshot, output path, run
+identifier, and explicit one-shot authorization must then be rebound in a new
+preflight. The four replication groups remain sealed.
+
+If localization runs, every cell-level positive, partial, null, negative,
+observer-ablation, prompt-stratum, and uncertain-boundary result remains
+reportable. No result may refit the G4 map or convert finite-roster localization
+into prompt-distribution transfer. A supported atlas entry and a resonance
+episode remain later, separately authorized gates.
+
+\subsection{Disconfirmation criteria}
+
+The research program should weaken or abandon the generalized construct if:
+
+\begin{itemize}
+  \item the certificate adds no predictive or decision value beyond standard
+  domain-specific metrics;
+  \item its components cannot be measured with adequate reliability;
+  \item the apparent relationship between alignment and useful gain disappears
+  under access-matched controls;
+  \item cross-domain commonality exists only through vague relabeling;
+  \item active friction sampling does not outperform safer or simpler sampling
+  policies after cost and risk adjustment;
+  \item extrinsic-friction estimates are too dependent on unverifiable
+  counterfactual minima to guide action; or
+  \item scalar implementations repeatedly hide burden transfer and produce
+  unsafe optimization.
+\end{itemize}
+
+A narrower outcome remains valuable. The certificate may prove useful for
+software service graphs but not organizations; the pressure signature may work
+as a diagnostic vocabulary without supporting gradient methods; neural
+resonance may reduce to task-specific control efficiency. A theory becomes
+stronger when its boundary is learned rather than protected.

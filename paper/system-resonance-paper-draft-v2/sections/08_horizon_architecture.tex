@@ -1,0 +1,239 @@
+\section{Horizon and TypedWorld as an Applied Research Architecture}
+\label{sec:horizon}
+
+Horizon is introduced here because the theory emerged from an operational
+problem: code fails, and an observability system limited to infrastructure
+symptoms cannot explain or safely change the code-level trajectory that
+produced the failure. Repository state, build artifacts, deployment events,
+runtime behavior, infrastructure topology, and human intervention history are
+different projections of one changing sociotechnical system. TypedWorld and
+Horizon are intended to join those projections into explicit observer frames.
+When repository and platform telemetry are insufficient, a sensor class can
+extend the frame into a container, process, or other execution environment,
+subject to security and access boundaries. Sensor classes are least-privilege,
+read-only by default, purpose-scoped, and governed by data minimization and
+explicit retention. An intervention authority is never inherited merely
+because an observer can read a source.
+
+That architecture makes system resonance an implementable research target, but
+it does not validate it. The scientific role of the platform is to preserve
+provenance, represent competing structural hypotheses, propose bounded
+interventions, and read back outcomes. A dashboard showing ``resonance'' would
+be premature unless the underlying certificate had passed domain-specific
+tests. A product that remediates incidents successfully would demonstrate
+useful automation, not necessarily movement toward a resonant region.
+
+\subsection{Observer-frame substrate}
+
+TypedWorld can represent an observer frame as a typed contract over source,
+time, granularity, and semantics. A minimal frame record should state:
+
+\begin{enumerate}
+  \item which repositories, services, deployments, runtimes, infrastructure
+  resources, and organizational annotations are in scope;
+  \item the temporal alignment and known latency of each source;
+  \item the entities and relations preserved by projection;
+  \item missingness, uncertainty, retention, and access-control policies;
+  \item the structural target and task for which the frame is being used; and
+  \item the transformations by which raw events become model features or
+  structural claims.
+\end{enumerate}
+
+The frame record prevents the model from presenting a view assembled from six
+partial systems as if it were the system itself. It also makes negative results
+portable. If a surrogate fails under a runtime-only frame but succeeds after
+code and deployment context are added, the difference can be attributed to a
+declared change in access rather than an unexplained improvement in the model.
+
+\subsection{The operational learning loop}
+
+The applied loop is:
+\begin{equation}
+\boxed{
+\text{observe}
+\rightarrow
+\text{estimate}
+\rightarrow
+\text{propose}
+\rightarrow
+\text{authorize}
+\rightarrow
+\text{intervene}
+\rightarrow
+\text{read back}
+\rightarrow
+\text{revise}
+}
+\label{eq:learning-loop}
+\end{equation}
+Each transition is a governance boundary.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\begin{minipage}{0.94\textwidth}
+\small
+\centering
+\textbf{Observe}
+\(\rightarrow\)
+\textbf{Estimate}
+\(\rightarrow\)
+\textbf{Propose}
+\(\rightarrow\)
+\textbf{Authorize}
+\(\rightarrow\)
+\textbf{Intervene}
+\(\rightarrow\)
+\textbf{Read back}
+\(\rightarrow\)
+\textbf{Revise}
+
+\vspace{0.12in}
+\raggedright
+\textbf{E1 --- instrument evidence:} typed observer frames, provenance,
+access boundaries, estimators, and evidence-object construction can be
+implemented and inspected.
+
+\textbf{E2 --- controlled behavioral evidence:} synthetic, replay,
+preproduction, or canary studies can test estimator calibration, intervention
+effects, negative controls, and read-back behavior.
+
+\textbf{Production control boundary:} authorization, least privilege,
+reversibility, and operational safety require separate evidence and governance;
+they are not inherited from E1 or E2.
+\end{minipage}}
+\caption{Applied learning loop and evidence boundaries.}
+\label{fig:horizon-learning-loop}
+\end{figure}
+
+\paragraph{Observe.}
+The platform acquires time-aligned evidence from the declared frame.
+Observation must distinguish event time from ingestion time, direct
+measurement from inferred relation, and absence from unobserved state.
+
+\paragraph{Estimate.}
+Horizon updates posterior beliefs or uncertainty sets over topology, failure
+coupling, pressure signatures, friction concentration, candidate reducibility
+pockets, and possible resonance regions. Competing hypotheses should remain
+available where evidence is underdetermined. Estimation operates over
+versioned sliding windows
+\(W_t=[t-w(t),t]\), with \(w(t)\leq H(t)\) and with shorter and longer windows
+retained when the domain supports multiscale comparison. A change-point or
+structural-drift detector updates \(H_{\mathrm{regime}}(t)\) and
+\(H_{\mathrm{cal}}(t)\). When its preregistered alarm threshold is crossed,
+the platform closes the prechange window, expires certificates that depend on
+that regime, and begins a new baseline rather than blending incompatible
+states into one estimate.
+
+\paragraph{Propose.}
+The system generates an intervention with an expected task effect, cost, risk,
+reversibility class, confidence, and predicted certificate movement. A
+proposal should identify whether it is symptom suppression, restoration to a
+prior state, structural correction, or an information-gathering probe.
+
+\paragraph{Authorize.}
+Policy determines whether the intervention may proceed automatically, requires
+human approval, or is prohibited. Authorization depends on blast radius,
+evidence stage, reversibility, uncertainty, and the presence of security,
+privacy, financial, or human consequences. Scientific interest is never itself
+authorization for a production experiment.
+
+\paragraph{Intervene.}
+The approved action executes through a typed control surface with idempotency,
+scope, timeout, and rollback semantics. The action and its assumptions become
+part of the evidence record.
+
+\paragraph{Read back.}
+The platform verifies both the direct mutation and its downstream effects. A
+successful API response is not proof that the system entered the predicted
+region. Read-back includes task output, burden, stress, boundary proximity,
+unintended consequences, and rollback viability over the adaptive horizon
+\(H(t)\). The post-action window advances only while the frame remains
+calibrated. If structural nonstationarity is detected, the platform separates
+the intervention-effect window from the new regime, shortens or censors the
+attribution horizon, refreshes the baseline and boundary estimate, and reports
+the result as partial rather than assigning post-change behavior to the
+intervention.
+
+\paragraph{Revise.}
+The observation updates structural models, intervention reliability,
+counterfactual estimates, friction maps, and resonance certificates. Failed
+predictions are retained as evidence against the model rather than discarded
+as operational noise.
+
+\subsection{Healing as navigation rather than restoration}
+
+Conventional self-healing detects a deviation and returns a system to a
+known-good state. This is valuable. It is also limited by the assumption that
+the prior state is structurally preferable. A platform can repeatedly restore
+the same fragile configuration, converting an incident into automated toil.
+
+In the present framework, healing is a navigation problem with at least three
+levels:
+
+\begin{description}[style=nextline]
+  \item[Level 1: containment.] Stop propagation, protect hard boundaries, and
+  preserve evidence.
+  \item[Level 2: restoration.] Return service to an operationally acceptable
+  state through a known reversible procedure.
+  \item[Level 3: structural learning.] Determine whether another viable region
+  offers lower recurring burden, greater margin, or a stronger resonance
+  certificate; test that hypothesis under controlled conditions.
+\end{description}
+
+The levels must not be collapsed. During an outage, containment and restoration
+usually dominate. Structural exploration belongs in a safe replay,
+preproduction environment, canary, or separately authorized change process.
+Over time, however, a system that learns only to restore and never to revise its
+structural model will become faster at returning to the same problem.
+
+\subsection{Evidence objects}
+
+For each candidate intervention \(a\), Horizon should retain an evidence object
+\begin{equation}
+\mathcal{E}_a
+=
+\left(
+f,\Task,\rho,\,
+\mathcal{H}_{\mathrm{before}},\,
+a,\,
+\widehat{\Delta\mathcal{C}_R},\,
+\operatorname{Risk},\,
+\operatorname{Auth},\,
+\mathcal{H}_{\mathrm{after}},\,
+\Delta\mathcal{C}_R,\,
+\mathcal{V}
+\right),
+\end{equation}
+where \(\mathcal{H}_{\mathrm{before}}\) and
+\(\mathcal{H}_{\mathrm{after}}\) are structured evidence windows,
+\(\widehat{\Delta\mathcal{C}_R}\) is the predicted certificate change,
+\(\Delta\mathcal{C}_R\) is the observed change, and \(\mathcal{V}\) records
+validation stage and review status.
+
+This object makes learning cumulative. It supports calibration of predicted
+effects, comparison of interventions, detection of regime change, and
+reconstruction of why an action was allowed. It also preserves counterevidence.
+If a structural intervention improves latency while increasing toil or
+component stress, the result should not be compressed into a successful
+incident closure.
+
+\subsection{Autonomy boundary}
+
+Nothing in the theory requires unsupervised production control. The appropriate
+autonomy level is an empirical and governance decision. A conservative
+progression is:
+
+\begin{enumerate}
+  \item read-only structural estimation;
+  \item human-reviewed recommendations;
+  \item automatically executed reversible diagnostics;
+  \item preauthorized, bounded remediations with deterministic rollback;
+  \item adaptive interventions only after prospective validation, calibration,
+  independent safety review, and demonstrated control of distribution shift.
+\end{enumerate}
+
+The product vision is not weakened by this boundary. The deeper objective is
+not theatrical autonomy. It is the accumulation of a trustworthy map of where
+the system can be understood, where intervention is safe, where friction
+contains new information, and where constructive amplification survives
+contact with real constraints.
